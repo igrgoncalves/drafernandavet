@@ -2,6 +2,27 @@
 const error = useError()
 const countdown = ref(15)
 
+// Posições fixas das patinhas de fundo (valores fixos, e não aleatórios, para o
+// servidor e o navegador desenharem igual). Antes, sem posição, as 15 ficavam
+// empilhadas no canto superior esquerdo.
+const paws = [
+  { top: '6%', left: '8%', rotate: -20 },
+  { top: '14%', left: '27%', rotate: 15 },
+  { top: '5%', left: '48%', rotate: -10 },
+  { top: '12%', left: '69%', rotate: 25 },
+  { top: '7%', left: '90%', rotate: -30 },
+  { top: '38%', left: '3%', rotate: 10 },
+  { top: '45%', left: '35%', rotate: -15 },
+  { top: '33%', left: '58%', rotate: 30 },
+  { top: '42%', left: '94%', rotate: -5 },
+  { top: '68%', left: '12%', rotate: 20 },
+  { top: '74%', left: '41%', rotate: -25 },
+  { top: '64%', left: '80%', rotate: 15 },
+  { top: '90%', left: '5%', rotate: -10 },
+  { top: '88%', left: '55%', rotate: 25 },
+  { top: '92%', left: '86%', rotate: -20 }
+]
+
 const handleClearError = () => {
   clearError({ redirect: '/' })
 }
@@ -90,7 +111,13 @@ onMounted(() => {
 
     <!-- Animated Background Paws -->
     <div class="bg-paws">
-      <Icon v-for="i in 15" :key="i" name="ph:paw-print-fill" class="p-icon" />
+      <Icon
+        v-for="(p, i) in paws"
+        :key="i"
+        name="ph:paw-print-fill"
+        class="p-icon"
+        :style="{ top: p.top, left: p.left, transform: `rotate(${p.rotate}deg)` }"
+      />
     </div>
   </div>
 </template>
@@ -116,7 +143,7 @@ onMounted(() => {
   left: 50%;
   transform: translate(-50%, -50%);
   font-size: clamp(15rem, 50vw, 45rem);
-  font-weight: 900;
+  font-weight: 700;
   color: var(--color-primary);
   opacity: 0.04;
   line-height: 1;
@@ -304,6 +331,7 @@ onMounted(() => {
   border: none;
   font-weight: 700;
   font-size: 1.1rem;
+  font-family: inherit; /* botões não herdam a fonte do site sozinhos */
   cursor: pointer;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   box-shadow: 0 15px 40px rgba(114, 30, 18, 0.25);

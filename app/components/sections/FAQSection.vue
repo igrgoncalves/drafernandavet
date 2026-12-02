@@ -1,161 +1,162 @@
+<script setup>
+// Perguntas frequentes — novo layout. Usa <details>/<summary> nativos:
+// abre e fecha sem JavaScript, com teclado e leitor de tela.
+const WHATSAPP = 'https://wa.me/5511966176405?text=' + encodeURIComponent('Olá, Dra. Fernanda! Tenho uma dúvida sobre o atendimento.')
+
+const faqs = [
+  {
+    question: 'A acupuntura dói no animal?',
+    answer: 'Na grande maioria dos casos, não. As agulhas são muito finas e a aplicação é feita com técnica e calma. Muitos animais relaxam tanto que chegam a dormir durante a sessão.'
+  },
+  {
+    question: 'Quais regiões são atendidas?',
+    answer: 'O atendimento em domicílio cobre a cidade de São Paulo (com foco na Zona Leste) e a região do Vale do Paraíba / Alto Tietê. Em clínica, atendo na Fisio Care Pet, na Penha.'
+  },
+  {
+    question: 'Como funciona a consultoria online?',
+    answer: 'É voltada para comportamento. Por videochamada, entendemos a rotina, o ambiente e os desafios, e montamos juntos um plano de manejo com adestramento positivo.'
+  },
+  {
+    question: 'Preciso de indicação de outro veterinário?',
+    answer: 'Não. Mas o trabalho integrativo funciona muito bem junto com o veterinário clínico do seu animal. Se houver exames recentes, traga para a avaliação inicial.'
+  },
+  {
+    question: 'Quantas sessões são necessárias?',
+    answer: 'Depende do quadro (agudo ou crônico) e do objetivo do tratamento. Depois da primeira avaliação, defino um protocolo individual com a frequência sugerida.'
+  }
+]
+</script>
+
 <template>
-  <section class="faq-section section">
-    <AmbientPawsTrail :opacity="0.07" />
-    <div class="container">
-      <div class="section-header text-center reveal">
-        <h2 class="section-title">Perguntas <span>Frequentes</span></h2>
-        <p class="section-desc">Esclareça suas principais dúvidas sobre o atendimento e as terapias integrativas.</p>
+  <section class="faq">
+    <div class="wrap faq-grid">
+      <div class="faq-head">
+        <h2>Perguntas frequentes</h2>
+        <p>Não encontrou o que procurava? Pergunte direto, respondo pessoalmente.</p>
+        <a :href="WHATSAPP" target="_blank" rel="noopener" class="link-cta">
+          Perguntar no WhatsApp <Icon name="ph:arrow-up-right" />
+        </a>
       </div>
 
-      <div class="faq-accordion reveal">
-        <div v-for="(item, index) in faqs" :key="index" class="faq-item" :class="{ active: activeIndex === index }">
-          <button class="faq-question" @click="toggleFaq(index)">
-            {{ item.question }}
-            <Icon :name="activeIndex === index ? 'ph:minus' : 'ph:plus'" />
-          </button>
-          <div class="faq-answer">
-            <div class="answer-content">
-              <p>{{ item.answer }}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="faq-cta text-center reveal">
-        <p>Ainda tem dúvidas ou deseja agendar uma avaliação para o seu animal?</p>
-        <div class="faq-cta-actions">
-          <AppButton to="/contato" variant="primary">Agendar Consulta</AppButton>
-          <AppButton href="https://wa.me/5511966176405" target="_blank" variant="outline">Falar no WhatsApp</AppButton>
-        </div>
+      <div class="faq-list">
+        <details v-for="item in faqs" :key="item.question" name="faq">
+          <summary>
+            <span>{{ item.question }}</span>
+            <Icon name="ph:plus" class="faq-icon" />
+          </summary>
+          <p>{{ item.answer }}</p>
+        </details>
       </div>
     </div>
   </section>
 </template>
 
-<script setup>
-const activeIndex = ref(null)
-
-const toggleFaq = (index) => {
-  activeIndex.value = activeIndex.value === index ? null : index
-}
-
-const faqs = [
-  {
-    question: "A acupuntura dói no animal?",
-    answer: "Na grande maioria dos casos, não. As agulhas são extremamente finas e a aplicação é feita de forma técnica e gentil. Muitos animais relaxam tanto que chegam a dormir durante a sessão."
-  },
-  {
-    question: "Quais regiões são atendidas?",
-    answer: "O atendimento presencial (volante) abrange a cidade de São Paulo (foco na Zona Leste) e a região do Vale do Paraíba / Alto Tietê."
-  },
-  {
-    question: "Como funciona a consultoria online?",
-    answer: "A consultoria online é focada na área de comportamento. Realizamos uma vídeochamada para entender a rotina, o ambiente e os desafios, traçando um plano de manejo e adestramento positivo."
-  },
-  {
-    question: "Preciso de indicação de outro veterinário?",
-    answer: "Não necessariamente, mas o trabalho integrativo funciona muito bem em conjunto com o veterinário clínico do seu animal. Se ele já tiver exames recentes, eles são fundamentais para a nossa avaliação inicial."
-  },
-  {
-    question: "Quantas sessões são necessárias?",
-    answer: "Isso varia de acordo com o quadro do paciente (agudo ou crônico) e o objetivo do tratamento. Após a primeira avaliação, definimos um protocolo individualizado com a frequência sugerida."
-  }
-]
-</script>
-
 <style scoped>
-.faq-section {
-  position: relative;
-  background-color: var(--color-bg-warm);
-  overflow: hidden;
+.faq {
+  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+  background: var(--color-bg-warm);
 }
 
-.faq-section .container {
-  position: relative;
-  z-index: 2;
+.faq-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
 }
 
-.faq-accordion {
-  max-width: 800px;
-  margin: 0 auto 4rem;
+.faq-head h2 {
+  max-width: 10ch;
 }
 
-.faq-item {
-  background: var(--color-white);
-  border-radius: 15px;
-  margin-bottom: 1rem;
-  border: 1px solid var(--color-border);
-  overflow: hidden;
-  transition: var(--transition-smooth);
+.faq-head p {
+  font-size: 1.0625rem;
+  max-width: 24rem;
+  margin-bottom: 1.75rem;
 }
 
-.faq-item.active {
-  border-color: var(--color-accent-light);
-  box-shadow: var(--shadow-sm);
+details {
+  border-top: 1px solid var(--line);
 }
 
-.faq-question {
-  width: 100%;
-  padding: 1.5rem 2rem;
+details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: none;
-  border: none;
-  font-family: var(--font-main);
+  gap: 1.5rem;
+  padding: 1.4rem 0;
+  cursor: pointer;
+  list-style: none;
   font-size: 1.125rem;
   font-weight: 600;
-  color: var(--color-primary);
-  text-align: left;
-  cursor: pointer;
+  color: var(--burgundy);
+  letter-spacing: -0.01em;
 }
 
-.faq-question .iconify {
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary:hover span {
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-underline-offset: 5px;
+}
+
+/* O "+" gira e vira "×" quando a pergunta está aberta */
+.faq-icon {
+  flex-shrink: 0;
   font-size: 1.25rem;
-  color: var(--color-accent);
+  color: var(--color-primary-light);
+  transition: transform 0.4s var(--ease-out);
 }
 
-.faq-answer {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease-out;
+details[open] .faq-icon {
+  transform: rotate(45deg);
 }
 
-.faq-item.active .faq-answer {
-  max-height: 300px;
+details p {
+  margin: 0;
+  padding: 0 3rem 1.5rem 0;
+  max-width: 40rem;
+  animation: answer-in 0.5s var(--ease-out);
 }
 
-.answer-content {
-  padding: 0 2rem 2rem;
+@keyframes answer-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
 }
 
-.answer-content p {
-  margin-bottom: 0;
-  font-size: 1rem;
-  color: var(--color-text-light);
+@media (prefers-reduced-motion: reduce) {
+  .faq-icon {
+    transition: none;
+  }
+
+  details p {
+    animation: none;
+  }
 }
 
-.faq-cta {
-  background: var(--color-white);
-  padding: 3rem;
-  border-radius: 30px;
-  border: 1px solid var(--color-border);
-  max-width: 800px;
-  margin: 0 auto;
+@media (max-width: 1024px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-head h2 {
+    max-width: none;
+  }
 }
 
-.faq-cta p {
-  margin-bottom: 1.5rem;
-  font-weight: 500;
-  font-size: 1.1rem;
-  color: var(--color-primary);
-}
+@media (max-width: 680px) {
+  summary {
+    font-size: 1.0625rem;
+  }
 
-.faq-cta-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
+  details p {
+    padding-right: 0;
+  }
 }
 </style>

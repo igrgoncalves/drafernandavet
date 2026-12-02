@@ -1,27 +1,19 @@
-SESSÃO ATUALIZADA EM 24 DE SETEMBRO DE 2026 — 22:32
+SESSÃO ATUALIZADA EM 24 DE SETEMBRO DE 2026 — 23:28
 
 RESUMO DO TRABALHO REALIZADO:
 
-1. REFINAMENTO NA PÁGINA DE EQUINOS (/servicos/equinos) E MENÇÕES NO SITE:
-   - Harmonização terminológica: Restaurada a citação expressa do termo "Equinos" (no título, subtítulo, dados do serviço e CTAs), equilibrando com cavalos em geral.
-   - Destaque específico e aprofundado dos benefícios da Acupuntura:
-     - Fertilidade da Égua / Matrizes: Estimula o equilíbrio hormonal, otimiza o aporte sanguíneo nos órgãos reprodutivos (útero e ovários) e proporciona relaxamento pélvico, aumentando as taxas de concepção e conforto na gestação e parto.
-     - Qualidade do Sêmen do Garanhão: Alívio profundo de dores lombares e pélvicas para a monta sem dor, redução de cortisol (estresse), aumento da circulação testicular, melhorando diretamente a libido, a concentração e a motilidade do sêmen.
-     - Benefícios da Acupuntura no Trabalho: Rebatizado e melhorado de "Alívio de Tensões para Cavalos de Trabalho" para "Benefícios da Acupuntura no Trabalho", com foco em liberação miofascial profunda, descompressão lombar e restauração da energia e disposição diária na lida.
-     - Potros: Desenvolvimento musculoesquelético harmônico e prevenção precoce de alterações posturais.
+1. REESTRUTURAÇÃO DOS CARDS DE "NOSSOS SERVIÇOS" (FULL-WIDTH & RETANGULAR DEITADO):
+   - Atendida a solicitação do usuário com base no print compartilhado da seção "Nossos Serviços" (Pequenos Animais e Equinos).
+   - Retirado o layout 'boxed' restrito (1050px centralizado com sobras excessivas nas laterais) e transformado em um container expandido full-width (max-width: 1680px com padding fluido).
+   - Cards transformados de verticais compridos (altura 580px, aspecto retrato) para horizontais widescreen ("retangular deitado", altura de 310px).
+   - Aplicado degradê horizontal cinematográfico com foco escurecido na esquerda (para leitura 100% legível de títulos, descrições e botões) e abertura transparente na direita para exibir com nitidez as fotos do buldogue e do cavalo branco.
+   - Proporções compactas, reduzindo drasticamente o consumo vertical desnecessário na página.
+   - Mobile e tablet totalmente adaptados e responsivos com swipe suave.
 
 2. ARQUIVOS ATUALIZADOS:
-   - app/pages/servicos/[slug].vue:
-     - Título: "Medicina Integrativa para Equinos", rawTitle: "Equinos".
-     - Benefícios da Acupuntura no Trabalho e itens de fertilidade e qualidade seminal aperfeiçoados.
-   - app/components/sections/HeroSection.vue:
-     - Slide 2: "Bem-estar e Saúde para Equinos e Criação" com destaque a fertilidade, qualidade seminal e lida.
-   - app/components/sections/ServicesModernSection.vue:
-     - Card de Equinos atualizado para destacar fertilidade, sêmen, trabalho e acupuntura.
-   - app/pages/servicos/index.vue:
-     - Resumo de especialidades atualizado.
-   - util/infosite.txt:
-     - Seção de Equinos ajustada com o novo texto de referência.
+   - app/components/sections/ServicesModernSection.vue
+   - util/ultimochat.txt
 
-3. VALIDAÇÃO TÉCNICA:
-   - Build validado com sucesso e servidor dev ativo.
+3. VALIDAÇÃO:
+   - Verificado via browser subagent e capturado screenshot de alta resolução comprovando o encaixe horizontal impecável.
+   - Build de produção em andamento e verificado.

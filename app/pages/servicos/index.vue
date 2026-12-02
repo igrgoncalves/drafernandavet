@@ -1,265 +1,264 @@
 <script setup>
-definePageMeta({
-  layout: 'default'
-})
+// Página Serviços — novo layout. Dados das áreas em app/utils/services.ts.
+definePageMeta({ layout: 'site' })
 
 useSeoMeta({
-  title: 'Serviços | Dra. Fernanda Moreno - Medicina Veterinária Integrativa',
-  description: 'Conheça nossos serviços de Reabilitação, Acupuntura, Fisiatria e Comportamento para Cães, Gatos e Cavalos.'
+  title: 'Serviços — Dra. Fernanda Moreno, Medicina Veterinária Integrativa',
+  description: 'Reabilitação, acupuntura, fisiatria e comportamento para cães, gatos e cavalos. Atendimento em clínica, em domicílio e online em São Paulo e no Vale do Paraíba.'
 })
 
-const services = [
-  {
-    title: 'Pequenos Animais',
-    slug: 'pequenos-animais',
-    icon: 'ph:dog-fill',
-    desc: 'Atendimento focado em reabilitação física (pós-operatório, alterações de marcha, dor) e resolução de demandas comportamentais para cães e gatos.'
-  },
-  {
-    title: 'Cães Atletas',
-    slug: 'caes-atletas',
-    icon: 'ph:lightning-fill',
-    desc: 'Prevenção de lesões, melhora da estrutura física, fortalecimento muscular e desenvolvimento da propriocepção para cães de esporte e trabalho.'
-  },
-  {
-    title: 'Equinos',
-    slug: 'equinos',
-    icon: 'ph:horse-fill',
-    desc: 'Acupuntura e fisioterapia para equinos em geral. Alívio de dores silenciosas, melhora da fertilidade da égua, qualidade do sêmen do garanhão e vitalidade no trabalho.'
-  }
-]
-
-const therapies = [
-  { 
-    name: 'Acupuntura', 
-    icon: 'ph:needle-fill',
-    description: 'Aplicação de agulhas em pontos específicos para restaurar o equilíbrio energético e físico.',
-    function: 'Alívio de dor crônica e modulação do sistema nervoso.'
-  },
-  { 
-    name: 'Laserterapia', 
-    icon: 'ph:flashlight-fill',
-    description: 'Uso de luz infravermelha para bioestimulação celular e reparação de tecidos.',
-    function: 'Aceleração de cicatrização e redução de processos inflamatórios.'
-  },
-  { 
-    name: 'Eletroterapia', 
-    icon: 'ph:wave-sine-fill',
-    description: 'Estímulos elétricos controlados para promover analgesia ou contração muscular.',
-    function: 'Controle de dor aguda e fortalecimento em casos de atrofia.'
-  },
-  { 
-    name: 'Moxabustão', 
-    icon: 'ph:fire-fill',
-    description: 'Aquecimento de pontos de acupuntura através da queima da erva artemísia.',
-    function: 'Tratamento de doenças crônicas e expulsão de "frio" e umidade.'
-  },
-  { 
-    name: 'Cinesioterapia', 
-    icon: 'ph:activity-fill',
-    description: 'Terapia baseada em movimentos e exercícios terapêuticos assistidos.',
-    function: 'Melhora de amplitude de movimento, equilíbrio e propriocepção.'
-  },
-  { 
-    name: 'Aromaterapia', 
-    icon: 'ph:leaf-fill',
-    description: 'Uso de óleos essenciais puros para promover bem-estar emocional e físico.',
-    function: 'Redução de estresse, ansiedade e suporte em tratamentos clínicos.'
-  },
-  { 
-    name: 'Eletroacupuntura', 
-    icon: 'ph:lightning-fill',
-    description: 'Associação de estímulos elétricos às agulhas de acupuntura para potencializar o efeito.',
-    function: 'Analgesia profunda e estímulo de nervos periféricos.'
-  }
+const formats = [
+  { title: 'Consulta inicial', text: 'Avaliação física e comportamental completa. É a base para indicar o melhor tratamento.' },
+  { title: 'Pacote de reabilitação', text: 'Sequência de sessões com objetivos claros e reavaliações ao longo do caminho.' },
+  { title: 'Sessões avulsas', text: 'Para manutenção ou necessidades pontuais, sempre a partir da avaliação.' },
+  { title: 'Consultoria online', text: 'Orientação de comportamento para tutores de qualquer lugar.' }
 ]
 </script>
 
 <template>
-  <main class="servicos-page">
-    <PageHeader 
-      title="Nossos <span>Serviços</span>"
-      subtitle="Uma abordagem integrativa que une medicina convencional e terapias complementares para o bem-estar pleno do seu animal."
-      badge="Especialidades"
-      imageSrc="https://images.unsplash.com/photo-1599443015574-be5fe8a05783?q=80&w=1000&auto=format&fit=crop"
-    />
+  <main class="servicos">
+    <!-- ============ ABERTURA ============ -->
+    <SiteIntro
+      title="Tratamentos que começam pela causa."
+      lede="Cães, gatos e cavalos recebem a mesma linha de raciocínio: exame físico completo, leitura do comportamento e um plano de terapias integrativas feito para o caso."
+      image="https://images.unsplash.com/photo-1599443015574-be5fe8a05783?q=80&w=1000&auto=format&fit=crop"
+      alt="Pug preto usando colar de proteção após um procedimento"
+      caption="Pós-operatório e reabilitação estão entre os casos mais comuns."
+    >
+      <nav class="jump" aria-label="Nesta página">
+        <a href="#areas">Áreas de atuação</a>
+        <a href="#formatos">Formatos de atendimento</a>
+        <a href="#arsenal">Terapias</a>
+      </nav>
+    </SiteIntro>
 
-    <!-- Áreas de Atuação -->
-    <ServicesModernSection />
-
-    <TherapiesSection />
-
-    <!-- Consulta Inicial -->
-    <section class="consult-section section">
-      <div class="container">
-        <div class="consult-box reveal">
-          <div class="consult-content">
-            <h3>Tudo começa com uma Avaliação Aprofundada</h3>
-            <p>
-              Antes de qualquer tratamento, realizamos um exame físico minucioso (palpação, ortopédico, neurológico, marcha e postura) para entender a causa real do problema.
-            </p>
-            <AppButton to="/contato" variant="primary">Agendar Avaliação</AppButton>
-          </div>
-          <div class="consult-image">
-            <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?q=80&w=1000&auto=format&fit=crop" alt="Avaliação Veterinária" />
-          </div>
+    <!-- ============ ÁREAS DE ATUAÇÃO ============ -->
+    <section id="areas" class="band areas">
+      <div class="wrap">
+        <h2>Áreas de atuação</h2>
+        <div class="areas-grid">
+          <NuxtLink
+            v-for="s in services"
+            :key="s.slug"
+            :to="`/servicos/${s.slug}`"
+            class="area"
+          >
+            <div class="area-photo">
+              <img :src="s.image.replace('w=1000', 'w=900')" :alt="s.imageAlt" loading="lazy" width="900" height="675" />
+            </div>
+            <h3>{{ s.name }}</h3>
+            <p>{{ s.summary }}</p>
+            <ul class="area-focus">
+              <li v-for="f in s.focus" :key="f">{{ f }}</li>
+            </ul>
+            <span class="area-link">Ver {{ s.name.toLowerCase() }} <Icon name="ph:arrow-right" /></span>
+          </NuxtLink>
         </div>
       </div>
     </section>
+
+    <!-- ============ FORMATOS ============ -->
+    <section id="formatos" class="band formats">
+      <div class="wrap formats-grid">
+        <div class="formats-head">
+          <h2>Formatos de atendimento</h2>
+          <p>
+            Tudo começa pela consulta inicial. A partir dela, o tratamento segue no formato
+            que fizer mais sentido para o seu animal e para a sua rotina: em clínica parceira,
+            em casa ou online.
+          </p>
+        </div>
+        <ul class="formats-list">
+          <li v-for="f in formats" :key="f.title">
+            <h3>{{ f.title }}</h3>
+            <p>{{ f.text }}</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ TERAPIAS (componente compartilhado) ============ -->
+    <TherapiesSection />
+
+    <SiteClosing
+      title="Não sabe por onde começar?"
+      text="Me conte o que está acontecendo com o seu animal. Eu indico o formato e o tratamento mais adequados."
+      message="Olá, Dra. Fernanda! Vim pela página de serviços e gostaria de entender qual atendimento é o melhor para o meu animal."
+    />
   </main>
 </template>
 
 <style scoped>
-.services-list {
+/* ============================================================
+   ATALHOS (abertura)
+   ============================================================ */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  max-width: 34rem;
+  font-size: 0.9375rem;
+}
+
+.jump a {
+  color: var(--burgundy);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-underline-offset: 5px;
+}
+
+.jump a:hover {
+  text-decoration-color: var(--burgundy);
+}
+
+/* ============================================================
+   ÁREAS DE ATUAÇÃO
+   ============================================================ */
+.areas {
+  background: var(--color-bg-warm);
+}
+
+.areas-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr; /* pets na frente */
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: 1.5rem;
+  align-items: start;
+}
+
+.area {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  color: inherit;
 }
 
-.service-item {
-  display: grid;
-  grid-template-columns: 80px 1fr;
-  gap: 3rem;
-  align-items: center;
+.area-photo {
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  background: var(--color-bg);
 }
 
-.service-icon {
-  font-size: 4rem;
-  color: var(--color-accent);
+.area-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
 }
 
-.service-info h3 {
+.area:hover .area-photo img {
+  transform: scale(1.04);
+}
+
+.area h3 {
+  font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.area > p {
+  max-width: 32rem;
   margin-bottom: 1rem;
 }
 
-.service-info p {
-  margin-bottom: 2rem;
-  max-width: 800px;
-}
-
-.therapies-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
-  margin-top: 4rem;
-}
-
-.therapy-modern-card {
+.area-focus {
   display: flex;
-  flex-direction: column;
-  padding: 2rem;
-  height: 100%;
-}
-
-.therapy-header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin-bottom: 1.5rem;
 }
 
-.therapy-icon-box {
-  width: 48px;
-  height: 48px;
+.area-focus li {
+  font-size: 0.8125rem;
+  color: var(--burgundy);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
   background: var(--color-bg);
-  color: var(--color-primary);
-  display: flex;
+}
+
+.area-link {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  border-radius: 12px;
-  font-size: 1.5rem;
-  transition: var(--transition-smooth);
+  gap: 0.4rem;
+  align-self: flex-start;
+  color: var(--burgundy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: gap 0.3s var(--ease-out), text-decoration-color 0.3s var(--ease-out);
 }
 
-.therapy-modern-card:hover .therapy-icon-box {
-  background: var(--color-primary);
-  color: var(--color-white);
-  transform: scale(1.1) rotate(5deg);
+.area:hover .area-link {
+  gap: 0.65rem;
+  text-decoration-color: var(--burgundy);
 }
 
-.therapy-header h4 {
-  margin-bottom: 0;
-  font-size: 1.25rem;
-}
-
-.therapy-desc {
-  font-size: 0.9375rem;
-  color: var(--color-text-light);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-}
-
-.therapy-function {
-  margin-top: auto;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--color-border);
-}
-
-.therapy-function .label {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  margin-bottom: 0.25rem;
-  letter-spacing: 0.5px;
-}
-
-.therapy-function .value {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-primary);
-}
-
-.consult-box {
+/* ============================================================
+   FORMATOS
+   ============================================================ */
+.formats-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  background: var(--color-primary);
-  color: var(--color-white);
-  border-radius: 30px;
-  overflow: hidden;
-  align-items: center;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
 }
 
-.consult-content {
-  padding: 5rem;
+.formats-head h2 {
+  max-width: 11ch;
 }
 
-.consult-content h3 {
-  color: var(--color-white);
-  margin-bottom: 2rem;
+.formats-head p {
+  font-size: 1.0625rem;
+  max-width: 28rem;
 }
 
-.consult-content p {
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 3rem;
+.formats-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem clamp(2rem, 4vw, 3rem);
 }
 
-.consult-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  min-height: 400px;
+.formats-list li {
+  border-top: 2px solid var(--burgundy);
+  padding-top: 1.5rem;
 }
 
+.formats-list h3 {
+  font-size: 1.375rem;
+  margin-bottom: 0.5rem;
+}
+
+.formats-list p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .area-photo img,
+  .area-link {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
 @media (max-width: 1024px) {
-  .consult-box {
+  .formats-grid {
     grid-template-columns: 1fr;
-  }
-  .consult-image {
-    order: -1;
-  }
-  .consult-content {
-    padding: 3rem 2rem;
   }
 }
 
-@media (max-width: 768px) {
-  .service-item {
+@media (max-width: 680px) {
+  .areas-grid,
+  .formats-list {
     grid-template-columns: 1fr;
-    text-align: center;
-    justify-items: center;
-    gap: 1rem;
   }
 }
 </style>

@@ -1,0 +1,176 @@
+# Revisão do site com a Dra. Fernanda
+
+Lista de tudo que precisa ser **confirmado, corrigido ou enviado** antes de publicar o site novo.
+Marque cada item com um `x` quando estiver resolvido: `- [x]`.
+
+> **Por que esta revisão é importante:** vários textos foram escritos ou reescritos a partir das
+> informações que tínhamos. São textos de saúde: precisam estar corretos e não podem prometer
+> nada que a Dra. não ofereça.
+
+---
+
+## 1. Pendências gerais (valem para o site todo)
+
+### Fotos
+- [ ] **Fotos reais da Dra.** — hoje só existe uma foto dela, pequena (150 × 150 px), usada como avatar.
+  Ideal: um retrato em boa resolução, fotos atendendo cães, gatos e cavalos, e da clínica.
+  Todas as outras fotos do site são de banco de imagens (Unsplash).
+- [ ] **Foto da esteira aquática** — se possível, uma foto real de um cão na esteira da clínica.
+
+### Depoimentos
+- [ ] Os 3 depoimentos da home são **inventados** (Mariana Silva, Ricardo Mendes, Carla Ferreira).
+  Trocar por depoimentos reais de tutores/criadores, **com autorização** de cada um.
+  *(Eles não foram marcados como "avaliação" para o Google, porque isso é proibido com textos inventados.)*
+
+### Registro profissional
+- [ ] O site diz apenas **"CRMV ativo"**. Quer exibir o número (ex.: *CRMV-SP nº 00000*)? Passa mais confiança.
+
+### Domínio e e-mail
+- [ ] A página **Links** usa o site `meuvinculo.vet` e o e-mail `contato@meuvinculo.vet` (no botão
+  "Salvar contato" e no rodapé da página). **Eles ainda não existem.** Quando o domínio e o e-mail
+  forem criados, está resolvido; senão, trocar ou remover.
+
+### Google (fora do site)
+- [ ] Criar o **Perfil da Empresa no Google** (Google Meu Negócio) como empresa que atende no local
+  do cliente, sem endereço público. É o que mais ajuda a aparecer em buscas como
+  "fisioterapia para cachorro zona leste".
+- [ ] Depois do domínio: cadastrar o site no **Google Search Console**.
+- [ ] Colocar o link do site na **bio do Instagram**.
+
+---
+
+## 2. Informações que aparecem em várias páginas
+
+- [ ] **Formação** — confirmar a situação de cada uma:
+
+  | Formação | Instituição | Como está no site |
+  |---|---|---|
+  | Medicina Veterinária | Universidade São Judas Tadeu | Graduação |
+  | Acupuntura Veterinária | Pós-graduação | **Em andamento** |
+  | Fisiatria Veterinária | Fisio Care Pet Academy | **Em andamento** |
+  | Comportamento canino (adestramento positivo) | Tudo de Cão | Formação |
+  | Psicofarmacologia veterinária | INSPA Animal | Curso |
+  | Aromaterapia animal | ABRATH | Certificação |
+  | Dor × comportamento | — | Capacitação |
+
+- [ ] **Regiões atendidas** — o site diz: *São Paulo (foco na Zona Leste)* e *Vale do Paraíba / Alto Tietê*.
+  Quais cidades e bairros exatamente? Existe taxa de deslocamento? Dias específicos por região?
+- [ ] **Clínica parceira** — Fisio Care Pet, Rua Alonso Calhamares, 363 (Pet Shop Bicho Solto), Penha.
+  Telefones da clínica: (11) 99591-1206 · (11) 95303-1449. Está tudo certo?
+- [ ] **Formatos de atendimento** (página Serviços): consulta inicial, pacote de reabilitação,
+  sessões avulsas e consultoria online de comportamento. Está correto? Falta algum?
+
+---
+
+## 3. Revisão por página
+
+### Home
+- [ ] Frase principal: *"Corpo e mente não adoecem separados."*
+- [ ] Texto de abertura: *"Antes de tratar um comportamento como emocional, investigo a dor. Antes de tratar a dor, entendo a rotina."*
+- [ ] As 4 etapas da avaliação: História → Exame físico → Comportamento → Plano integrado.
+- [ ] Os 4 sinais de dor (hesita antes de pular, lambe o mesmo ponto, demora para levantar, mudou de humor).
+
+### Sobre
+- [ ] Título: *"Traduzo o que o seu animal não consegue dizer."*
+- [ ] Texto "Por que medicina integrativa" e os 3 pilares (Individualidade, Ciência e empatia, Equilíbrio).
+- [ ] As 4 etapas do acompanhamento (Primeiro contato → Avaliação completa → Plano sob medida → Acompanhamento).
+
+### Cães e gatos (`/servicos/pequenos-animais`)
+- [ ] Frase de destaque: *"O analgésico desliga o alarme de incêndio, mas não apaga o fogo."*
+- [ ] Afirmação: *"A medicação entra apenas na crise e é reduzida conforme as terapias assumem o controle da dor."* — a Dra. concorda com essa forma de dizer?
+- [ ] Tratamentos citados: laserterapia, acupuntura, esteira aquática e cinesioterapia, manejo ambiental.
+
+### Equinos (`/servicos/equinos`)
+- [ ] Benefícios citados — confirmar se a Dra. se sente confortável com cada afirmação:
+  - acupuntura **reduz cortisol** e melhora **libido, qualidade e motilidade do sêmen** em garanhões;
+  - melhora a **fertilidade** de éguas e matrizes e dá conforto na gestação e no parto;
+  - alívio de dores no dorso em cavalos de lida;
+  - acompanhamento postural de potros.
+- [ ] Atendimento "itinerante em haras, propriedades rurais e centros de criação". Em quais regiões?
+
+### Blog
+- [ ] As datas dos posts foram **mantidas** (15, 10 e 05 de maio de 2026).
+- [ ] Post 1 — *O que é Medicina Veterinária Integrativa?*: revisar o texto.
+- [ ] Post 2 — *Acupuntura para cães idosos*: **rascunho**, revisar todo o conteúdo.
+- [ ] Post 3 — *Ansiedade de separação em gatos*: **rascunho**, revisar todo o conteúdo.
+
+### Contato e perguntas frequentes
+- [ ] Respostas das perguntas frequentes (acupuntura dói? regiões, consultoria online, encaminhamento, número de sessões).
+
+### Links (página da bio do Instagram)
+- [ ] Aviso de vagas: muda sozinho para **"poucas vagas" a partir do dia 14** de cada mês. A regra está boa?
+- [ ] Cupons ainda valem? **Bicho Orgânico: MVP10** · **Petz: LARAETECA**.
+- [ ] Links da Shopee e do Mercado Livre continuam corretos?
+
+---
+
+## 4. Páginas de terapias (páginas novas para o Google)
+
+Páginas com conteúdo próprio, ligadas ao resto do site por links (rodapé, seção de terapias,
+páginas de Cães e gatos/Equinos e blog). **Todo o texto é rascunho e precisa da revisão da Dra.**
+
+### 4.1 Confirmar onde cada terapia é feita e para quais animais
+
+Esta é a informação mais importante: a página não pode prometer o que não é oferecido.
+
+| Terapia | Onde (como está no site) | Animais (como está no site) | Está certo? |
+|---|---|---|---|
+| Esteira aquática | **Só na clínica** (Fisio Care Pet) | Cães · gatos raramente · **cavalos não** | [ ] |
+| Fisioterapia | Clínica, em casa e no haras | Cães, gatos e cavalos | [ ] |
+| Acupuntura | Em casa, clínica e haras | Cães, gatos e cavalos | [ ] |
+| Laserterapia | ? (página ainda não criada) | ? | [ ] |
+| Eletroacupuntura | ? (página ainda não criada) | ? | [ ] |
+| Campo magnético | ? (página ainda não criada) | ? | [ ] |
+| Infrassom / Eletroterapia | Citadas na página de Fisioterapia | ? | [ ] |
+
+- [ ] **A clínica Fisio Care Pet tem mesmo esteira aquática?** (A página inteira depende disso.)
+- [ ] Quais equipamentos a Dra. leva para o atendimento **em casa**?
+
+### 4.2 Esteira aquática (`/terapias/esteira-aquatica`)
+- [ ] Duração da sessão: **30 a 40 minutos**.
+- [ ] Frequência: **1 a 3 vezes por semana**.
+- [ ] Gráfico: com a água no tornozelo/joelho/quadril, o peso nas patas cai cerca de **9% / 15% / 62%**
+  (estudo Levine et al., 2010). Dado correto e a Dra. aprova usar?
+- [ ] Pós-operatório: só **depois dos pontos cicatrizados e com liberação do cirurgião** ("algumas semanas").
+- [ ] Indicações: pós-operatório ortopédico, displasia/artrose, quadros neurológicos, perda muscular, sobrepeso, condicionamento.
+- [ ] Quando não é indicada: feridas/pontos abertos, infecções de pele ou ouvido, febre, problemas cardíacos/respiratórios não controlados, convulsões não controladas.
+- [ ] Perguntas: cão que não gosta de água, precisa saber nadar, quando começar após cirurgia, quantas sessões, diferença para natação.
+
+### 4.3 Fisioterapia veterinária (`/terapias/fisioterapia-veterinaria`)
+- [ ] Duração da sessão: **30 a 60 minutos**.
+- [ ] Técnicas listadas: esteira aquática, laserterapia, eletroterapia, campo magnético, infrassom, cinesioterapia.
+- [ ] Afirmação: pode **diminuir a necessidade de analgésicos**, sempre com acompanhamento.
+- [ ] Pós-operatório: *"muitas vezes já nos primeiros dias, com técnicas suaves, com liberação do cirurgião"*.
+- [ ] Quando pede cuidado: tumores no local (laser e eletroterapia), gestação, feridas/infecções, fraturas não estabilizadas, febre.
+- [ ] Gatos: *"sessões curtas, de preferência em casa"*.
+
+### 4.4 Acupuntura veterinária (`/terapias/acupuntura-veterinaria`)
+- [ ] Duração da sessão: **20 a 40 minutos** (agulhas ficam **15 a 30 minutos**).
+- [ ] Frequência: **1 vez por semana no início**, espaçando com a melhora.
+- [ ] Resultado: *"avaliamos a resposta depois de 4 a 6 sessões"*.
+- [ ] Formas de aplicação: agulhas, eletroacupuntura, moxabustão. Usa outras (laseracupuntura, aquapuntura)?
+- [ ] Indicação "estresse e ansiedade — **como apoio**, nunca sozinha". A Dra. concorda?
+- [ ] Quando pede cuidado: gestação, feridas/infecções/tumores no local, distúrbios de coagulação, convulsões (eletroacupuntura), animais muito agitados.
+- [ ] Não precisa de sedação.
+
+### 4.5 Próximas páginas (aguardando as respostas da tabela 4.1)
+- [ ] Laserterapia
+- [ ] Eletroacupuntura
+- [ ] Campo magnético
+- [ ] Páginas por região? Só se houver informação real e diferente para cada lugar
+  (ex.: Zona Leste, Vale do Paraíba). **Evitar** várias páginas iguais trocando só o nome da cidade —
+  o Google pune esse tipo de página.
+
+---
+
+## 5. Onde editar cada texto (para o desenvolvedor)
+
+| Conteúdo | Arquivo |
+|---|---|
+| Páginas de terapias | `app/utils/therapies.ts` |
+| Cães e gatos / Equinos | `app/utils/services.ts` |
+| Posts do blog | `app/utils/blogPosts.ts` |
+| Home | `app/pages/index.vue` |
+| Sobre | `app/pages/sobre.vue` |
+| Perguntas frequentes gerais | `app/components/sections/FAQSection.vue` |
+| Página Links | `app/pages/links.vue` |

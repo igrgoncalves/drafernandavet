@@ -1,159 +1,278 @@
 <script setup>
-definePageMeta({
-  layout: 'default'
-})
+// Blog — novo layout. Posts em app/utils/blogPosts.ts (o primeiro é o mais recente).
+definePageMeta({ layout: 'site' })
 
 useSeoMeta({
-  title: 'Blog | Dra. Fernanda Moreno - Dicas da Vet',
-  description: 'Artigos e dicas sobre saúde veterinária integrativa, comportamento e bem-estar animal.'
+  title: 'Blog — Dra. Fernanda Moreno, Medicina Veterinária Integrativa',
+  description: 'Artigos sobre dor, reabilitação, comportamento e bem-estar de cães, gatos e cavalos, escritos pela Dra. Fernanda Moreno.'
 })
 
-const posts = [
-  {
-    title: 'O que é Medicina Veterinária Integrativa?',
-    slug: 'o-que-e-medicina-integrativa',
-    date: '15 Mai 2026',
-    category: 'Saúde',
-    desc: 'Entenda como a união de terapias convencionais e complementares pode transformar a vida do seu pet.',
-    image: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?q=80&w=1000&auto=format&fit=crop'
-  },
-  {
-    title: 'Acupuntura para Cães Idosos: Benefícios',
-    slug: 'acupuntura-caes-idosos',
-    date: '10 Mai 2026',
-    category: 'Reabilitação',
-    desc: 'Como a acupuntura ajuda no controle de dor e melhora da mobilidade em cães na terceira idade.',
-    image: 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?q=80&w=1000&auto=format&fit=crop'
-  },
-  {
-    title: 'Ansiedade de Separação em Gatos',
-    slug: 'ansiedade-separacao-gatos',
-    date: '05 Mai 2026',
-    category: 'Comportamento',
-    desc: 'Dicas práticas de manejo ambiental para ajudar gatos que sofrem quando os tutores saem de casa.',
-    image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=1000&auto=format&fit=crop'
-  }
-]
+const [featured, ...others] = blogPosts
 </script>
 
 <template>
-  <main class="blog-page">
-    <PageHeader 
-      title="Dicas da <span>Vet</span>"
-      subtitle="Artigos, orientações e novidades para ajudar você a cuidar melhor da saúde e do comportamento do seu animal."
-      badge="Blog"
-      imageSrc="https://images.unsplash.com/photo-1581888227599-779811939961?q=80&w=1000&auto=format&fit=crop"
-    />
-
-    <section class="blog-grid-section section">
-      <div class="container">
-        <div class="blog-grid">
-          <NuxtLink v-for="post in posts" :key="post.slug" :to="`/blog/${post.slug}`" class="post-card-link reveal">
-            <AppCard padding="false" hover class="post-card">
-              <div class="post-image">
-                <img :src="post.image" :alt="post.title" />
-                <span class="post-category">{{ post.category }}</span>
-              </div>
-              <div class="post-content">
-                <span class="post-date">{{ post.date }}</span>
-                <h3>{{ post.title }}</h3>
-                <p>{{ post.desc }}</p>
-                <span class="read-more">Ler Artigo &rarr;</span>
-              </div>
-            </AppCard>
-          </NuxtLink>
-        </div>
+  <main class="blog">
+    <!-- ============ ABERTURA (sem foto: o destaque é o próprio post) ============ -->
+    <section class="blog-intro">
+      <div class="wrap">
+        <h1>Para entender o que o seu animal sente.</h1>
+        <p class="lede">
+          Artigos sobre dor, reabilitação, comportamento e bem-estar, para tutores e criadores
+          que querem perceber os sinais antes que eles virem problema.
+        </p>
       </div>
     </section>
+
+    <!-- ============ POST EM DESTAQUE ============ -->
+    <section class="featured-wrap">
+      <div class="wrap">
+        <NuxtLink :to="`/blog/${featured.slug}`" class="featured">
+          <div class="featured-photo">
+            <img :src="featured.image" :alt="featured.imageAlt" width="1000" height="667" fetchpriority="high" />
+          </div>
+          <div class="featured-text">
+            <h2>{{ featured.title }}</h2>
+            <p>{{ featured.desc }}</p>
+            <p class="meta">{{ featured.category }} · <time>{{ featured.date }}</time> · {{ readingTime(featured) }} min de leitura</p>
+            <span class="read">Ler artigo <Icon name="ph:arrow-right" /></span>
+          </div>
+        </NuxtLink>
+      </div>
+    </section>
+
+    <!-- ============ DEMAIS POSTS ============ -->
+    <section v-if="others.length" class="band list">
+      <div class="wrap">
+        <h2 class="list-title">Mais artigos</h2>
+        <ul class="post-list">
+          <li v-for="post in others" :key="post.slug">
+            <NuxtLink :to="`/blog/${post.slug}`" class="post-row">
+              <div class="row-photo">
+                <img :src="post.image.replace('w=1000', 'w=600')" :alt="post.imageAlt" loading="lazy" width="600" height="450" />
+              </div>
+              <div class="row-text">
+                <h3>{{ post.title }}</h3>
+                <p>{{ post.desc }}</p>
+                <p class="meta">{{ post.category }} · <time>{{ post.date }}</time> · {{ readingTime(post) }} min de leitura</p>
+              </div>
+              <Icon name="ph:arrow-right" class="row-arrow" />
+            </NuxtLink>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <SiteClosing
+      title="Ficou com alguma dúvida sobre o seu animal?"
+      text="Os artigos ajudam a perceber os sinais, mas nada substitui uma avaliação. Me conte o que está acontecendo."
+      message="Olá, Dra. Fernanda! Vim pelo blog e gostaria de tirar uma dúvida sobre o meu animal."
+    />
   </main>
 </template>
 
 <style scoped>
-.blog-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.5rem;
+/* ============================================================
+   ABERTURA
+   ============================================================ */
+.blog-intro {
+  padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem);
 }
 
-.post-card {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.post-image {
-  position: relative;
-  aspect-ratio: 16/9;
-  overflow: hidden;
-}
-
-.post-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.post-card:hover .post-image img {
-  transform: scale(1.05);
-}
-
-.post-category {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  background: var(--color-accent);
-  color: var(--color-white);
-  padding: 0.3rem 0.8rem;
-  border-radius: 5px;
-  font-size: 0.75rem;
+.blog-intro h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
   font-weight: 600;
-  text-transform: uppercase;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--burgundy);
+  max-width: 16ch;
+  margin-bottom: 1.5rem;
+  text-wrap: balance;
+  animation: fade-up 1s var(--ease-out) 0.1s both;
 }
 
-.post-content {
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
+.lede {
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  line-height: 1.65;
+  max-width: 38rem;
+  margin: 0;
+  animation: fade-up 1s var(--ease-out) 0.25s both;
 }
 
-.post-date {
-  font-size: 0.8125rem;
+/* ============================================================
+   DESTAQUE
+   ============================================================ */
+.featured-wrap {
+  padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.featured {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+  color: inherit;
+  animation: fade-up 1s var(--ease-out) 0.4s both;
+}
+
+.featured-photo {
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--color-bg-warm);
+}
+
+.featured-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
+}
+
+.featured:hover .featured-photo img {
+  transform: scale(1.03);
+}
+
+.featured h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  margin-bottom: 1rem;
+}
+
+.featured-text > p:not(.meta) {
+  font-size: 1.0625rem;
+  margin-bottom: 1rem;
+}
+
+.meta {
+  font-size: 0.875rem;
   color: var(--color-text-light);
+  margin-bottom: 1.5rem;
+}
+
+.read {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--burgundy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: gap 0.3s var(--ease-out), text-decoration-color 0.3s var(--ease-out);
+}
+
+.featured:hover .read {
+  gap: 0.65rem;
+  text-decoration-color: var(--burgundy);
+}
+
+/* ============================================================
+   LISTA
+   ============================================================ */
+.list {
+  background: var(--color-bg-warm);
+}
+
+.list-title {
+  margin-bottom: 2rem;
+}
+
+.post-list li + li .post-row {
+  border-top: 1px solid var(--line);
+}
+
+.post-row {
+  display: grid;
+  grid-template-columns: 15rem 1fr auto;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  padding: 2rem 0;
+  color: inherit;
+}
+
+.row-photo {
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.row-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
+}
+
+.post-row:hover .row-photo img {
+  transform: scale(1.04);
+}
+
+.row-text h3 {
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.row-text > p:not(.meta) {
+  max-width: 40rem;
   margin-bottom: 0.75rem;
 }
 
-.post-content h3 {
-  font-size: 1.25rem;
-  margin-bottom: 1rem;
-  color: var(--color-primary);
-  line-height: 1.4;
+.row-text .meta {
+  margin: 0;
 }
 
-.post-content p {
-  font-size: 0.9375rem;
-  margin-bottom: 2rem;
-  flex-grow: 1;
+.row-arrow {
+  font-size: 1.5rem;
+  color: var(--color-primary-light); /* rosa puro não tem contraste suficiente */
+  transition: transform 0.3s var(--ease-out), color 0.3s ease;
 }
 
-.read-more {
-  font-weight: 600;
-  color: var(--color-accent);
-  font-size: 0.875rem;
+.post-row:hover .row-arrow {
+  transform: translateX(4px);
+  color: var(--burgundy);
 }
 
-@media (max-width: 1024px) {
-  .blog-grid {
-    grid-template-columns: repeat(2, 1fr);
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-intro h1,
+  .lede,
+  .featured {
+    animation: none;
+  }
+
+  .featured-photo img,
+  .row-photo img,
+  .row-arrow,
+  .read {
+    transition: none;
   }
 }
 
-@media (max-width: 768px) {
-  .blog-grid {
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
+@media (max-width: 1024px) {
+  .featured {
     grid-template-columns: 1fr;
-    max-width: 400px;
-    margin: 0 auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .post-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .row-arrow {
+    display: none;
   }
 }
 </style>

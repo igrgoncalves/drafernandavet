@@ -1,0 +1,90 @@
+/* ============================================================
+   NOVO LAYOUT ("Retrato e manifesto")
+   Base compartilhada pela home e pelas páginas que usam o layout "site".
+   Tudo fica sob a classe .site para não interferir nas páginas antigas.
+   ============================================================ */
+.site {
+  --burgundy: var(--color-primary);
+  --burgundy-deep: var(--color-primary-dark);
+  --rose: var(--color-accent);
+  --rose-soft: var(--color-accent-light);
+  --line: rgba(114, 30, 18, 0.15);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--color-bg);
+}
+
+.site ::selection {
+  background: var(--rose-soft);
+  color: var(--burgundy-deep);
+}
+
+.site p {
+  text-wrap: pretty; /* evita palavra sozinha na última linha */
+}
+
+.site :focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.site .wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.site h2 {
+  font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+  margin-bottom: 1.25rem;
+}
+
+/* Espaçamento vertical padrão das seções */
+.site .band {
+  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+}
+
+/* Link de ação sublinhado (substitui botões "pílula" no novo layout) */
+.site .link-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--burgundy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.3s var(--ease-out), gap 0.3s var(--ease-out);
+}
+
+.site .link-cta:hover {
+  text-decoration-color: var(--burgundy);
+  gap: 0.65rem;
+}
+
+/* Versão para fundos vinho */
+.site .link-cta.on-dark {
+  color: var(--color-bg);
+  text-decoration-color: var(--rose-soft);
+}
+
+.site .link-cta.on-dark:hover {
+  text-decoration-color: var(--color-bg);
+}
+
+@media (max-width: 680px) {
+  .site .wrap {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site .link-cta {
+    transition: none;
+  }
+}

@@ -40,6 +40,10 @@ jobs:
         run: npm install
       - name: Generate static site
         run: npm run generate
+        env:
+          # Sem domínio próprio, o site fica em https://igrgoncalves.github.io/drafernandavet/
+          # Quando houver domínio, remova esta variável (a base volta a ser "/")
+          NUXT_APP_BASE_URL: /drafernandavet/
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact

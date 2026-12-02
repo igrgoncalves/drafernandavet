@@ -1,17 +1,7 @@
 <script setup lang="ts">
-const { revealElements } = useReveal()
-const route = useRoute()
-
-// Re-run reveal logic on mount and on every route change
-onMounted(() => {
-  revealElements()
-})
-
-watch(() => route.path, () => {
-  // Small delay to wait for page transition
-  setTimeout(() => {
-    revealElements()
-  }, 100)
+// Favicon com o caminho base do site (funciona com ou sem domínio próprio)
+useHead({
+  link: [{ rel: 'icon', type: 'image/x-icon', href: `${useRuntimeConfig().app.baseURL}favicon.ico` }]
 })
 </script>
 
@@ -20,9 +10,6 @@ watch(() => route.path, () => {
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
-    
-    <!-- Global Floating WhatsApp Button (Hidden on /links) -->
-    <AppWhatsApp v-if="route.path !== '/links'" />
   </div>
 </template>
 

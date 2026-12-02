@@ -3,21 +3,30 @@ definePageMeta({
   layout: false
 })
 
-const currentDate = new Date()
-const currentMonth = new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(currentDate)
-const currentDay = currentDate.getDate()
+// Base do site (ex.: '/drafernandavet/' no GitHub Pages sem domínio próprio)
+const baseURL = useRuntimeConfig().app.baseURL
 
-const isFewSlots = currentDay >= 14
-const badgeText = isFewSlots ? `Agendamento para ${currentMonth} poucas vagas` : `Agendamento para ${currentMonth} disponível`
-const badgeClass = isFewSlots ? 'warning' : 'success'
+// Aviso de vagas calculado no navegador de quem visita (e não na geração do
+// site), para o mês e a situação estarem sempre certos. Até a página carregar
+// no navegador, o aviso não aparece.
+const badgeText = ref('')
+const badgeClass = ref('success')
+
+const updateBadge = () => {
+  const now = new Date()
+  const month = new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(now)
+  const isFewSlots = now.getDate() >= 14
+  badgeText.value = isFewSlots ? `Agendamento para ${month}: poucas vagas` : `Agendamento para ${month} disponível`
+  badgeClass.value = isFewSlots ? 'warning' : 'success'
+}
 
 // Links organizados por grupos
-const mainLinks = [
+const mainLinks = computed(() => [
   {
     title: 'WhatsApp',
     subtitle: 'Clique para conversar agora',
-    badge: badgeText,
-    badgeClass: badgeClass,
+    badge: badgeText.value,
+    badgeClass: badgeClass.value,
     url: 'https://wa.me/5511966176405',
     icon: 'ph:whatsapp-logo-duotone',
     type: 'whatsapp'
@@ -32,11 +41,11 @@ const mainLinks = [
   {
     title: 'Website Oficial',
     subtitle: 'Conheça nossa Metodologia',
-    url: '/',
+    url: baseURL,
     icon: 'ph:globe-duotone',
     type: 'website'
   }
-]
+])
 
 const shopLinks = [
   {
@@ -66,6 +75,7 @@ const bgImages = [
 const currentBgIndex = ref(0)
 
 onMounted(() => {
+  updateBadge()
   setInterval(() => {
     currentBgIndex.value = (currentBgIndex.value + 1) % bgImages.length
   }, 5000)
@@ -84,7 +94,7 @@ const partnerLinks = [
     title: 'Petz',
     subtitle: 'Cupom: LARAETECA',
     code: 'LARAETECA',
-    url: 'https://www.petz.com.br/?gad_source=1',
+    url: 'https://www.petz.com.br/',
     icon: 'ph:storefront-duotone',
     type: 'petz'
   }
@@ -180,7 +190,7 @@ useHead({
       <!-- Perfil -->
       <header class="profile-section reveal-up" style="--delay: 0.1s">
         <div class="avatar-wrapper">
-          <img src="/images/fernanda-perfil.jpg" alt="Dra. Fernanda Moreno" class="avatar" />
+          <img :src="`${baseURL}images/fernanda-perfil.jpg`" alt="Dra. Fernanda Moreno" class="avatar" />
           <div class="status-indicator">
             <span class="pulse"></span>
           </div>
@@ -222,7 +232,7 @@ useHead({
 
         <!-- Bloco 2: Parcerias -->
         <section class="links-group">
-          <h2 class="group-title reveal-fade" style="--delay: 0.5s">Parcerias e Cupons</h2>
+          <h2 class="group-title reveal-fade" style="--delay: 0.5s">Parcerias e cupons</h2>
           <div 
             v-for="(link, index) in partnerLinks" 
             :key="link.url" 
@@ -383,8 +393,8 @@ useHead({
 }
 
 .profile-name {
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-size: 1.625rem;
+  font-weight: 600;
   color: #fff;
   margin-bottom: 0.35rem;
   letter-spacing: -0.02em;
@@ -421,13 +431,11 @@ useHead({
 }
 
 .group-title {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 0.5rem;
-  margin-left: 0.5rem;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0.5rem 0 0.25rem 0.25rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 /* Layout Classes */
@@ -576,14 +584,12 @@ useHead({
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.65rem;
-  font-weight: 700;
-  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
   border-radius: 100px;
-  margin-top: 0.4rem;
+  margin-top: 0.5rem;
   width: fit-content;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
 }
 
 .link-badge.success {
@@ -661,7 +667,7 @@ useHead({
   backdrop-filter: blur(15px);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 1.25rem;
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   text-decoration: none;
   color: inherit;
 }
@@ -679,27 +685,12 @@ useHead({
 }
 
 .link-card:hover, .link-card-small:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.17);
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
-/* Specific Colors for E-commerce */
-.link-shopee {
-  background: rgba(238, 77, 45, 0.25);
-  border-color: rgba(238, 77, 45, 0.4);
-}
-.link-shopee:hover {
-  background: rgba(238, 77, 45, 0.4);
-}
-
-.link-mercadolivre {
-  background: rgba(255, 230, 0, 0.15);
-  border-color: rgba(255, 230, 0, 0.3);
-}
-.link-mercadolivre:hover {
-  background: rgba(255, 230, 0, 0.3);
-}
+/* Lojas: mesmo cartão dos demais links; a cor de cada marca fica só no ícone */
 
 .link-icon, .link-icon-small {
   display: flex;

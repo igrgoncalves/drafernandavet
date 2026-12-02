@@ -54,7 +54,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Sem scroll-behavior: smooth — a rolagem suave é feita pelo Lenis (plugins/lenis.client.ts) */
   font-family: var(--font-main);
   background-color: var(--color-bg);
   color: var(--color-text);
@@ -121,19 +121,6 @@ p {
 
 /* Utilities */
 .text-center { text-align: center; }
-
-/* Scroll Reveal Base */
-.reveal { 
-  opacity: 0; 
-  transform: translateY(20px); 
-  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
-              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform, opacity;
-}
-.reveal.active { 
-  opacity: 1; 
-  transform: translateY(0); 
-}
 
 /* Micro-interactions */
 .hover-lift {

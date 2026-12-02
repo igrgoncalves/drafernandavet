@@ -1,155 +1,349 @@
 <script setup>
+// Página de cada post — novo layout. Posts em app/utils/blogPosts.ts.
 const route = useRoute()
-const slug = route.params.slug
 
-definePageMeta({
-  layout: 'default'
-})
+definePageMeta({ layout: 'site' })
 
-// Mock post data
-const post = {
-  title: 'O que é Medicina Veterinária Integrativa?',
-  date: '15 Mai 2026',
-  category: 'Saúde',
-  image: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?q=80&w=1000&auto=format&fit=crop',
-  content: `
-    <p>A Medicina Veterinária Integrativa não é uma alternativa à medicina convencional, mas sim uma aliada poderosa. Ela foca no animal como um todo, considerando não apenas os sintomas físicos, mas também o comportamento, o ambiente e o estado emocional.</p>
-    <p>Ao unir o melhor dos dois mundos — diagnóstico preciso e tratamentos convencionais com terapias complementares como acupuntura e fisiatria — conseguimos resultados muito mais profundos e duradouros.</p>
-    <h3>Os pilares do cuidado integrado:</h3>
-    <ul>
-      <li><strong>Individualidade:</strong> Cada animal é único e seu tratamento também deve ser.</li>
-      <li><strong>Prevenção:</strong> Agir antes que a doença se instale.</li>
-      <li><strong>Conforto:</strong> O controle da dor é prioridade absoluta.</li>
-    </ul>
-    <p>Neste blog, vamos explorar como essas técnicas podem ajudar seu pet a viver mais e melhor.</p>
-  `
+const post = computed(() => blogPosts.find(p => p.slug === route.params.slug))
+
+// Post inexistente: exibe a página 404 (app/error.vue) com status HTTP correto
+if (!post.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Post não encontrado', fatal: true })
 }
 
+const related = computed(() => blogPosts.filter(p => p.slug !== post.value.slug).slice(0, 2))
+const baseURL = useRuntimeConfig().app.baseURL
+// Links internos escritos no texto do post (href="/...") ganham o caminho base do site
+const bodyHtml = computed(() => post.value.content.replace(/href="\//g, `href="${baseURL}`))
+const closingMessage = computed(() => `Olá, Dra. Fernanda! Li o artigo “${post.value.title}” e gostaria de conversar sobre o meu animal.`)
+
 useSeoMeta({
-  title: `${post.title} | Dicas da Vet`,
-  description: 'Entenda como a união de terapias pode transformar a vida do seu pet.'
+  title: () => `${post.value.title} — Blog da Dra. Fernanda Moreno`,
+  description: () => post.value.desc
 })
 </script>
 
 <template>
-  <main class="post-detail-page">
-    <section class="page-hero section">
-      <div class="container text-center reveal">
-        <NuxtLink to="/blog" class="back-link">&larr; Voltar para o Blog</NuxtLink>
-        <span class="post-category">{{ post.category }}</span>
-        <h1>{{ post.title }}</h1>
-        <p class="post-date">Publicado em {{ post.date }}</p>
+  <main class="post">
+    <article>
+      <!-- ============ CABEÇALHO DO POST ============ -->
+      <header class="post-head">
+        <div class="wrap">
+          <div class="head-col">
+            <NuxtLink to="/blog" class="back">
+              <Icon name="ph:arrow-left" /> Todos os artigos
+            </NuxtLink>
+            <h1>{{ post.title }}</h1>
+            <p class="lede">{{ post.desc }}</p>
+            <p class="meta">
+              {{ post.category }} · <time>{{ post.date }}</time> · {{ readingTime(post) }} min de leitura
+            </p>
+          </div>
+          <figure class="post-photo">
+            <img :src="post.image.replace('w=1000', 'w=1400')" :alt="post.imageAlt" width="1400" height="788" fetchpriority="high" />
+          </figure>
+        </div>
+      </header>
+
+      <!-- ============ TEXTO ============ -->
+      <div class="wrap">
+        <div class="post-body" v-html="bodyHtml" />
+
+        <!-- Autora -->
+        <aside class="author" aria-label="Sobre a autora">
+          <img :src="`${baseURL}images/fernanda-perfil.jpg`" alt="Dra. Fernanda Moreno" width="64" height="64" loading="lazy" />
+          <div>
+            <p class="author-name">Dra. Fernanda Moreno</p>
+            <p>
+              Médica veterinária integrativa. Une clínica, reabilitação e comportamento
+              no atendimento a cães, gatos e cavalos.
+            </p>
+            <NuxtLink to="/sobre" class="link-cta">Conhecer a trajetória <Icon name="ph:arrow-right" /></NuxtLink>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- ============ LEIA TAMBÉM ============ -->
+    <section v-if="related.length" class="band related">
+      <div class="wrap">
+        <h2>Leia também</h2>
+        <ul class="related-grid">
+          <li v-for="r in related" :key="r.slug">
+            <NuxtLink :to="`/blog/${r.slug}`" class="related-card">
+              <div class="related-photo">
+                <img :src="r.image.replace('w=1000', 'w=700')" :alt="r.imageAlt" loading="lazy" width="700" height="467" />
+              </div>
+              <h3>{{ r.title }}</h3>
+              <p class="meta">{{ r.category }} · {{ readingTime(r) }} min de leitura</p>
+            </NuxtLink>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <article class="post-article section">
-      <div class="container container-narrow">
-        <div class="post-main-image reveal">
-          <img :src="post.image" :alt="post.title" />
-        </div>
-        
-        <div class="post-body reveal" v-html="post.content"></div>
-        
-        <div class="post-footer reveal">
-          <AppCard class="share-card">
-            <h4>Gostou deste conteúdo?</h4>
-            <p>Compartilhe com outros tutores ou agende uma consultoria para tirar suas dúvidas.</p>
-            <AppButton to="/contato" variant="primary">Falar com a Dra. Fernanda</AppButton>
-          </AppCard>
-        </div>
-      </div>
-    </article>
+    <SiteClosing
+      title="Reconheceu algum desses sinais no seu animal?"
+      text="Uma avaliação completa mostra o que está por trás deles e qual o melhor caminho."
+      :message="closingMessage"
+    />
   </main>
 </template>
 
 <style scoped>
-.page-hero {
-  padding-top: 10rem;
-  background-color: var(--color-bg);
+/* ============================================================
+   CABEÇALHO
+   ============================================================ */
+.post-head {
+  padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem);
 }
 
-.container-narrow {
-  max-width: 800px;
+.head-col {
+  max-width: 44rem; /* mesma coluna do texto */
+  margin: 0 auto clamp(2.5rem, 5vw, 3.5rem);
 }
 
-.back-link {
-  display: inline-block;
-  margin-bottom: 2rem;
-  font-size: 0.875rem;
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-light);
+  transition: color 0.3s ease, gap 0.3s var(--ease-out);
+}
+
+.back:hover {
+  color: var(--burgundy);
+  gap: 0.6rem;
+}
+
+.post-head h1 {
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
   font-weight: 600;
-  color: var(--color-accent);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--burgundy);
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
+  animation: fade-up 1s var(--ease-out) 0.1s both;
 }
 
-.post-category {
-  display: block;
-  font-weight: 700;
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 1px;
-  color: var(--color-accent);
-  margin-bottom: 1rem;
+.lede {
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+  animation: fade-up 1s var(--ease-out) 0.2s both;
 }
 
-.post-date {
+.meta {
   font-size: 0.875rem;
   color: var(--color-text-light);
-  margin-top: 1rem;
+  margin: 0;
 }
 
-.post-main-image {
-  margin-bottom: 4rem;
-  border-radius: 30px;
+.post-photo {
+  margin: 0;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: var(--shadow-md);
+  background: var(--color-bg-warm);
+  animation: fade-up 1.2s var(--ease-out) 0.3s both;
 }
 
-.post-main-image img {
+.post-photo img {
   width: 100%;
-  aspect-ratio: 16/9;
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
+/* ============================================================
+   TEXTO DO POST (vem como HTML de blogPosts.ts)
+   ============================================================ */
 .post-body {
+  max-width: 44rem;
+  margin: 0 auto;
   font-size: 1.125rem;
   line-height: 1.8;
   color: var(--color-text);
 }
 
 .post-body :deep(p) {
-  margin-bottom: 2rem;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  margin-bottom: 1.5rem;
 }
 
-.post-body :deep(h3) {
-  margin-top: 3rem;
-  margin-bottom: 1.5rem;
-  color: var(--color-primary);
+/* Primeiro parágrafo como abertura do texto */
+.post-body :deep(p:first-child) {
+  font-size: 1.25rem;
+  line-height: 1.65;
+  color: var(--burgundy);
+}
+
+.post-body :deep(h2) {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  margin: 3rem 0 1.25rem;
 }
 
 .post-body :deep(ul) {
-  margin-bottom: 2rem;
-  padding-left: 1.5rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
 }
 
 .post-body :deep(li) {
+  position: relative;
+  padding: 0.9rem 0 0.9rem 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.post-body :deep(li:last-child) {
+  border-bottom: 1px solid var(--line);
+}
+
+.post-body :deep(li)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.65rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+
+.post-body :deep(a) {
+  color: var(--burgundy);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-underline-offset: 4px;
+}
+
+.post-body :deep(a:hover) {
+  text-decoration-color: var(--burgundy);
+}
+
+.post-body :deep(strong) {
+  color: var(--burgundy);
+  font-weight: 600;
+}
+
+/* ============================================================
+   AUTORA
+   ============================================================ */
+.author {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 1.25rem;
+  max-width: 44rem;
+  margin: clamp(3rem, 6vw, 4.5rem) auto clamp(4.5rem, 9vw, 7.5rem);
+  padding-top: 2rem;
+  border-top: 2px solid var(--burgundy);
+}
+
+.author img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author p {
   margin-bottom: 1rem;
 }
 
-.post-footer {
-  margin-top: 5rem;
-  padding-top: 5rem;
-  border-top: 1px solid var(--color-border);
+.author .author-name {
+  color: var(--burgundy);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  margin-bottom: 0.25rem;
 }
 
-.share-card {
-  text-align: center;
+/* ============================================================
+   LEIA TAMBÉM
+   ============================================================ */
+.related {
+  background: var(--color-bg-warm);
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: 1.5rem;
+}
+
+.related-card {
+  display: block;
+  color: inherit;
+}
+
+.related-photo {
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
   background: var(--color-bg);
 }
 
-.share-card h4 {
-  margin-bottom: 1rem;
+.related-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
 }
 
-.share-card p {
-  margin-bottom: 2rem;
+.related-card:hover .related-photo img {
+  transform: scale(1.04);
+}
+
+.related-card h3 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-head h1,
+  .lede,
+  .post-photo {
+    animation: none;
+  }
+
+  .back,
+  .related-photo img {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
+@media (max-width: 680px) {
+  .related-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .post-photo img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .post-body {
+    font-size: 1.0625rem;
+  }
+
+  .post-body :deep(p:first-child) {
+    font-size: 1.1875rem;
+  }
 }
 </style>
