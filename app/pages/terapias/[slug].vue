@@ -13,61 +13,43 @@ if (!therapy.value) {
 }
 
 const t = therapy
-const siteUrl = useRuntimeConfig().public.siteUrl.replace(/\/$/, '')
-const pageUrl = computed(() => `${siteUrl}/terapias/${t.value.slug}`)
 const whatsapp = computed(() => 'https://wa.me/5511966176405?text=' + encodeURIComponent(t.value.closing.message))
 
-useSeoMeta({
-  title: () => `${t.value.seoTitle} — Dra. Fernanda Moreno`,
-  description: () => t.value.seoDescription,
-  ogTitle: () => t.value.seoTitle,
-  ogDescription: () => t.value.seoDescription,
-  ogType: 'website',
-  ogUrl: () => pageUrl.value
+// Título, descrição e prévia ao compartilhar (endereço oficial vem do app.vue)
+usePageSeo({
+  title: () => t.value.seoTitle,
+  description: () => t.value.seoDescription
 })
 
 // Dados estruturados: serviço, trilha de navegação e perguntas frequentes
-useHead(() => ({
-  link: [{ rel: 'canonical', href: pageUrl.value }],
-  script: [{
-    type: 'application/ld+json',
-    innerHTML: JSON.stringify([
-      {
-        '@context': 'https://schema.org',
-        '@type': 'Service',
-        name: t.value.name,
-        serviceType: t.value.name,
-        description: t.value.seoDescription,
-        url: pageUrl.value,
-        areaServed: ['São Paulo - Zona Leste', 'Vale do Paraíba', 'Alto Tietê'],
-        provider: {
-          '@type': 'VeterinaryCare',
-          name: 'Dra. Fernanda Moreno — Medicina Veterinária Integrativa',
-          telephone: '+55 11 96617-6405',
-          url: `${siteUrl}/`
-        }
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Início', item: `${siteUrl}/` },
-          { '@type': 'ListItem', position: 2, name: 'Terapias', item: `${siteUrl}/servicos` },
-          { '@type': 'ListItem', position: 3, name: t.value.name, item: pageUrl.value }
-        ]
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: t.value.faqs.map(f => ({
-          '@type': 'Question',
-          name: f.question,
-          acceptedAnswer: { '@type': 'Answer', text: f.answer }
-        }))
-      }
-    ])
-  }]
-}))
+const absoluteUrl = useAbsoluteUrl()
+const business = useVetBusiness()
+useJsonLd(() => [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: t.value.name,
+    serviceType: t.value.name,
+    description: t.value.seoDescription,
+    url: absoluteUrl(`/terapias/${t.value.slug}`),
+    areaServed: business.areaServed,
+    provider: business
+  },
+  breadcrumbLd([
+    { name: 'Início', path: '/' },
+    { name: 'Terapias', path: '/servicos' },
+    { name: t.value.name, path: `/terapias/${t.value.slug}` }
+  ], absoluteUrl),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: t.value.faqs.map(f => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer }
+    }))
+  }
+])
 </script>
 
 <template>
@@ -254,7 +236,7 @@ useHead(() => ({
    ABERTURA
    ============================================================ */
 .intro {
-  padding: clamp(3rem, 6vw, 5rem) 0 clamp(4.5rem, 9vw, 7.5rem);
+  padding: clamp(3rem, 6vw, 5rem) 0 clamp(3.5rem, 9vw, 7.5rem);
 }
 
 .intro-grid {

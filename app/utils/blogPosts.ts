@@ -19,7 +19,7 @@ export const blogPosts: BlogPost[] = [
     title: 'O que é Medicina Veterinária Integrativa?',
     date: '15 Mai 2026',
     category: 'Saúde',
-    desc: 'Entenda como a união de terapias convencionais e complementares pode transformar a vida do seu pet.',
+    desc: 'Entenda como a união de terapias convencionais e complementares cuida do corpo e do comportamento do seu animal, e quando ela é indicada.',
     image: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?q=80&w=1000&auto=format&fit=crop',
     imageAlt: 'Filhote de golden retriever correndo na grama ao pôr do sol',
     content: `
@@ -39,12 +39,12 @@ export const blogPosts: BlogPost[] = [
     title: 'Acupuntura para cães idosos: benefícios',
     date: '10 Mai 2026',
     category: 'Reabilitação',
-    desc: 'Como a acupuntura ajuda no controle de dor e melhora da mobilidade em cães na terceira idade.',
+    desc: 'Como a acupuntura ajuda no controle da dor e na mobilidade de cães idosos, em quais casos é indicada e como são as sessões.',
     image: 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?q=80&w=1000&auto=format&fit=crop',
     imageAlt: 'Mãos de veterinária examinando um golden retriever',
     content: `
       <p>Com o passar dos anos, é comum que o cão passe a dormir mais, hesite antes de subir no sofá ou demore para levantar. Muitos tutores atribuem esses sinais "à idade", mas, com frequência, eles indicam dor crônica — principalmente articular e muscular.</p>
-      <p>A <a href="/terapias/acupuntura-veterinaria">acupuntura veterinária</a> é uma das ferramentas mais utilizadas no controle dessa dor. Por meio do estímulo de pontos específicos, ela atua na modulação da dor, no relaxamento muscular e na melhora da circulação local.</p>
+      <p>A <a href="/terapias/acupuntura-veterinaria/">acupuntura veterinária</a> é uma das ferramentas mais utilizadas no controle dessa dor. Por meio do estímulo de pontos específicos, ela atua na modulação da dor, no relaxamento muscular e na melhora da circulação local.</p>
       <h2>Quando a acupuntura pode ajudar:</h2>
       <ul>
         <li><strong>Artrose e displasias:</strong> alívio da dor e mais disposição para caminhar.</li>
@@ -52,7 +52,7 @@ export const blogPosts: BlogPost[] = [
         <li><strong>Pós-operatórios:</strong> apoio à recuperação funcional junto com a reabilitação.</li>
         <li><strong>Qualidade de vida:</strong> cães mais confortáveis tendem a ficar mais ativos e sociáveis.</li>
       </ul>
-      <p>As sessões costumam ser bem toleradas e são planejadas após uma avaliação física completa, incluindo exames ortopédico e neurológico. Assim, a acupuntura entra como parte de um plano individualizado, integrada aos demais cuidados que o seu cão já recebe, como a <a href="/terapias/fisioterapia-veterinaria">fisioterapia</a>.</p>
+      <p>As sessões costumam ser bem toleradas e são planejadas após uma avaliação física completa, incluindo exames ortopédico e neurológico. Assim, a acupuntura entra como parte de um plano individualizado, integrada aos demais cuidados que o seu cão já recebe, como a <a href="/terapias/fisioterapia-veterinaria/">fisioterapia</a>.</p>
     `
   },
   {
@@ -60,7 +60,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Ansiedade de separação em gatos',
     date: '05 Mai 2026',
     category: 'Comportamento',
-    desc: 'Dicas práticas de manejo ambiental para ajudar gatos que sofrem quando os tutores saem de casa.',
+    desc: 'Dicas práticas de manejo ambiental para gatos que sofrem quando os tutores saem de casa, e por que descartar a dor vem antes.',
     image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=1000&auto=format&fit=crop',
     imageAlt: 'Gato deitado olhando para a câmera',
     content: `
@@ -77,6 +77,16 @@ export const blogPosts: BlogPost[] = [
     `
   }
 ]
+
+// Data do post em formato ISO (AAAA-MM-DD), a partir do texto "15 Mai 2026"
+const MONTHS: Record<string, string> = {
+  jan: '01', fev: '02', mar: '03', abr: '04', mai: '05', jun: '06',
+  jul: '07', ago: '08', set: '09', out: '10', nov: '11', dez: '12'
+}
+export const postIsoDate = (post: BlogPost) => {
+  const [day, month, year] = post.date.split(' ')
+  return `${year}-${MONTHS[month.toLowerCase()]}-${day.padStart(2, '0')}`
+}
 
 // Tempo de leitura estimado (200 palavras por minuto), no mínimo 1 minuto
 export const readingTime = (post: BlogPost) => {

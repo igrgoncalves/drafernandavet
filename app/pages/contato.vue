@@ -2,10 +2,12 @@
 // Página Contato — novo layout: formulário como abertura, locais e perguntas frequentes.
 definePageMeta({ layout: 'site' })
 
-useSeoMeta({
-  title: 'Contato — Dra. Fernanda Moreno, Medicina Veterinária Integrativa',
+usePageSeo({
+  title: 'Contato e agendamento',
   description: 'Agende uma avaliação pelo WhatsApp. Atendimento em casa e em clínica em São Paulo e no Vale do Paraíba, e consultoria online de comportamento.'
 })
+
+useJsonLd(breadcrumbLd([{ name: 'Início', path: '/' }, { name: 'Contato', path: '/contato' }], useAbsoluteUrl()))
 
 const MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Rua Alonso Calhamares, 363, Penha, São Paulo')
 

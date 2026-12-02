@@ -45,7 +45,7 @@
 
 /* Espaçamento vertical padrão das seções */
 .site .band {
-  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+  padding: clamp(3.5rem, 9vw, 7.5rem) 0;
 }
 
 /* Link de ação sublinhado (substitui botões "pílula" no novo layout) */

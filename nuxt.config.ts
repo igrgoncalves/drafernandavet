@@ -31,6 +31,21 @@ export default defineNuxtConfig({
     }
   },
 
+  // Links internos com barra no final ("/sobre/"): o GitHub Pages redireciona
+  // "/sobre" para "/sobre/", e cada redirecionamento custa tempo e sinal de SEO
+  experimental: {
+    defaults: {
+      nuxtLink: { trailingSlash: 'append' }
+    }
+  },
+
+  // sitemap.xml e robots.txt são gerados no build (server/routes), com o siteUrl acima
+  nitro: {
+    prerender: {
+      routes: ['/sitemap.xml', '/robots.txt']
+    }
+  },
+
   components: [
     { path: '~/components/ui', pathPrefix: false },
     { path: '~/components/layout', pathPrefix: false },
@@ -42,9 +57,13 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'Dra. Fernanda Moreno - Medicina Veterinária Integrativa',
+      htmlAttrs: { lang: 'pt-BR' },
+      title: 'Dra. Fernanda Moreno — Medicina Veterinária Integrativa',
       meta: [
-        { name: 'description', content: 'Cuidado integral para animais: Acupuntura, Fisiatria, Comportamento e Reabilitação em São Paulo e região.' }
+        { name: 'description', content: 'Cuidado integral para animais: Acupuntura, Fisiatria, Comportamento e Reabilitação em São Paulo e região.' },
+        { name: 'theme-color', content: '#721e12' },
+        { property: 'og:site_name', content: 'Dra. Fernanda Moreno — Medicina Veterinária Integrativa' },
+        { property: 'og:locale', content: 'pt_BR' }
       ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },

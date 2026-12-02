@@ -3,10 +3,31 @@
 // Conteúdo baseado em util/infosite.txt.
 definePageMeta({ layout: 'site' })
 
-useSeoMeta({
-  title: 'Sobre — Dra. Fernanda Moreno, Medicina Veterinária Integrativa',
+usePageSeo({
+  title: 'Sobre a Dra. Fernanda Moreno, veterinária integrativa',
   description: 'Trajetória, formação e forma de trabalhar da Dra. Fernanda Moreno: clínica, reabilitação e comportamento integrados para cães, gatos e cavalos.'
 })
+
+// Dados estruturados: a profissional
+const siteUrl = useSiteUrl()
+const absoluteUrl = useAbsoluteUrl()
+useJsonLd([
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${siteUrl}/sobre#fernanda`,
+    name: 'Fernanda Moreno',
+    honorificPrefix: 'Dra.',
+    jobTitle: 'Médica veterinária',
+    url: absoluteUrl('/sobre'),
+    image: `${siteUrl}/images/fernanda-perfil.jpg`,
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidade São Judas Tadeu' },
+    knowsAbout: ['Medicina veterinária integrativa', 'Acupuntura veterinária', 'Fisiatria veterinária', 'Comportamento animal', 'Reabilitação de cães, gatos e cavalos'],
+    worksFor: { '@id': `${siteUrl}/#negocio` },
+    sameAs: ['https://instagram.com/meuvinculovet']
+  },
+  breadcrumbLd([{ name: 'Início', path: '/' }, { name: 'Sobre', path: '/sobre' }], absoluteUrl)
+])
 
 const baseURL = useRuntimeConfig().app.baseURL
 const MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Rua Alonso Calhamares, 363, Penha, São Paulo')

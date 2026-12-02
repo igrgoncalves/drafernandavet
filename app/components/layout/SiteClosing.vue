@@ -27,7 +27,7 @@ const whatsapp = computed(() => 'https://wa.me/5511966176405?text=' + encodeURIC
 
 <style scoped>
 .closing {
-  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+  padding: clamp(3.5rem, 9vw, 7.5rem) 0;
   background: var(--burgundy);
   color: var(--color-bg);
 }

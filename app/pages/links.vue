@@ -146,11 +146,9 @@ END:VCARD`
   document.body.removeChild(link)
 }
 
-useHead({
-  title: 'Links | Dra. Fernanda Moreno',
-  meta: [
-    { name: 'description', content: 'Acesse os canais oficiais da Dra. Fernanda Moreno - Medicina Veterinária Integrativa.' }
-  ]
+usePageSeo({
+  title: 'Links',
+  description: 'Canais oficiais da Dra. Fernanda Moreno, Medicina Veterinária Integrativa: WhatsApp, Instagram, site e cupons de parceiros.'
 })
 </script>
 

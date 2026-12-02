@@ -18,10 +18,32 @@ if (!service.value) {
 
 const other = computed(() => services.find(s => s.slug !== service.value.slug))
 
-useSeoMeta({
-  title: () => `${service.value.headline} — Dra. Fernanda Moreno`,
-  description: () => service.value.lede
+usePageSeo({
+  title: () => service.value.seoTitle,
+  description: () => service.value.lede,
+  image: () => service.value.image
 })
+
+// Dados estruturados: o serviço e a trilha de navegação
+const absoluteUrl = useAbsoluteUrl()
+const business = useVetBusiness()
+useJsonLd(() => [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.value.headline,
+    serviceType: service.value.name,
+    description: service.value.lede,
+    url: absoluteUrl(`/servicos/${service.value.slug}`),
+    areaServed: business.areaServed,
+    provider: business
+  },
+  breadcrumbLd([
+    { name: 'Início', path: '/' },
+    { name: 'Serviços', path: '/servicos' },
+    { name: service.value.name, path: `/servicos/${service.value.slug}` }
+  ], absoluteUrl)
+])
 </script>
 
 <template>

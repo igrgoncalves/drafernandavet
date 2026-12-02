@@ -2,12 +2,15 @@
 // Blog — novo layout. Posts em app/utils/blogPosts.ts (o primeiro é o mais recente).
 definePageMeta({ layout: 'site' })
 
-useSeoMeta({
-  title: 'Blog — Dra. Fernanda Moreno, Medicina Veterinária Integrativa',
-  description: 'Artigos sobre dor, reabilitação, comportamento e bem-estar de cães, gatos e cavalos, escritos pela Dra. Fernanda Moreno.'
+const [featured, ...others] = blogPosts
+
+usePageSeo({
+  title: 'Blog: dor, reabilitação e comportamento animal',
+  description: 'Artigos sobre dor, reabilitação, comportamento e bem-estar de cães, gatos e cavalos, escritos pela Dra. Fernanda Moreno.',
+  image: featured.image
 })
 
-const [featured, ...others] = blogPosts
+useJsonLd(breadcrumbLd([{ name: 'Início', path: '/' }, { name: 'Blog', path: '/blog' }], useAbsoluteUrl()))
 </script>
 
 <template>
@@ -102,7 +105,7 @@ const [featured, ...others] = blogPosts
    DESTAQUE
    ============================================================ */
 .featured-wrap {
-  padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
+  padding-bottom: clamp(3.5rem, 9vw, 7.5rem);
 }
 
 .featured {

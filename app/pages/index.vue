@@ -13,7 +13,14 @@ const slides = [
 const activeSlide = ref(0)
 let slideTimer = null
 
+// A 2ª e a 3ª foto só começam a baixar depois que a página carregou:
+// a primeira dobra fica mais leve (a troca de slide só acontece após 6 s)
+const slidesReady = ref(false)
+const loadSlides = () => { slidesReady.value = true }
+useEventListener('load', loadSlides)
+
 onMounted(() => {
+  if (document.readyState === 'complete') loadSlides()
   // Slides trocam sempre; com "reduzir movimento" no sistema, a troca é só um
   // esmaecimento, sem zoom (ver CSS)
   slideTimer = setInterval(() => {
@@ -23,10 +30,28 @@ onMounted(() => {
 
 onUnmounted(() => clearInterval(slideTimer))
 
-useSeoMeta({
-  title: 'Dra. Fernanda Moreno — Medicina Veterinária Integrativa em SP',
+usePageSeo({
+  title: 'Dra. Fernanda Moreno: veterinária integrativa em SP',
   description: 'Avaliação física e comportamental integrada para cães, gatos e cavalos. Acupuntura, fisiatria e comportamento em São Paulo e Vale do Paraíba.'
 })
+
+// Dados estruturados: o site e a profissional (atendimento no local do cliente)
+const siteUrl = useSiteUrl()
+useJsonLd([
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Dra. Fernanda Moreno — Medicina Veterinária Integrativa',
+    url: `${siteUrl}/`,
+    inLanguage: 'pt-BR'
+  },
+  {
+    '@context': 'https://schema.org',
+    ...useVetBusiness(),
+    description: 'Medicina veterinária integrativa para cães, gatos e cavalos: acupuntura, fisioterapia, reabilitação e comportamento.',
+    founder: { '@id': `${siteUrl}/sobre#fernanda` }
+  }
+])
 
 const WHATSAPP = 'https://wa.me/5511966176405?text=' + encodeURIComponent('Olá, Dra. Fernanda! Vim pelo site e gostaria de conversar sobre o meu animal.')
 
@@ -77,13 +102,14 @@ const places = [
 
 <template>
   <div class="ht site">
+    <main>
     <!-- ============ PRIMEIRA DOBRA: retrato + manifesto ============ -->
     <section class="hero">
       <figure class="portrait">
         <img
           v-for="(s, i) in slides"
           :key="s.src"
-          :src="s.src"
+          :src="i === 0 || slidesReady ? s.src : undefined"
           :alt="s.alt"
           :class="['slide', { active: i === activeSlide }]"
           :aria-hidden="i !== activeSlide"
@@ -100,14 +126,11 @@ const places = [
         <SiteNav />
 
         <div class="manifesto">
-          <h1 aria-label="Corpo e mente não adoecem separados.">
-            <span
-              v-for="(w, i) in manifesto"
-              :key="i"
-              :class="['w', { accent: w === 'não' }]"
-              :style="{ '--i': i }"
-              aria-hidden="true"
-            >{{ w }} </span>
+          <!-- Espaço real entre as palavras: sem ele, o Google lia "Corpoementenão..." -->
+          <h1>
+            <template v-for="(w, i) in manifesto" :key="i">
+              <span :class="['w', { accent: w === 'não' }]" :style="{ '--i': i }">{{ w }}</span>{{ i < manifesto.length - 1 ? ' ' : '' }}
+            </template>
           </h1>
           <p class="lede">
             Antes de tratar um comportamento como emocional, investigo a dor. Antes de tratar a dor, entendo a rotina.
@@ -252,6 +275,7 @@ const places = [
 
     <FAQSection />
     <ContactSection />
+    </main>
     <TheFooter />
   </div>
 </template>
@@ -259,7 +283,7 @@ const places = [
 <style scoped>
 /* Base compartilhada (cores, .wrap, h2, .link-cta) em assets/css/site.css */
 .ht section:not(.hero) {
-  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+  padding: clamp(3.5rem, 9vw, 7.5rem) 0;
 }
 
 /* ============================================================
@@ -358,7 +382,6 @@ const places = [
 
 .manifesto .w {
   display: inline-block;
-  margin-right: 0.24em; /* espaço entre palavras (inline-block não preserva o espaço do template) */
   animation: word-in 0.9s var(--ease-out) both;
   animation-delay: calc(0.45s + var(--i) * 0.09s);
 }
@@ -875,8 +898,9 @@ const places = [
     padding: 2.75rem 0 2.5rem;
   }
 
+  /* Foto mais baixa no celular, para não empurrar o conteúdo */
   .portrait {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 3;
   }
 
   .creds {
@@ -912,7 +936,7 @@ const places = [
   }
 
   .sp {
-    min-height: 24rem;
+    min-height: 20rem;
   }
 
   /* Formação: as três principais empilham, separadas por linhas horizontais */
@@ -922,7 +946,21 @@ const places = [
 
   .edu-main li,
   .edu-main li:first-child {
-    padding: 2rem 0;
+    padding: 1.5rem 0;
+  }
+
+  /* Formação mais compacta: ícone menor e mais perto do título */
+  .edu-icon {
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .edu-main p {
+    margin-bottom: 0.85rem;
+  }
+
+  .edu-head {
+    margin-bottom: 2rem;
   }
 
   .edu-main li + li {
@@ -932,6 +970,15 @@ const places = [
 
   .edu-extra ul {
     grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .education .edu-cta {
+    margin-top: 2.25rem;
+  }
+
+  .manifesto {
+    padding: 2rem 0 2.25rem;
   }
 }
 </style>

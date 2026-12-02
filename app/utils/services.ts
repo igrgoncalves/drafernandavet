@@ -13,6 +13,8 @@ export interface Service {
   slug: string
   name: string
   headline: string
+  /** Título da aba / Google (até ~60 caracteres) */
+  seoTitle: string
   lede: string
   image: string
   imageAlt: string
@@ -32,6 +34,7 @@ export const services: Service[] = [
     slug: 'pequenos-animais',
     name: 'Cães e gatos',
     headline: 'Reabilitação e comportamento para cães e gatos',
+    seoTitle: 'Reabilitação e comportamento para cães e gatos em SP',
     lede: 'Alívio da dor silenciosa, reabilitação física e manejo comportamental positivo para devolver mobilidade e qualidade de vida ao seu animal.',
     image: 'https://images.unsplash.com/photo-1544568100-847a948585b9?q=80&w=1000&auto=format&fit=crop',
     imageAlt: 'Cão de pelagem caramelo ao ar livre',
@@ -66,7 +69,7 @@ export const services: Service[] = [
       title: 'Tratamentos mais usados',
       subtitle: 'Protocolos confortáveis e respeitosos, montados para cada caso.',
       items: [
-        { icon: 'ph:flashlight', title: 'Laserterapia', text: 'Luz terapêutica indolor que acelera a regeneração, desinflama e alivia dores articulares como artrose e displasia.', to: '/terapias/fisioterapia-veterinaria' },
+        { icon: 'ph:flashlight', title: 'Laserterapia', text: 'Luz terapêutica indolor que acelera a regeneração, desinflama e alivia dores articulares como artrose e displasia.', to: '/terapias/laserterapia' },
         { icon: 'ph:needle', title: 'Acupuntura', text: 'Estímulo de pontos que modulam o sistema nervoso, liberam endorfinas e aliviam a dor sem sobrecarregar os rins.', to: '/terapias/acupuntura-veterinaria' },
         { icon: 'ph:waves', title: 'Esteira aquática e cinesioterapia', text: 'Caminhada na água morna e exercícios assistidos, com pranchas de equilíbrio, para recuperar força sem impacto.', to: '/terapias/esteira-aquatica' },
         { icon: 'ph:house-line', title: 'Manejo ambiental e comportamental', text: 'Adaptações na casa (rampas, pisos antiderrapantes) e suporte de comportamento com adestramento positivo.' }
@@ -82,6 +85,7 @@ export const services: Service[] = [
     slug: 'equinos',
     name: 'Equinos',
     headline: 'Cuidado integrativo para equinos de trabalho e reprodução',
+    seoTitle: 'Acupuntura e fisioterapia para cavalos no Vale do Paraíba',
     lede: 'Alívio de dores silenciosas, fertilidade e disposição na lida. Atendimento no próprio haras ou propriedade, de forma calma e respeitosa.',
     image: 'https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?q=80&w=1000&auto=format&fit=crop',
     imageAlt: 'Cavalo branco galopando',

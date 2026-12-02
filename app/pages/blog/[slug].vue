@@ -17,10 +17,36 @@ const baseURL = useRuntimeConfig().app.baseURL
 const bodyHtml = computed(() => post.value.content.replace(/href="\//g, `href="${baseURL}`))
 const closingMessage = computed(() => `Olá, Dra. Fernanda! Li o artigo “${post.value.title}” e gostaria de conversar sobre o meu animal.`)
 
-useSeoMeta({
-  title: () => `${post.value.title} — Blog da Dra. Fernanda Moreno`,
-  description: () => post.value.desc
+usePageSeo({
+  title: () => post.value.title,
+  description: () => post.value.desc,
+  image: () => post.value.image,
+  type: 'article'
 })
+useSeoMeta({ articlePublishedTime: () => postIsoDate(post.value) })
+
+// Dados estruturados: artigo (autora, data, imagem) e trilha de navegação
+const siteUrl = useSiteUrl()
+const absoluteUrl = useAbsoluteUrl()
+useJsonLd(() => [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.value.title,
+    description: post.value.desc,
+    image: ogImageUrl(post.value.image),
+    datePublished: postIsoDate(post.value),
+    inLanguage: 'pt-BR',
+    mainEntityOfPage: absoluteUrl(`/blog/${post.value.slug}`),
+    author: { '@type': 'Person', '@id': `${siteUrl}/sobre#fernanda`, name: 'Dra. Fernanda Moreno', url: absoluteUrl('/sobre') },
+    publisher: { '@id': `${siteUrl}/#negocio`, name: 'Dra. Fernanda Moreno — Medicina Veterinária Integrativa' }
+  },
+  breadcrumbLd([
+    { name: 'Início', path: '/' },
+    { name: 'Blog', path: '/blog' },
+    { name: post.value.title, path: `/blog/${post.value.slug}` }
+  ], absoluteUrl)
+])
 </script>
 
 <template>
@@ -241,7 +267,7 @@ useSeoMeta({
   grid-template-columns: 64px 1fr;
   gap: 1.25rem;
   max-width: 44rem;
-  margin: clamp(3rem, 6vw, 4.5rem) auto clamp(4.5rem, 9vw, 7.5rem);
+  margin: clamp(3rem, 6vw, 4.5rem) auto clamp(3.5rem, 9vw, 7.5rem);
   padding-top: 2rem;
   border-top: 2px solid var(--burgundy);
 }

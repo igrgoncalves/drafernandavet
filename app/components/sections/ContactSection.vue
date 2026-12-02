@@ -109,7 +109,7 @@ const titleTag = computed(() => (props.page ? 'h1' : 'h2'))
 
 <style scoped>
 .contact {
-  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+  padding: clamp(3.5rem, 9vw, 7.5rem) 0;
   background: var(--color-bg);
 }
 

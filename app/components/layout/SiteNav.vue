@@ -2,10 +2,12 @@
 // Menu do novo layout, usado na home e no layout "site" (demais páginas).
 // Desktop: o menu fica solto no lugar onde o componente foi colocado e, ao rolar,
 // desliza até o centro virando uma cápsula; ao voltar ao topo, retorna ao lugar.
-// Tablet/celular: o menu fica parado na página e o TheHeader (com menu
-// hambúrguer) desce do topo ao rolar.
+// Tablet/celular: a cápsula TheHeader (com botão de menu) fica fixa no topo
+// desde o início, no lugar da linha de links.
 const { y: scrollY } = useWindowScroll()
 const isScrolled = computed(() => scrollY.value > 80)
+// No tablet/celular a cápsula com menu fica sempre ativa (ver CSS)
+const isCompact = useMediaQuery('(max-width: 1024px)')
 
 const WHATSAPP = 'https://wa.me/5511966176405?text=' + encodeURIComponent('Olá, Dra. Fernanda! Vim pelo site e gostaria de conversar sobre o meu animal.')
 
@@ -50,8 +52,8 @@ onMounted(settle)
 </script>
 
 <template>
-  <!-- Tablet/celular: cápsula com menu hambúrguer desce ao rolar -->
-  <div :class="['floating-menu', { visible: isScrolled }]" :inert="!isScrolled">
+  <!-- Tablet/celular: cápsula com botão de menu, sempre visível -->
+  <div :class="['floating-menu', { visible: isScrolled }]" :inert="!isScrolled && !isCompact">
     <TheHeader />
   </div>
 
@@ -209,53 +211,32 @@ onMounted(settle)
   pointer-events: auto;
 }
 
+/* Tablet/celular: a cápsula com botão de menu (TheHeader) fica sempre visível
+   no topo e substitui a linha de links, que não cabe em telas estreitas.
+   O "trilho" vira só um espaço reservado para a cápsula fixa. */
 @media (max-width: 1024px) {
   .floating-menu {
     display: block;
   }
 
+  .floating-menu :deep(.the-header) {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
   .topbar-slot {
-    height: auto;
+    height: 5.5rem;
   }
 
-  .topbar,
-  .topbar.docked {
-    position: static;
-    padding: 0;
-    background: none;
-    border: none;
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-
-  .docked .brand-icon {
-    margin-left: -8px;
-    background: none;
-    color: var(--color-primary);
-  }
-
-  .topbar.docked .nav-wa {
-    background: none;
-    color: var(--color-primary);
-    margin: 0 -1.25rem;
+  .topbar {
+    display: none;
   }
 }
 
-@media (max-width: 680px) {
-  .topbar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-  }
-
-  .topbar nav {
-    width: 100%;
-    overflow-x: auto;
-    gap: 1.25rem;
-    font-size: 0.875rem;
-    padding-bottom: 0.25rem;
-    scrollbar-width: none;
+@media (max-width: 768px) {
+  .topbar-slot {
+    height: 4.5rem;
   }
 }
 </style>

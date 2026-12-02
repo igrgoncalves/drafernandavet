@@ -152,9 +152,9 @@ export const therapies: Therapy[] = [
       title: 'Técnicas que fazem parte',
       items: [
         { name: 'Esteira aquática', text: 'Caminhada na água morna, com menos peso nas articulações.', to: '/terapias/esteira-aquatica' },
-        { name: 'Laserterapia', text: 'Luz que acelera a cicatrização e reduz a inflamação.' },
+        { name: 'Laserterapia', text: 'Luz que acelera a cicatrização e reduz a inflamação.', to: '/terapias/laserterapia' },
         { name: 'Eletroterapia', text: 'Estímulos elétricos para dor e perda muscular.' },
-        { name: 'Campo magnético', text: 'Apoio a ossos, edemas e inflamações.' },
+        { name: 'Campo magnético', text: 'Apoio a ossos, edemas e inflamações.', to: '/terapias/campo-magnetico' },
         { name: 'Infrassom', text: 'Vibração que solta contraturas profundas.' },
         { name: 'Cinesioterapia', text: 'Exercícios guiados de força e equilíbrio.' }
       ]
@@ -243,7 +243,7 @@ export const therapies: Therapy[] = [
       title: 'Formas de aplicação',
       items: [
         { name: 'Acupuntura com agulhas', text: 'A forma clássica, com agulhas finas e descartáveis.' },
-        { name: 'Eletroacupuntura', text: 'Agulhas com leve estímulo elétrico, para dor intensa, coluna e nervos.' },
+        { name: 'Eletroacupuntura', text: 'Agulhas com leve estímulo elétrico, para dor intensa, coluna e nervos.', to: '/terapias/eletroacupuntura' },
         { name: 'Moxabustão', text: 'Calor terapêutico aplicado sobre os pontos, para dores crônicas.' }
       ]
     },
@@ -313,6 +313,270 @@ export const therapies: Therapy[] = [
       title: 'Vamos ver se a acupuntura pode ajudar o seu animal?',
       text: 'Tudo começa por uma avaliação. Me conte o que está acontecendo e eu indico o melhor caminho.',
       message: 'Olá, Dra. Fernanda! Vim pela página de acupuntura e gostaria de saber se é indicada para o meu animal.'
+    }
+  },
+  {
+    slug: 'laserterapia',
+    name: 'Laserterapia',
+    seoTitle: 'Laserterapia veterinária na Zona Leste de SP',
+    seoDescription: 'Laserterapia para cães, gatos e cavalos: cicatrização, inflamação, dor articular e pós-operatório. Sessões rápidas e indolores, em clínica ou em casa.',
+    headline: 'Laserterapia veterinária para cães, gatos e cavalos',
+    lede: 'Luz de baixa intensidade que acelera a cicatrização, diminui a inflamação e alivia a dor. Sessões rápidas, indolores e bem toleradas, inclusive por gatos.',
+    facts: [
+      { label: 'Onde', value: 'Em clínica ou em casa' },
+      { label: 'Para', value: 'Cães, gatos e cavalos' },
+      { label: 'Sessão', value: 'De 5 a 20 minutos' }
+    ],
+    toolkit: {
+      title: 'Onde o laser mais ajuda',
+      items: [
+        { name: 'Feridas e cicatrizes', text: 'Cortes cirúrgicos e feridas que demoram a fechar.' },
+        { name: 'Articulações', text: 'Artrose, displasia e dor articular crônica.', to: '/terapias/fisioterapia-veterinaria' },
+        { name: 'Músculos e tendões', text: 'Contraturas, distensões e tendinites.' },
+        { name: 'Pele', text: 'Lesões por lambedura e inflamações localizadas.' }
+      ]
+    },
+    benefitsTitle: 'Como o laser age',
+    benefits: [
+      { title: 'Acelera a regeneração', text: 'A luz estimula as células a produzirem mais energia, o que acelera a recuperação dos tecidos.' },
+      { title: 'Reduz a inflamação', text: 'Diminui o inchaço e a vermelhidão, aliviando a região tratada.' },
+      { title: 'Alivia a dor', text: 'Age sobre os nervos da região e reduz a sensação de dor.' },
+      { title: 'Indolor e rápido', text: 'O animal sente no máximo um calor leve. Muitas sessões duram poucos minutos.' }
+    ],
+    indications: [
+      { title: 'Pós-operatório', text: 'Cicatrização mais rápida da ferida cirúrgica e menos dor nos primeiros dias.' },
+      { title: 'Artrose e displasia', text: 'Alívio da dor e da inflamação nas articulações.' },
+      { title: 'Lesões musculares e tendinites', text: 'Recuperação de distensões, contraturas e tendões inflamados.' },
+      { title: 'Coluna', text: 'Apoio no controle da dor em problemas de coluna, junto com outras terapias.' },
+      { title: 'Feridas e lambedura', text: 'Feridas crônicas e lesões causadas por lambedura constante.' },
+      { title: 'Cavalos', text: 'Tendinites, feridas e dores no dorso, aplicado no próprio haras.' }
+    ],
+    signs: [
+      'Ferida que demora a cicatrizar',
+      'Lambe sempre o mesmo ponto',
+      'Inchaço ou dor ao toque numa articulação',
+      'Recuperação lenta depois de uma cirurgia',
+      'Rigidez ao levantar'
+    ],
+    session: [
+      { title: 'Avaliação', text: 'Exame da região e do quadro geral, para definir a dose de luz e os pontos de aplicação.' },
+      { title: 'Proteção dos olhos', text: 'O animal e quem está na sala usam proteção, porque a luz não pode atingir os olhos.' },
+      { title: 'Aplicação', text: 'A ponteira passa sobre a região por alguns minutos. Não dói e quase não esquenta.' },
+      { title: 'Frequência', text: 'No início, em geral de duas a três vezes por semana, espaçando com a melhora.' }
+    ],
+    where: {
+      title: 'Em clínica ou em casa',
+      text: 'O aparelho de laser é portátil. As sessões podem acontecer na clínica parceira ou em casa, onde o animal fica mais tranquilo. Para cavalos, a aplicação é feita no haras ou na propriedade.',
+      details: [
+        'Em casa: São Paulo (Zona Leste) e Vale do Paraíba / Alto Tietê',
+        'Clínica: Fisio Care Pet — Rua Alonso Calhamares, 363 (Pet Shop Bicho Solto), Penha, São Paulo',
+        'Cavalos: haras, propriedades rurais e centros de criação'
+      ]
+    },
+    species: [
+      { name: 'Cães', text: 'Do pós-operatório à artrose do cão idoso.', to: '/servicos/pequenos-animais' },
+      { name: 'Gatos', text: 'Uma das terapias mais bem aceitas por gatos: rápida, sem agulhas e com pouco manuseio.', to: '/servicos/pequenos-animais' },
+      { name: 'Cavalos', text: 'Tendões, feridas e dores no dorso, no próprio haras.', to: '/servicos/equinos' }
+    ],
+    cautionsIntro: 'O laser é seguro quando bem aplicado, mas não deve ser usado em algumas situações:',
+    cautions: [
+      'Sobre tumores ou suspeita de câncer',
+      'Diretamente nos olhos (a proteção é obrigatória)',
+      'Sobre o abdômen de fêmeas gestantes',
+      'Sobre áreas com sangramento ativo',
+      'Sobre as regiões de crescimento dos ossos em filhotes'
+    ],
+    faqs: [
+      { question: 'A laserterapia dói?', answer: 'Não. O animal sente no máximo um calor leve na região. A maioria fica tranquila e alguns até cochilam durante a sessão.' },
+      { question: 'Precisa raspar o pelo?', answer: 'Nem sempre. Pelo muito denso ou escuro absorve parte da luz, então em alguns casos a tosa da região melhora o resultado. Isso é avaliado caso a caso.' },
+      { question: 'Quantas sessões são necessárias?', answer: 'Depende do quadro. Feridas costumam responder em poucas sessões; dores crônicas, como artrose, pedem um tratamento mais longo, com sessões de manutenção.' },
+      { question: 'Pode ser combinado com outros tratamentos?', answer: 'Sim. O laser costuma ser usado junto com a acupuntura, os exercícios e as demais técnicas de fisioterapia.' },
+      { question: 'Gatos aceitam bem?', answer: 'Sim. Por ser rápido, silencioso e sem agulhas, é uma das terapias mais bem toleradas pelos gatos.' }
+    ],
+    related: [
+      { label: 'Fisioterapia veterinária', to: '/terapias/fisioterapia-veterinaria', text: 'O laser é uma das técnicas da reabilitação.' },
+      { label: 'Campo magnético', to: '/terapias/campo-magnetico', text: 'Outra terapia suave, muito combinada com o laser.' },
+      { label: 'Acupuntura veterinária', to: '/terapias/acupuntura-veterinaria', text: 'Alívio da dor que complementa o laser.' }
+    ],
+    closing: {
+      title: 'Vamos ver se a laserterapia pode ajudar o seu animal?',
+      text: 'Tudo começa por uma avaliação. Me conte o que está acontecendo e eu indico o melhor caminho.',
+      message: 'Olá, Dra. Fernanda! Vim pela página de laserterapia e gostaria de saber se é indicada para o meu animal.'
+    }
+  },
+  {
+    slug: 'eletroacupuntura',
+    name: 'Eletroacupuntura',
+    seoTitle: 'Eletroacupuntura veterinária: coluna, nervos e dor',
+    seoDescription: 'Eletroacupuntura para cães, gatos e cavalos com hérnia de disco, dor na coluna, paralisias e dor intensa. Em casa, em clínica na Zona Leste ou no haras.',
+    headline: 'Eletroacupuntura veterinária para coluna, nervos e dor intensa',
+    lede: 'Agulhas de acupuntura ligadas a um aparelho que envia um estímulo elétrico suave. O efeito sobre a dor e sobre os nervos é mais intenso, o que faz dela uma aliada em problemas de coluna e paralisias.',
+    facts: [
+      { label: 'Onde', value: 'Em casa, em clínica ou no haras' },
+      { label: 'Para', value: 'Cães, gatos e cavalos' },
+      { label: 'Sessão', value: 'Cerca de 20 a 30 minutos' }
+    ],
+    toolkit: {
+      title: 'Acupuntura e eletroacupuntura',
+      items: [
+        { name: 'Acupuntura', text: 'Agulhas finas nos pontos, sem estímulo elétrico. Indicada para a maioria dos casos.', to: '/terapias/acupuntura-veterinaria' },
+        { name: 'Eletroacupuntura', text: 'As mesmas agulhas, ligadas a um estímulo elétrico suave e ajustável. Efeito mais forte sobre dor e nervos.' },
+        { name: 'Na prática', text: 'As duas costumam ser combinadas na mesma sessão, conforme a resposta do animal.' }
+      ]
+    },
+    benefitsTitle: 'Por que o estímulo elétrico faz diferença',
+    benefits: [
+      { title: 'Analgesia mais forte', text: 'O estímulo contínuo potencializa a liberação de substâncias que controlam a dor.' },
+      { title: 'Estimula os nervos', text: 'Ajuda na recuperação da função em lesões neurológicas, como fraqueza e paralisias.' },
+      { title: 'Ajuste fino', text: 'Frequência e intensidade são ajustadas conforme o objetivo e o conforto do animal.' },
+      { title: 'Menos medicação', text: 'Pode reduzir a necessidade de analgésicos, sempre com acompanhamento.' }
+    ],
+    indications: [
+      { title: 'Hérnia de disco', text: 'Casos com ou sem cirurgia, conforme o exame neurológico.' },
+      { title: 'Paralisias e fraqueza', text: 'Perda de força ou de movimento nas patas.' },
+      { title: 'Dor na coluna', text: 'Dor cervical e lombar, aguda ou crônica.' },
+      { title: 'Pós-operatório de coluna', text: 'Recuperação da função depois da cirurgia, com liberação do cirurgião.' },
+      { title: 'Dor crônica intensa', text: 'Quando a acupuntura tradicional sozinha não é suficiente.' },
+      { title: 'Cavalos', text: 'Dor no dorso e na região lombar, aplicada no próprio haras.' }
+    ],
+    signs: [
+      'Arrasta ou cruza as patas traseiras ao andar',
+      'Grita ou treme quando é tocado nas costas',
+      'Anda curvado ou com a cabeça baixa',
+      'Perdeu força nas patas',
+      'Não consegue mais subir escadas ou no sofá'
+    ],
+    session: [
+      { title: 'Avaliação neurológica', text: 'Exame completo para localizar a lesão e saber se a eletroacupuntura é indicada.' },
+      { title: 'Colocação das agulhas', text: 'Agulhas finas e descartáveis nos pontos escolhidos para o caso.' },
+      { title: 'Estímulo ajustado', text: 'O aparelho é ligado às agulhas. O animal sente no máximo um formigamento leve.' },
+      { title: 'Frequência', text: 'No início, em geral de uma a duas vezes por semana, conforme a evolução.' }
+    ],
+    where: {
+      title: 'Onde o seu animal estiver',
+      text: 'O aparelho é portátil. As sessões podem acontecer em casa, na clínica parceira ou no haras.',
+      details: [
+        'Em casa: São Paulo (Zona Leste) e Vale do Paraíba / Alto Tietê',
+        'Clínica: Fisio Care Pet — Rua Alonso Calhamares, 363 (Pet Shop Bicho Solto), Penha, São Paulo',
+        'Cavalos: haras, propriedades rurais e centros de criação'
+      ]
+    },
+    species: [
+      { name: 'Cães', text: 'Muito usada em raças com tendência a hérnia de disco, como dachshund, buldogue francês e shih-tzu.', to: '/servicos/pequenos-animais' },
+      { name: 'Gatos', text: 'Indicada em dores de coluna e alterações neurológicas, com sessões curtas.', to: '/servicos/pequenos-animais' },
+      { name: 'Cavalos', text: 'Dor no dorso e na região lombar em cavalos de trabalho.', to: '/servicos/equinos' }
+    ],
+    cautionsIntro: 'A eletroacupuntura pede alguns cuidados a mais que a acupuntura tradicional:',
+    cautions: [
+      'Convulsões não controladas',
+      'Doença cardíaca grave ou uso de marca-passo',
+      'Gestação',
+      'Feridas, infecções ou tumores na região dos pontos',
+      'Animais muito agitados (a adaptação é feita aos poucos)'
+    ],
+    faqs: [
+      { question: 'Dá choque?', answer: 'Não como um choque. O estímulo é muito suave e regulado para o conforto do animal, que sente no máximo um formigamento leve.' },
+      { question: 'Qual a diferença para a acupuntura?', answer: 'As agulhas são as mesmas. Na eletroacupuntura, elas recebem um estímulo elétrico que intensifica o efeito sobre a dor e sobre os nervos.' },
+      { question: 'Serve para hérnia de disco sem cirurgia?', answer: 'Pode ajudar em casos indicados pelo exame neurológico. Casos graves podem precisar de cirurgia, e a avaliação é que define o caminho.' },
+      { question: 'Quantas sessões são necessárias?', answer: 'Depende da lesão e de há quanto tempo ela existe. A resposta é acompanhada a cada sessão e o plano é ajustado nas reavaliações.' },
+      { question: 'O animal precisa ser sedado?', answer: 'Não. A sessão é feita com o animal acordado, num ambiente tranquilo para ele.' }
+    ],
+    related: [
+      { label: 'Acupuntura veterinária', to: '/terapias/acupuntura-veterinaria', text: 'A base da eletroacupuntura, para a maioria dos casos.' },
+      { label: 'Fisioterapia veterinária', to: '/terapias/fisioterapia-veterinaria', text: 'Reabilitação da marcha e da força depois da lesão.' },
+      { label: 'Cães e gatos', to: '/servicos/pequenos-animais', text: 'Reabilitação, dor crônica e comportamento.' }
+    ],
+    closing: {
+      title: 'Seu animal está com dor na coluna ou perdeu força nas patas?',
+      text: 'Uma avaliação neurológica mostra a causa e se a eletroacupuntura é indicada. Me conte o que está acontecendo.',
+      message: 'Olá, Dra. Fernanda! Vim pela página de eletroacupuntura e gostaria de saber se é indicada para o meu animal.'
+    }
+  },
+  {
+    slug: 'campo-magnetico',
+    name: 'Campo magnético',
+    seoTitle: 'Campo magnético (magnetoterapia) veterinária em SP',
+    seoDescription: 'Magnetoterapia para cães e gatos: apoio à consolidação de fraturas, redução de inchaço e inflamação e alívio da dor. Sessões tranquilas, sem dor.',
+    headline: 'Campo magnético para cães e gatos: magnetoterapia veterinária',
+    lede: 'Um campo magnético pulsado, aplicado por uma almofada ou bobina, estimula a recuperação de ossos e tecidos e ajuda a controlar a inflamação. O animal só precisa ficar deitado.',
+    facts: [
+      { label: 'Onde', value: 'Em clínica ou em casa' },
+      { label: 'Para', value: 'Cães e gatos' },
+      { label: 'Sessão', value: 'Cerca de 20 a 40 minutos' }
+    ],
+    toolkit: {
+      title: 'Costuma ser combinado com',
+      items: [
+        { name: 'Laserterapia', text: 'Para cicatrização e inflamação localizada.', to: '/terapias/laserterapia' },
+        { name: 'Fisioterapia', text: 'Exercícios e técnicas de reabilitação.', to: '/terapias/fisioterapia-veterinaria' },
+        { name: 'Acupuntura', text: 'Para o controle da dor.', to: '/terapias/acupuntura-veterinaria' }
+      ]
+    },
+    benefitsTitle: 'Como o campo magnético age',
+    benefits: [
+      { title: 'Apoio aos ossos', text: 'Estimula a formação óssea e ajuda na consolidação de fraturas.' },
+      { title: 'Menos inchaço', text: 'Melhora a circulação e a drenagem, reduzindo edemas e hematomas.' },
+      { title: 'Controle da dor', text: 'Ajuda a diminuir a inflamação e o desconforto na região.' },
+      { title: 'Atravessa curativos', text: 'Age através do pelo, de bandagens e de talas, sem precisar tocar a pele.' }
+    ],
+    indications: [
+      { title: 'Fraturas', text: 'Apoio à consolidação óssea, inclusive no pós-operatório ortopédico.' },
+      { title: 'Artrose e displasia', text: 'Alívio da dor e da inflamação nas articulações.' },
+      { title: 'Edemas e hematomas', text: 'Inchaços que demoram a diminuir.' },
+      { title: 'Tendões e ligamentos', text: 'Lesões e inflamações em recuperação.' },
+      { title: 'Coluna', text: 'Apoio no controle da dor, junto com outras terapias.' },
+      { title: 'Animais idosos', text: 'Dor crônica em pacientes que toleram pouco manuseio.' }
+    ],
+    signs: [
+      'Inchaço que demora a sumir',
+      'Fratura em recuperação',
+      'Dor ao se movimentar',
+      'Rigidez nas articulações',
+      'Recuperação lenta de uma lesão'
+    ],
+    session: [
+      { title: 'Avaliação', text: 'Exame do quadro e da região, para definir o tempo e a intensidade do campo.' },
+      { title: 'Posicionamento', text: 'O animal deita sobre a almofada ou fica com a bobina próxima da região.' },
+      { title: 'Aplicação', text: 'Não dói e não esquenta. Muitos animais dormem durante a sessão.' },
+      { title: 'Frequência', text: 'No início, em geral várias vezes por semana, espaçando com a melhora.' }
+    ],
+    where: {
+      title: 'Em clínica ou em casa',
+      text: 'A sessão é tranquila e pode acontecer na clínica parceira ou em casa, onde o animal descansa no próprio ambiente.',
+      details: [
+        'Em casa: São Paulo (Zona Leste) e Vale do Paraíba / Alto Tietê',
+        'Clínica: Fisio Care Pet — Rua Alonso Calhamares, 363 (Pet Shop Bicho Solto), Penha, São Paulo'
+      ]
+    },
+    species: [
+      { name: 'Cães', text: 'Fraturas, artrose e recuperação de lesões ortopédicas.', to: '/servicos/pequenos-animais' },
+      { name: 'Gatos', text: 'Ótima opção: o gato só precisa ficar deitado, sem manuseio.', to: '/servicos/pequenos-animais' },
+      { name: 'Cavalos', text: 'Consulte: a indicação depende do caso e do equipamento disponível.', to: '/servicos/equinos' }
+    ],
+    cautionsIntro: 'É um tratamento suave, mas não é indicado em algumas situações:',
+    cautions: [
+      'Gestação',
+      'Tumores na região a ser tratada',
+      'Marca-passo ou outros aparelhos eletrônicos implantados',
+      'Sangramento ativo',
+      'Infecções em atividade no local (avaliar caso a caso)'
+    ],
+    faqs: [
+      { question: 'O animal sente alguma coisa?', answer: 'Não. O campo magnético não dói, não esquenta e não faz barulho. O animal só precisa ficar deitado e confortável.' },
+      { question: 'Pode ser aplicado com tala ou curativo?', answer: 'Sim. O campo atravessa o pelo, bandagens e talas, então não é preciso retirar o curativo.' },
+      { question: 'E se o animal tiver placa ou pino ortopédico?', answer: 'Implantes ortopédicos não impedem automaticamente o tratamento, mas cada caso é avaliado antes de começar.' },
+      { question: 'Quantas sessões são necessárias?', answer: 'Depende do quadro. Fraturas e lesões costumam pedir sessões frequentes nas primeiras semanas; dores crônicas seguem com manutenção.' },
+      { question: 'Pode ser feito em casa?', answer: 'Sim. A sessão pode acontecer em casa, o que ajuda animais que ficam estressados fora do seu ambiente.' }
+    ],
+    related: [
+      { label: 'Laserterapia', to: '/terapias/laserterapia', text: 'Outra terapia suave, muito combinada com o campo magnético.' },
+      { label: 'Fisioterapia veterinária', to: '/terapias/fisioterapia-veterinaria', text: 'Todas as técnicas de reabilitação.' },
+      { label: 'Cães e gatos', to: '/servicos/pequenos-animais', text: 'Reabilitação, dor crônica e comportamento.' }
+    ],
+    closing: {
+      title: 'Vamos ver se o campo magnético pode ajudar o seu animal?',
+      text: 'Tudo começa por uma avaliação. Me conte o que está acontecendo e eu indico o melhor caminho.',
+      message: 'Olá, Dra. Fernanda! Vim pela página de campo magnético e gostaria de saber se é indicado para o meu animal.'
     }
   }
 ]

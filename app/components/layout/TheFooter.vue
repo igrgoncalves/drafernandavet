@@ -12,7 +12,12 @@ const pages = [
 ]
 
 // Páginas de terapias (app/utils/therapies.ts)
-const therapyLinks = therapies.map(t => ({ label: t.name, to: `/terapias/${t.slug}` }))
+// Ordem: páginas principais primeiro, depois as técnicas
+const therapyOrder = ['fisioterapia-veterinaria', 'acupuntura-veterinaria', 'esteira-aquatica', 'laserterapia', 'eletroacupuntura', 'campo-magnetico']
+const rank = slug => (therapyOrder.includes(slug) ? therapyOrder.indexOf(slug) : therapyOrder.length)
+const therapyLinks = [...therapies]
+  .sort((a, b) => rank(a.slug) - rank(b.slug))
+  .map(t => ({ label: t.name.replace(' veterinária', ''), to: `/terapias/${t.slug}` }))
 
 const areas = [
   { label: 'Cães e gatos', to: '/servicos/pequenos-animais' },
@@ -59,14 +64,14 @@ const year = new Date().getFullYear()
           </ul>
         </nav>
 
-        <nav class="footer-col" aria-labelledby="f-therapies">
+        <nav class="footer-col col-wide" aria-labelledby="f-therapies">
           <h2 id="f-therapies">Terapias</h2>
           <ul>
             <li v-for="t in therapyLinks" :key="t.to"><NuxtLink :to="t.to">{{ t.label }}</NuxtLink></li>
           </ul>
         </nav>
 
-        <div class="footer-col">
+        <div class="footer-col col-wide">
           <h2>Atendimento</h2>
           <ul>
             <li>São Paulo, Zona Leste</li>
@@ -252,7 +257,8 @@ const year = new Date().getFullYear()
     row-gap: 2.5rem;
   }
 
-  .footer-col:last-child {
+  /* Colunas de nomes longos ocupam a largura toda no celular */
+  .footer-col.col-wide {
     grid-column: 1 / -1;
   }
 

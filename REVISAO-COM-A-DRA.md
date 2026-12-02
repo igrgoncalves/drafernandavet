@@ -23,7 +23,15 @@ Marque cada item com um `x` quando estiver resolvido: `- [x]`.
   *(Eles não foram marcados como "avaliação" para o Google, porque isso é proibido com textos inventados.)*
 
 ### Registro profissional
-- [ ] O site diz apenas **"CRMV ativo"**. Quer exibir o número (ex.: *CRMV-SP nº 00000*)? Passa mais confiança.
+- [ ] O site diz apenas **"CRMV ativo"**. Quer exibir o número (ex.: *CRMV-SP nº 00000*)? Passa mais confiança
+  e costuma ser exigido em material de divulgação profissional. **Conferir as regras de publicidade do CFMV/CRMV-SP.**
+- [ ] **Depoimentos:** além de trocar os inventados por reais, conferir nas regras do CFMV/CRMV-SP se
+  depoimentos de clientes são permitidos na divulgação veterinária e em que condições.
+
+### Nome da marca (importante para o Google)
+- [ ] Definir **um nome oficial** e usar igual em todo lugar. Hoje aparecem dois:
+  **"Dra. Fernanda Moreno"** (site) e **"Meu Vínculo Vet"** (Instagram @meuvinculovet e domínio meuvinculo.vet).
+  O Google cruza nome, telefone e site entre o site, o Instagram e o Perfil da Empresa; nomes diferentes enfraquecem esse sinal.
 
 ### Domínio e e-mail
 - [ ] A página **Links** usa o site `meuvinculo.vet` e o e-mail `contato@meuvinculo.vet` (no botão
@@ -118,10 +126,10 @@ Esta é a informação mais importante: a página não pode prometer o que não 
 | Esteira aquática | **Só na clínica** (Fisio Care Pet) | Cães · gatos raramente · **cavalos não** | [ ] |
 | Fisioterapia | Clínica, em casa e no haras | Cães, gatos e cavalos | [ ] |
 | Acupuntura | Em casa, clínica e haras | Cães, gatos e cavalos | [ ] |
-| Laserterapia | ? (página ainda não criada) | ? | [ ] |
-| Eletroacupuntura | ? (página ainda não criada) | ? | [ ] |
-| Campo magnético | ? (página ainda não criada) | ? | [ ] |
-| Infrassom / Eletroterapia | Citadas na página de Fisioterapia | ? | [ ] |
+| Laserterapia | Clínica e em casa (aparelho portátil) e no haras | Cães, gatos e cavalos | [ ] |
+| Eletroacupuntura | Em casa, clínica e haras (aparelho portátil) | Cães, gatos e cavalos | [ ] |
+| Campo magnético | Clínica e em casa | Cães e gatos · cavalos: *"consulte"* | [ ] |
+| Infrassom / Eletroterapia | Citadas na página de Fisioterapia | Não especificado | [ ] |
 
 - [ ] **A clínica Fisio Care Pet tem mesmo esteira aquática?** (A página inteira depende disso.)
 - [ ] Quais equipamentos a Dra. leva para o atendimento **em casa**?
@@ -153,17 +161,58 @@ Esta é a informação mais importante: a página não pode prometer o que não 
 - [ ] Quando pede cuidado: gestação, feridas/infecções/tumores no local, distúrbios de coagulação, convulsões (eletroacupuntura), animais muito agitados.
 - [ ] Não precisa de sedação.
 
-### 4.5 Próximas páginas (aguardando as respostas da tabela 4.1)
-- [ ] Laserterapia
-- [ ] Eletroacupuntura
-- [ ] Campo magnético
+### 4.5 Laserterapia (`/terapias/laserterapia`)
+- [ ] Duração da sessão: **5 a 20 minutos**. Frequência: **2 a 3 vezes por semana** no início.
+- [ ] Onde mais ajuda: feridas e cicatrizes, articulações, músculos e tendões, pele (lesões por lambedura).
+- [ ] Explicação: *"a luz estimula as células a produzirem mais energia"*.
+- [ ] Proteção dos olhos do animal e de quem está na sala durante a aplicação.
+- [ ] "Precisa raspar o pelo? Nem sempre; pelo denso ou escuro pode pedir tosa."
+- [ ] Quando não usar: sobre tumores, nos olhos, abdômen de gestantes, sangramento ativo, regiões de crescimento ósseo em filhotes.
+- [ ] Gatos: *"uma das terapias mais bem aceitas por gatos"*.
+
+### 4.6 Eletroacupuntura (`/terapias/eletroacupuntura`)
+- [ ] Duração da sessão: **20 a 30 minutos**. Frequência: **1 a 2 vezes por semana** no início.
+- [ ] Indicações: hérnia de disco (com ou sem cirurgia, conforme exame neurológico), paralisias, dor na coluna, pós-operatório de coluna, dor crônica intensa, dorso de cavalos.
+- [ ] Raças citadas com tendência a hérnia de disco: **dachshund, buldogue francês e shih-tzu**.
+- [ ] Sensação: *"no máximo um formigamento leve"*; não precisa de sedação.
+- [ ] Quando pede cuidado: convulsões não controladas, doença cardíaca grave ou marca-passo, gestação, feridas/infecções/tumores no local, animais muito agitados.
+
+### 4.7 Campo magnético (`/terapias/campo-magnetico`)
+- [ ] Duração da sessão: **20 a 40 minutos**. Frequência: **várias vezes por semana** no início.
+- [ ] Aplicado por **almofada ou bobina**, campo **pulsado** — é o equipamento que a Dra. usa?
+- [ ] Afirmações: estimula a formação óssea e a consolidação de fraturas; atravessa pelo, bandagens e talas.
+- [ ] "Implantes ortopédicos (placas, pinos) não impedem automaticamente; cada caso é avaliado."
+- [ ] Quando não usar: gestação, tumores no local, marca-passo/implantes eletrônicos, sangramento ativo, infecções em atividade.
+- [ ] **Cavalos:** o site diz apenas *"Consulte: a indicação depende do caso e do equipamento disponível."* Atende ou não?
+
+### 4.8 Próximas páginas (só se fizer sentido)
+- [ ] Comportamento animal / consultoria online — página própria?
 - [ ] Páginas por região? Só se houver informação real e diferente para cada lugar
   (ex.: Zona Leste, Vale do Paraíba). **Evitar** várias páginas iguais trocando só o nome da cidade —
   o Google pune esse tipo de página.
 
 ---
 
-## 5. Onde editar cada texto (para o desenvolvedor)
+## 5. Conferir na hora de publicar
+
+- [ ] Testar o site **em celulares reais** (Android e iPhone): abrir e fechar o **menu ☰**, navegar
+  pelas páginas, enviar o formulário de contato (deve abrir o WhatsApp com a mensagem pronta).
+- [ ] Testar também em tablet e no computador (no computador, o menu desliza para o centro ao rolar).
+- [ ] Domínio e e-mail da página Links (ver seção 1).
+- [ ] Trocar o endereço do site no `nuxt.config.ts` (`siteUrl`) quando houver domínio próprio.
+  Ele alimenta o endereço oficial das páginas, o sitemap, o robots.txt e a prévia ao compartilhar.
+- [ ] **Google Search Console:** cadastrar o site e enviar o sitemap
+  (`https://igrgoncalves.github.io/drafernandavet/sitemap.xml`, ou o do domínio novo).
+  Sem domínio próprio, o Google não lê o `robots.txt` do site (ele só vale na raiz do endereço),
+  por isso o envio pelo Search Console é necessário.
+- [ ] Testar a **prévia ao compartilhar**: colar o link de algumas páginas no WhatsApp e conferir título, texto e imagem.
+  Hoje as prévias usam fotos de banco de imagens; trocar quando houver fotos reais.
+- [ ] Validar os dados estruturados em <https://search.google.com/test/rich-results> (colar o endereço de uma página).
+- [ ] Ícone para a tela inicial do celular (`apple-touch-icon`): precisa de uma imagem quadrada da marca (logo).
+
+---
+
+## 6. Onde editar cada texto (para o desenvolvedor)
 
 | Conteúdo | Arquivo |
 |---|---|

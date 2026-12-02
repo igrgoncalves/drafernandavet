@@ -2,10 +2,13 @@
 // Página Serviços — novo layout. Dados das áreas em app/utils/services.ts.
 definePageMeta({ layout: 'site' })
 
-useSeoMeta({
-  title: 'Serviços — Dra. Fernanda Moreno, Medicina Veterinária Integrativa',
-  description: 'Reabilitação, acupuntura, fisiatria e comportamento para cães, gatos e cavalos. Atendimento em clínica, em domicílio e online em São Paulo e no Vale do Paraíba.'
+usePageSeo({
+  title: 'Serviços: reabilitação, acupuntura e comportamento',
+  description: 'Reabilitação, acupuntura, fisiatria e comportamento para cães, gatos e cavalos. Atendimento em clínica, em domicílio e online em São Paulo e no Vale do Paraíba.',
+  image: 'https://images.unsplash.com/photo-1599443015574-be5fe8a05783'
 })
+
+useJsonLd(breadcrumbLd([{ name: 'Início', path: '/' }, { name: 'Serviços', path: '/servicos' }], useAbsoluteUrl()))
 
 const formats = [
   { title: 'Consulta inicial', text: 'Avaliação física e comportamental completa. É a base para indicar o melhor tratamento.' },

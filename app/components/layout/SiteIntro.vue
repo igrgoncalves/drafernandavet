@@ -33,7 +33,7 @@ defineProps({
 
 <style scoped>
 .site-intro {
-  padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(4.5rem, 9vw, 7.5rem);
+  padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3.5rem, 9vw, 7.5rem);
 }
 
 .intro-grid {
