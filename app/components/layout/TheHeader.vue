@@ -3,6 +3,9 @@ const isMenuOpen = ref(false)
 const isScrolled = ref(false)
 const isServicesOpen = ref(false)
 
+// Mesma mensagem do botão WhatsApp do menu desktop
+const WHATSAPP = 'https://wa.me/5511966176405?text=' + encodeURIComponent('Olá, Dra. Fernanda! Vim pelo site e gostaria de conversar sobre o meu animal.')
+
 const navLinks = [
   { name: 'Home', path: '/' },
   { name: 'Sobre', path: '/sobre' },
@@ -106,16 +109,29 @@ const toggleMenu = () => {
           </div>
         </nav>
 
-        <!-- Mobile Toggle -->
-        <button 
-          :class="['mobile-toggle', { 'is-active': isMenuOpen }]" 
-          @click="toggleMenu" 
-          aria-label="Menu"
-        >
-          <span class="line"></span>
-          <span class="line"></span>
-          <span class="line"></span>
-        </button>
+        <!-- Tablet/celular: WhatsApp compacto ao lado do botão de menu -->
+        <div class="mobile-actions">
+          <a
+            :href="WHATSAPP"
+            target="_blank"
+            rel="noopener"
+            class="mobile-wa"
+            aria-label="Conversar pelo WhatsApp"
+          >
+            <Icon name="ph:whatsapp-logo-bold" />
+            <span class="mobile-wa-text">WhatsApp</span>
+          </a>
+
+          <button
+            :class="['mobile-toggle', { 'is-active': isMenuOpen }]"
+            @click="toggleMenu"
+            aria-label="Menu"
+          >
+            <span class="line"></span>
+            <span class="line"></span>
+            <span class="line"></span>
+          </button>
+        </div>
 
         <!-- Mobile Nav Overlay -->
         <Transition name="overlay">
@@ -398,6 +414,35 @@ const toggleMenu = () => {
   color: var(--color-accent);
 }
 
+/* WhatsApp compacto (só tablet/celular) */
+.mobile-actions {
+  display: none;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mobile-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 100px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color 0.3s ease;
+}
+
+.mobile-wa .iconify {
+  font-size: 1rem;
+}
+
+.mobile-wa:hover {
+  background: var(--color-primary-dark);
+}
+
 /* Mobile Toggle */
 .mobile-toggle {
   display: none;
@@ -461,6 +506,7 @@ const toggleMenu = () => {
 
 @media (max-width: 1024px) {
   .desktop-nav { display: none; }
+  .mobile-actions { display: flex; }
   .mobile-toggle { display: block; }
   .header-wrapper { padding: 0.75rem 1.5rem; }
 }
@@ -468,5 +514,25 @@ const toggleMenu = () => {
 @media (max-width: 768px) {
   .the-header { padding: 1rem 0; }
   .logo-text { font-size: 1rem; }
+  .header-wrapper { padding: 0.6rem 1.25rem 0.6rem 0.9rem; }
+}
+
+/* Celular: só o ícone, num círculo (o nome continua no aria-label),
+   para o nome da Dra. caber numa linha só */
+@media (max-width: 480px) {
+  .logo-text { white-space: nowrap; }
+  .mobile-actions { gap: 0.85rem; }
+  .mobile-wa { padding: 0; width: 36px; height: 36px; justify-content: center; }
+  .mobile-wa .iconify { font-size: 1.15rem; }
+  .mobile-wa-text { display: none; }
+}
+
+/* Celulares pequenos (360px): um pouco mais de folga entre nome e botões */
+@media (max-width: 380px) {
+  .header-wrapper { padding-right: 1rem; }
+  .logo { gap: 0.4rem; }
+  .logo-text { font-size: 0.9375rem; }
+  .mobile-actions { gap: 0.7rem; }
+  .mobile-wa { width: 34px; height: 34px; }
 }
 </style>

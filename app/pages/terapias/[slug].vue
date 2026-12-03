@@ -18,8 +18,13 @@ const whatsapp = computed(() => 'https://wa.me/5511966176405?text=' + encodeURIC
 // Título, descrição e prévia ao compartilhar (endereço oficial vem do app.vue)
 usePageSeo({
   title: () => t.value.seoTitle,
-  description: () => t.value.seoDescription
+  description: () => t.value.seoDescription,
+  image: () => t.value.photos.intro.src
 })
+
+// Fotos do Unsplash no tamanho certo para cada tela
+const photo = (src, w) => `${src}?q=75&w=${w}&auto=format&fit=crop`
+const srcset = src => [600, 900, 1200].map(w => `${photo(src, w)} ${w}w`).join(', ')
 
 // Dados estruturados: serviço, trilha de navegação e perguntas frequentes
 const absoluteUrl = useAbsoluteUrl()
@@ -55,7 +60,7 @@ useJsonLd(() => [
 <template>
   <main class="terapia">
     <!-- ============ ABERTURA ============ -->
-    <section class="intro">
+    <section :class="['intro', `intro--${t.look.intro}`]">
       <div class="wrap intro-grid">
         <div class="intro-text">
           <nav class="crumbs" aria-label="Você está em">
@@ -81,7 +86,38 @@ useJsonLd(() => [
           </a>
         </div>
 
-        <!-- Destaque: dado de estudo em forma de gráfico -->
+        <!-- Foto da abertura: à direita, à esquerda ou larga, conforme a terapia -->
+        <div class="intro-photo">
+          <img
+            :src="photo(t.photos.intro.src, 900)"
+            :srcset="srcset(t.photos.intro.src)"
+            :sizes="t.look.intro === 'wide' ? '(max-width: 1180px) 100vw, 1116px' : '(max-width: 1024px) 100vw, 460px'"
+            :alt="t.photos.intro.alt"
+            :width="t.look.intro === 'wide' ? 1200 : 900"
+            :height="t.look.intro === 'wide' ? 514 : 1050"
+            fetchpriority="high"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DESTAQUE: foto + gráfico ou lista de técnicas ============ -->
+    <section :class="['band', 'feature', `feature--${t.look.feature}`]">
+      <div class="wrap feature-grid">
+        <figure class="feature-photo">
+          <img
+            :src="photo(t.photos.feature.src, 900)"
+            :srcset="srcset(t.photos.feature.src)"
+            sizes="(max-width: 1024px) 100vw, 540px"
+            :alt="t.photos.feature.alt"
+            width="900"
+            height="900"
+            loading="lazy"
+          >
+          <figcaption>{{ t.photos.feature.caption }}</figcaption>
+        </figure>
+
+        <!-- Dado de estudo em forma de gráfico -->
         <figure v-if="t.highlight" class="highlight">
           <figcaption class="hl-title">{{ t.highlight.title }}</figcaption>
           <ul class="hl-bars">
@@ -322,6 +358,114 @@ useJsonLd(() => [
   color: var(--burgundy);
 }
 
+/* Foto da abertura */
+.intro-photo {
+  animation: fade-up 1.1s var(--ease-out) 0.3s both;
+}
+
+.intro-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 7;
+  object-fit: cover;
+  border-radius: 20px;
+  background: var(--color-bg-warm);
+}
+
+/* Variação "left": foto à esquerda do texto */
+.intro--left .intro-grid {
+  grid-template-columns: 5fr 7fr;
+}
+
+.intro--left .intro-photo {
+  order: -1;
+}
+
+/* Variação "wide": título à esquerda, texto à direita e foto panorâmica embaixo */
+.intro--wide .intro-grid {
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.intro--wide .intro-text {
+  display: grid;
+  grid-template-columns: 6fr 5fr;
+  column-gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: end;
+}
+
+.intro--wide .crumbs {
+  grid-column: 1 / -1;
+}
+
+.intro--wide h1 {
+  grid-column: 1;
+  grid-row: 2 / span 3;
+  align-self: start;
+  max-width: 14ch;
+}
+
+.intro--wide .lede,
+.intro--wide .facts,
+.intro--wide .link-cta {
+  grid-column: 2;
+}
+
+.intro--wide .link-cta {
+  justify-self: start;
+}
+
+.intro--wide .facts {
+  grid-template-columns: repeat(3, auto);
+}
+
+.intro--wide .intro-photo img {
+  aspect-ratio: 7 / 3;
+}
+
+/* ============================================================
+   DESTAQUE: foto + gráfico ou lista de técnicas
+   ============================================================ */
+.feature {
+  padding-top: 0; /* continua a abertura, sem um vão duplo entre as duas */
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: center;
+}
+
+/* Variação "right": foto à direita do cartão */
+.feature--right .feature-photo {
+  order: 2;
+}
+
+.feature-photo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0;
+}
+
+.feature-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 20px;
+  background: var(--color-bg-warm);
+}
+
+.feature-photo figcaption {
+  font-size: 0.9375rem;
+  color: var(--color-text-light);
+  max-width: 34rem;
+}
+
 /* Gráfico de destaque */
 .highlight {
   margin: 0;
@@ -329,7 +473,6 @@ useJsonLd(() => [
   color: var(--color-bg);
   border-radius: 20px;
   padding: clamp(1.75rem, 3.5vw, 2.5rem);
-  animation: fade-up 1.1s var(--ease-out) 0.3s both;
 }
 
 .hl-title {
@@ -808,7 +951,7 @@ details p {
 @media (prefers-reduced-motion: reduce) {
   .intro h1,
   .lede,
-  .highlight,
+  .intro-photo,
   .hl-fill {
     animation: none;
   }
@@ -824,7 +967,11 @@ details p {
    RESPONSIVO
    ============================================================ */
 @media (max-width: 1024px) {
+  /* Tablet/celular: texto primeiro, foto depois, em qualquer variação */
   .intro-grid,
+  .intro--left .intro-grid,
+  .intro--wide .intro-text,
+  .feature-grid,
   .ind-grid,
   .where-grid,
   .cautions-grid,
@@ -840,6 +987,33 @@ details p {
 
   .faq-grid h2 {
     max-width: none;
+  }
+
+  .intro--left .intro-photo {
+    order: 0;
+  }
+
+  /* A segunda foto vem depois do cartão, para não ficar colada na foto da abertura */
+  .feature-photo,
+  .feature--right .feature-photo {
+    order: 2;
+  }
+
+  .intro--wide h1,
+  .intro--wide .lede,
+  .intro--wide .facts,
+  .intro--wide .link-cta {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .intro-photo img,
+  .intro--wide .intro-photo img {
+    aspect-ratio: 3 / 2;
+  }
+
+  .feature-photo img {
+    aspect-ratio: 3 / 2;
   }
 }
 

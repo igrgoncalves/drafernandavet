@@ -16,6 +16,17 @@ Marque cada item com um `x` quando estiver resolvido: `- [x]`.
   Ideal: um retrato em boa resolução, fotos atendendo cães, gatos e cavalos, e da clínica.
   Todas as outras fotos do site são de banco de imagens (Unsplash).
 - [ ] **Foto da esteira aquática** — se possível, uma foto real de um cão na esteira da clínica.
+  Hoje a página mostra cães nadando em piscina, o que não é exatamente a esteira.
+- [ ] **Fotos das páginas de terapias** — cada uma tem 2 fotos ilustrativas (Unsplash). Trocar por fotos reais
+  quando houver: Dra. aplicando acupuntura, laser e eletroacupuntura, animal na almofada de campo magnético.
+  Atenção: a foto da acupuntura mostra agulhas em pele humana, e as de laserterapia e eletroacupuntura
+  mostram outros veterinários (uma delas com cartazes em espanhol ao fundo).
+  Legendas sob as fotos (validar o texto): esteira "Na água, o corpo pesa menos e o movimento volta sem dor.";
+  fisioterapia "O objetivo final é sempre o mesmo: o animal se movendo bem, por conta própria.";
+  acupuntura "Cães idosos estão entre os que mais se beneficiam: menos dor, mais disposição.";
+  laser "No pós-operatório, o laser ajuda a cicatrização e o controle da dor.";
+  eletroacupuntura "Em problemas de coluna, a estimulação elétrica potencializa o efeito das agulhas.";
+  campo magnético "Indolor e sem manuseio: o gato só precisa ficar deitado durante a sessão."
 
 ### Depoimentos
 - [ ] Os 3 depoimentos da home são **inventados** (Mariana Silva, Ricardo Mendes, Carla Ferreira).
@@ -67,6 +78,13 @@ Marque cada item com um `x` quando estiver resolvido: `- [x]`.
   Telefones da clínica: (11) 99591-1206 · (11) 95303-1449. Está tudo certo?
 - [ ] **Formatos de atendimento** (página Serviços): consulta inicial, pacote de reabilitação,
   sessões avulsas e consultoria online de comportamento. Está correto? Falta algum?
+- [ ] **Conversas de exemplo na faixa vinho do fim das páginas** — uma animação mostra um tutor
+  escrevendo e a Dra. respondendo, como no WhatsApp. São exemplos, mas a resposta aparece com o nome dela:
+  - "Meu cachorro parou de subir no sofá." → "Isso pode ser dor, não teimosia. Vamos avaliar?"
+  - "Minha gata começou a fazer xixi fora da caixa." → "Antes de pensar em comportamento, investigo a dor. Me conta mais?"
+  - "Meu cavalo está mancando depois do treino." → "Consigo avaliar no próprio haras. Qual dia fica bom?"
+
+  Ela responderia assim? Quer trocar algum caso ou o jeito de falar? (Editar em `app/components/layout/SiteClosing.vue`, lista `chats`.)
 
 ---
 

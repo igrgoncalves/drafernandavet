@@ -19,6 +19,14 @@ useHead(() => ({
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
+
+    <!-- Botão flutuante do WhatsApp (a página Links já é toda de contatos) -->
+    <AppWhatsApp v-if="!route.path.startsWith('/links')" />
+
+    <!-- De vez em quando, um bichinho espia pela lateral da tela -->
+    <ClientOnly>
+      <PeekingPet />
+    </ClientOnly>
   </div>
 </template>
 

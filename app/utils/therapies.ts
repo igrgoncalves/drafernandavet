@@ -18,14 +18,14 @@ export interface Therapy {
   headline: string
   lede: string
   facts: { label: string, value: string }[]
-  /** Destaque visual da abertura (ex.: gráfico com dado de estudo) */
+  /** Gráfico da seção de destaque (ex.: dado de estudo), ao lado da segunda foto */
   highlight?: {
     title: string
     unit: string
     items: { label: string, value: number }[]
     note: string
   }
-  /** Lista de técnicas exibida na abertura quando não há gráfico (com links internos) */
+  /** Lista de técnicas da seção de destaque quando não há gráfico (com links internos) */
   toolkit?: {
     title: string
     items: { name: string, text: string, to?: string }[]
@@ -42,12 +42,33 @@ export interface Therapy {
   faqs: { question: string, answer: string }[]
   related: TherapyLink[]
   closing: { title: string, text: string, message: string }
+  /** Fotos da página: abertura e seção de destaque (fotos ilustrativas, ver REVISAO-COM-A-DRA.md) */
+  photos: { intro: TherapyPhoto, feature: TherapyPhoto & { caption: string } }
+  /**
+   * Arranjo da página, para as terapias não ficarem idênticas:
+   * - intro: foto à direita, à esquerda ou larga (panorâmica abaixo do texto)
+   * - feature: lado da foto na seção de destaque (gráfico ou lista de técnicas)
+   */
+  look: { intro: 'right' | 'left' | 'wide', feature: 'right' | 'left' }
 }
+
+export interface TherapyPhoto {
+  /** Endereço base da foto no Unsplash (sem parâmetros) */
+  src: string
+  alt: string
+}
+
+const U = 'https://images.unsplash.com/photo-'
 
 export const therapies: Therapy[] = [
   {
     slug: 'esteira-aquatica',
     name: 'Esteira aquática',
+    photos: {
+      intro: { src: `${U}1758426156343-c6761b1f4cb5`, alt: 'Cão nadando numa piscina com uma bolinha na boca' },
+      feature: { src: `${U}1576075861274-77d2f71c675c`, alt: 'Cão de pelo dourado com a cabeça fora da água', caption: 'Na água, o corpo pesa menos e o movimento volta sem dor.' }
+    },
+    look: { intro: 'right', feature: 'left' },
     seoTitle: 'Esteira aquática para cães na Zona Leste de SP',
     seoDescription: 'Hidroterapia em esteira aquática para cães: fortalecimento sem impacto no pós-operatório, na artrose e na displasia. Na Penha, Zona Leste de São Paulo.',
     headline: 'Esteira aquática para cães na Zona Leste de São Paulo',
@@ -139,6 +160,11 @@ export const therapies: Therapy[] = [
   {
     slug: 'fisioterapia-veterinaria',
     name: 'Fisioterapia veterinária',
+    photos: {
+      intro: { src: `${U}1654895716780-b4664497420d`, alt: 'Cão pequeno apoiado nas mãos de uma veterinária durante o atendimento' },
+      feature: { src: `${U}1576201836106-db1758fd1c97`, alt: 'Filhote de golden retriever correndo na grama', caption: 'O objetivo final é sempre o mesmo: o animal se movendo bem, por conta própria.' }
+    },
+    look: { intro: 'wide', feature: 'right' },
     seoTitle: 'Fisioterapia veterinária na Zona Leste de SP',
     seoDescription: 'Fisioterapia para cães, gatos e cavalos: pós-operatório, dor crônica, artrose e problemas neurológicos. Em clínica na Penha, em casa ou no haras.',
     headline: 'Fisioterapia veterinária na Zona Leste de São Paulo',
@@ -230,6 +256,11 @@ export const therapies: Therapy[] = [
   {
     slug: 'acupuntura-veterinaria',
     name: 'Acupuntura veterinária',
+    photos: {
+      intro: { src: `${U}1598555763574-dca77e10427e`, alt: 'Mãos aplicando agulhas finas de acupuntura' },
+      feature: { src: `${U}1608469926865-b2d2200bb2f6`, alt: 'Cão idoso de pelo longo deitado no chão, descansando', caption: 'Cães idosos estão entre os que mais se beneficiam: menos dor, mais disposição.' }
+    },
+    look: { intro: 'left', feature: 'right' },
     seoTitle: 'Acupuntura veterinária em São Paulo e Vale do Paraíba',
     seoDescription: 'Acupuntura para cães, gatos e cavalos: alívio da dor, problemas de coluna, artrose e bem-estar. Atendimento em casa, em clínica na Zona Leste e em haras.',
     headline: 'Acupuntura veterinária para cães, gatos e cavalos',
@@ -318,6 +349,11 @@ export const therapies: Therapy[] = [
   {
     slug: 'laserterapia',
     name: 'Laserterapia',
+    photos: {
+      intro: { src: `${U}1700665537604-412e89a285c3`, alt: 'Veterinários atendendo um cão sobre a mesa da clínica' },
+      feature: { src: `${U}1599443015574-be5fe8a05783`, alt: 'Pug de colar elizabetano se recuperando de um procedimento', caption: 'No pós-operatório, o laser ajuda a cicatrização e o controle da dor.' }
+    },
+    look: { intro: 'wide', feature: 'left' },
     seoTitle: 'Laserterapia veterinária na Zona Leste de SP',
     seoDescription: 'Laserterapia para cães, gatos e cavalos: cicatrização, inflamação, dor articular e pós-operatório. Sessões rápidas e indolores, em clínica ou em casa.',
     headline: 'Laserterapia veterinária para cães, gatos e cavalos',
@@ -407,6 +443,11 @@ export const therapies: Therapy[] = [
   {
     slug: 'eletroacupuntura',
     name: 'Eletroacupuntura',
+    photos: {
+      intro: { src: `${U}1700665537650-1bf37979aae0`, alt: 'Veterinários sorrindo com um cão pequeno no colo' },
+      feature: { src: `${U}1761906261799-2942df610b5d`, alt: 'Cão preto de colete deitado na areia', caption: 'Em problemas de coluna, a estimulação elétrica potencializa o efeito das agulhas.' }
+    },
+    look: { intro: 'left', feature: 'left' },
     seoTitle: 'Eletroacupuntura veterinária: coluna, nervos e dor',
     seoDescription: 'Eletroacupuntura para cães, gatos e cavalos com hérnia de disco, dor na coluna, paralisias e dor intensa. Em casa, em clínica na Zona Leste ou no haras.',
     headline: 'Eletroacupuntura veterinária para coluna, nervos e dor intensa',
@@ -495,6 +536,11 @@ export const therapies: Therapy[] = [
   {
     slug: 'campo-magnetico',
     name: 'Campo magnético',
+    photos: {
+      intro: { src: `${U}1644675272883-0c4d582528d8`, alt: 'Veterinário sentado ao lado de um cão corgi' },
+      feature: { src: `${U}1514888286974-6c03e2ca1dba`, alt: 'Gato branco e preto deitado, observando com calma', caption: 'Indolor e sem manuseio: o gato só precisa ficar deitado durante a sessão.' }
+    },
+    look: { intro: 'right', feature: 'right' },
     seoTitle: 'Campo magnético (magnetoterapia) veterinária em SP',
     seoDescription: 'Magnetoterapia para cães e gatos: apoio à consolidação de fraturas, redução de inchaço e inflamação e alívio da dor. Sessões tranquilas, sem dor.',
     headline: 'Campo magnético para cães e gatos: magnetoterapia veterinária',

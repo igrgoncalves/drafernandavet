@@ -209,6 +209,14 @@ const places = [
       </div>
     </section>
 
+    <!-- ============ CONVITE NO MEIO DA PÁGINA (conversa de exemplo + patinhas) ============
+         Entre "Para quem" e as terapias: alterna com as faixas claras ao redor -->
+    <SiteClosing
+      title="Não sabe por onde começar?"
+      text="Me conte o que mudou na rotina do seu animal. A partir daí, indico o caminho: avaliação, terapia ou ajuste no manejo."
+      message="Olá, Dra. Fernanda! Vim pelo site e gostaria de entender por onde começar com o meu animal."
+    />
+
     <!-- ============ TERAPIAS (componente compartilhado) ============ -->
     <TherapiesSection />
 
