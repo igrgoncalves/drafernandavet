@@ -1,6 +1,9 @@
 <script setup>
-// Home principal — estrutura "Retrato e manifesto".
-// Usa layout próprio: o menu compartilhado (SiteNav) fica na coluna da direita
+// Home principal: o visitante é conduzido por etapas que respondem, em ordem,
+// "é o caso do meu animal?" → "atende o meu bicho?" → "como funciona?" →
+// "com o quê?" → "quem é ela?" → "posso confiar?" → "como falo com ela?".
+// Cada etapa termina num link "Próximo" e um guia lateral (desktop) mostra onde se está.
+// Estrutura "Retrato e manifesto". Usa layout próprio: o menu compartilhado (SiteNav) fica na coluna da direita
 // da primeira dobra e, ao rolar, desliza até o centro.
 definePageMeta({ layout: 'blank' }) // layout vazio (app/layouts/blank.vue), para a transição de página funcionar
 
@@ -58,13 +61,36 @@ const WHATSAPP = 'https://wa.me/5511966176405?text=' + encodeURIComponent('Olá,
 // Palavras do manifesto (entram uma a uma no carregamento)
 const manifesto = ['Corpo', 'e', 'mente', 'não', 'adoecem', 'separados.']
 
+// ---------- Sinais: checklist que o visitante marca ----------
 const signs = [
-  { title: 'Hesita antes de pular', text: 'no sofá, na cama ou no carro.' },
-  { title: 'Lambe sempre o mesmo ponto', text: 'patas, flanco ou articulações.' },
-  { title: 'Demora para levantar', text: 'principalmente pela manhã ou após o descanso.' },
-  { title: 'Mudou de humor', text: 'ficou apático, irritado ou não aceita mais o toque.' }
+  { title: 'Hesita antes de pular', text: 'no sofá, na cama ou no carro.', short: 'hesita antes de pular' },
+  { title: 'Lambe sempre o mesmo ponto', text: 'patas, flanco ou articulações.', short: 'lambe sempre o mesmo ponto' },
+  { title: 'Demora para levantar', text: 'principalmente pela manhã ou após o descanso.', short: 'demora para levantar' },
+  { title: 'Mudou de humor', text: 'ficou apático, irritado ou não aceita mais o toque.', short: 'mudou de humor' }
 ]
+const checked = ref([])
+const toggleSign = (i) => {
+  checked.value = checked.value.includes(i)
+    ? checked.value.filter(x => x !== i)
+    : [...checked.value, i].sort()
+}
+// Resposta muda conforme a quantidade de sinais marcados
+const signsVerdict = computed(() => {
+  const n = checked.value.length
+  if (n === 0) return 'Marque o que você tem notado no seu animal.'
+  if (n === 1) return 'Um sinal sozinho já vale uma conversa, principalmente se começou de repente.'
+  return `${n} sinais juntos merecem uma avaliação. Me conte o que está acontecendo.`
+})
+// Mensagem do WhatsApp já leva os sinais marcados
+const signsWhatsApp = computed(() => {
+  const list = checked.value.map(i => signs[i].short)
+  const joined = list.length > 1 ? `${list.slice(0, -1).join(', ')} e ${list.at(-1)}` : list[0]
+  return 'https://wa.me/5511966176405?text=' + encodeURIComponent(
+    `Olá, Dra. Fernanda! Vim pelo site. Tenho notado que o meu animal ${joined}. Gostaria de entender se é o caso de uma avaliação.`
+  )
+})
 
+// ---------- Como funciona ----------
 const method = [
   { name: 'História', text: 'Rotina, ambiente e desde quando o comportamento mudou.' },
   { name: 'Exame físico', text: 'Palpação completa, exames ortopédico e neurológico, marcha e postura.' },
@@ -72,7 +98,41 @@ const method = [
   { name: 'Plano integrado', text: 'Terapias e manejo sob medida, com o tutor como parte do tratamento.' }
 ]
 
-// Formação principal (destaque) e cursos complementares
+// Onde atende: versão curta, dentro de "Como funciona"
+const places = [
+  { icon: 'ph:house-line', title: 'Em casa', text: 'São Paulo (Zona Leste) e Vale do Paraíba / Alto Tietê' },
+  { icon: 'ph:first-aid-kit', title: 'Em clínica', text: 'Fisio Care Pet, Penha (SP)' },
+  { icon: 'ph:video-camera', title: 'Online', text: 'Comportamento, de qualquer lugar' }
+]
+
+// ---------- Terapias: só os nomes, agrupados; detalhes ficam nas páginas ----------
+const therapyGroups = [
+  { name: 'Medicina tradicional chinesa', items: [
+    { name: 'Acupuntura', icon: 'ph:needle-fill', to: '/terapias/acupuntura-veterinaria' },
+    { name: 'Eletroacupuntura', icon: 'ph:lightning-fill', to: '/terapias/eletroacupuntura' },
+    { name: 'Moxabustão', icon: 'ph:fire-fill' }
+  ] },
+  { name: 'Recursos físicos', items: [
+    { name: 'Laserterapia', icon: 'ph:flashlight-fill', to: '/terapias/laserterapia' },
+    { name: 'Campo magnético', icon: 'ph:magnet-fill', to: '/terapias/campo-magnetico' },
+    { name: 'Infrassom', icon: 'ph:waveform-bold' },
+    { name: 'Eletroterapia', icon: 'ph:wave-sine-fill' }
+  ] },
+  { name: 'Exercício terapêutico', items: [
+    { name: 'Cinesioterapia', icon: 'ph:activity-fill' },
+    { name: 'Esteira aquática', icon: 'ph:waves-fill', to: '/terapias/esteira-aquatica' }
+  ] }
+]
+
+// ---------- Confiança: depoimentos ----------
+// Placeholders mantidos por decisão do usuário (substituir por depoimentos reais)
+const testimonials = [
+  { text: 'A Dra. Fernanda mudou a forma como entendemos nosso cão. Ele estava apático e descobrimos que era dor, não apenas velhice.', author: 'Mariana Silva', pet: 'tutora do Thor, golden retriever' },
+  { text: 'O acompanhamento com nossos cavalos de lida e na criação fez toda a diferença. O humor e a disposição dos animais mudaram visivelmente após a acupuntura.', author: 'Ricardo Mendes', pet: 'criador e proprietário de cavalos' },
+  { text: 'A consultoria online de comportamento nos ajudou a criar um ambiente muito mais saudável para nossos gatos.', author: 'Carla Ferreira', pet: 'tutora de gatos' }
+]
+
+// ---------- Formação (seção própria) ----------
 const mainEducation = [
   { icon: 'ph:graduation-cap', level: 'Graduação', title: 'Medicina Veterinária', place: 'Universidade São Judas Tadeu' },
   { icon: 'ph:needle', level: 'Pós-graduação · em andamento', title: 'Acupuntura Veterinária', place: 'Controle da dor e equilíbrio' },
@@ -86,18 +146,77 @@ const extraEducation = [
   { title: 'Dor × comportamento', place: 'Capacitação' }
 ]
 
-// Placeholders mantidos por decisão do usuário (substituir por depoimentos reais)
-const testimonials = [
-  { text: 'A Dra. Fernanda mudou a forma como entendemos nosso cão. Ele estava apático e descobrimos que era dor, não apenas velhice.', author: 'Mariana Silva', pet: 'tutora do Thor, golden retriever' },
-  { text: 'O acompanhamento com nossos cavalos de lida e na criação fez toda a diferença. O humor e a disposição dos animais mudaram visivelmente após a acupuntura.', author: 'Ricardo Mendes', pet: 'criador e proprietário de cavalos' },
-  { text: 'A consultoria online de comportamento nos ajudou a criar um ambiente muito mais saudável para nossos gatos.', author: 'Carla Ferreira', pet: 'tutora de gatos' }
+// ---------- Guia de leitura ----------
+// Etapas da página: alimentam o guia lateral e os links "Próximo"
+const steps = [
+  { id: 'sinais', label: 'Sinais' },
+  { id: 'para-quem', label: 'Para quem' },
+  { id: 'como-funciona', label: 'Como funciona' },
+  { id: 'terapias', label: 'Terapias' },
+  { id: 'formacao', label: 'Formação' },
+  { id: 'confianca', label: 'Quem confia' },
+  { id: 'contato', label: 'Contato' }
 ]
+const activeStep = ref('')
+const guideVisible = ref(false)
+// Telas de 1200 a 1499px (sem espaço para os nomes sempre à vista): o nome da
+// etapa atual aparece por um instante quando ela muda
+const flashLabel = ref(false)
+let flashTimer = null
+watch(activeStep, (v) => {
+  if (!v) return
+  flashLabel.value = true
+  clearTimeout(flashTimer)
+  flashTimer = setTimeout(() => { flashLabel.value = false }, 1800)
+})
 
-const places = [
-  { icon: 'ph:house-line', title: 'Em casa', text: 'Atendimento volante em São Paulo (foco na Zona Leste) e no Vale do Paraíba / Alto Tietê.' },
-  { icon: 'ph:first-aid-kit', title: 'Em clínica', text: 'Fisio Care Pet — Rua Alonso Calhamares, 363, Penha, SP. Estrutura completa de reabilitação.' },
-  { icon: 'ph:video-camera', title: 'Online', text: 'Consultoria de comportamento para tutores de qualquer lugar.' }
-]
+// Progresso na página (0 a 1): preenche a linha que liga os pontos do guia
+const activeIndex = computed(() => steps.findIndex(s => s.id === activeStep.value))
+const guideProgress = computed(() => Math.max(0, activeIndex.value) / (steps.length - 1))
+
+// Rola suave até a etapa (passando pelo Lenis, que controla a rolagem)
+const { $lenis } = useNuxtApp()
+const goTo = (id) => {
+  const el = document.getElementById(id)
+  if (!el) return
+  if ($lenis) $lenis.scrollTo(el, { offset: -24 })
+  else el.scrollIntoView({ behavior: 'smooth' })
+}
+
+let stepObserver = null
+onMounted(() => {
+  // A etapa ativa é a que cruza a linha do meio da tela
+  stepObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) activeStep.value = e.target.id })
+  }, { rootMargin: '-50% 0px -50% 0px' })
+  steps.forEach(s => { const el = document.getElementById(s.id); if (el) stepObserver.observe(el) })
+})
+onUnmounted(() => { stepObserver?.disconnect(); clearTimeout(flashTimer) })
+
+// O guia aparece depois da primeira dobra e some no rodapé
+const { y: scrollY } = useWindowScroll()
+watch(scrollY, () => {
+  const footer = document.querySelector('footer.site-footer')
+  const nearFooter = footer && footer.getBoundingClientRect().top < window.innerHeight * 0.6
+  guideVisible.value = scrollY.value > window.innerHeight * 0.7 && !nearFooter
+  guideDark.value = isDarkBehindGuide()
+})
+
+// Fundo atrás do guia: sobre as faixas vinho, o guia troca para tons claros
+const guideDark = ref(false)
+const isDarkBehindGuide = () => {
+  const guide = document.querySelector('.guide')
+  if (!guide || getComputedStyle(guide).display === 'none') return false
+  const r = guide.getBoundingClientRect()
+  const el = document.elementsFromPoint(r.right - 3, r.top + r.height / 2).find(e => !guide.contains(e))
+  for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
+    const m = getComputedStyle(n).backgroundColor.match(/[\d.]+/g)
+    if (!m || (m[3] !== undefined && +m[3] === 0)) continue // transparente: sobe para o pai
+    const [r2, g, b] = m.map(Number)
+    return 0.2126 * r2 + 0.7152 * g + 0.0722 * b < 110 // luminância baixa = fundo escuro
+  }
+  return false
+}
 </script>
 
 <template>
@@ -152,42 +271,55 @@ const places = [
       </div>
     </section>
 
-    <!-- ============ A DOR FALA BAIXO ============ -->
-    <section class="signs">
-      <div class="wrap signs-grid">
-        <div>
+    <!-- ============ 1. SINAIS: checklist ("é o caso do meu animal?") ============ -->
+    <section id="sinais" class="t-signs">
+      <div class="wrap t-signs-grid">
+        <div class="t-signs-intro">
+          <p class="kicker">Antes de tudo</p>
           <h2>A dor raramente grita. Ela muda o comportamento.</h2>
           <p>
             Muitos sinais que parecem “coisa da idade” ou “manha” são desconforto físico.
-            E o contrário também acontece: estresse e ambiente agravam quadros clínicos.
+            Você tem notado algum destes?
           </p>
+
+          <!-- Resposta ao que foi marcado (lida pelo leitor de tela ao mudar) -->
+          <div :class="['verdict', { on: checked.length }]" aria-live="polite">
+            <p>{{ signsVerdict }}</p>
+            <a v-if="checked.length" :href="signsWhatsApp" target="_blank" rel="noopener" class="link-cta">
+              Contar isso no WhatsApp <Icon name="ph:arrow-up-right" />
+            </a>
+          </div>
         </div>
-        <ul class="sign-list">
-          <li v-for="s in signs" :key="s.title">
-            <strong>{{ s.title }}</strong>
-            <span>{{ s.text }}</span>
+
+        <ul class="checklist" aria-label="Sinais que você tem notado">
+          <li v-for="(s, i) in signs" :key="s.title">
+            <button
+              type="button"
+              :class="['check', { on: checked.includes(i) }]"
+              :aria-pressed="checked.includes(i)"
+              @click="toggleSign(i)"
+            >
+              <span class="box" aria-hidden="true"><Icon name="ph:check-bold" /></span>
+              <span class="check-text">
+                <strong>{{ s.title }}</strong>
+                <span>{{ s.text }}</span>
+              </span>
+            </button>
           </li>
         </ul>
       </div>
-    </section>
-
-    <!-- ============ MÉTODO (faixa burgundy) ============ -->
-    <section class="method">
       <div class="wrap">
-        <h2>Como é a avaliação</h2>
-        <ol class="method-line">
-          <li v-for="m in method" :key="m.name">
-            <strong>{{ m.name }}</strong>
-            <p>{{ m.text }}</p>
-          </li>
-        </ol>
+        <button type="button" class="next-step" @click="goTo('para-quem')">
+          <Icon name="ph:paw-print-fill" /> Próximo: quem ela atende <Icon name="ph:arrow-down" />
+        </button>
       </div>
     </section>
 
-    <!-- ============ QUEM ELA ATENDE ============ -->
-    <section class="species">
+    <!-- ============ 2. PARA QUEM ============ -->
+    <section id="para-quem" class="species">
       <div class="wrap">
-        <h2>Para quem</h2>
+        <p class="kicker">Para quem</p>
+        <h2>Cães, gatos e cavalos.</h2>
         <div class="species-grid">
           <NuxtLink to="/servicos/pequenos-animais" class="sp sp-pets">
             <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?q=80&w=1200&auto=format&fit=crop" alt="Cão de pelagem caramelo ao ar livre" loading="lazy" width="1200" height="800" />
@@ -206,85 +338,173 @@ const places = [
             </div>
           </NuxtLink>
         </div>
+        <button type="button" class="next-step" @click="goTo('como-funciona')">
+          <Icon name="ph:paw-print-fill" /> Próximo: como funciona a avaliação <Icon name="ph:arrow-down" />
+        </button>
       </div>
     </section>
 
-    <!-- ============ CONVITE NO MEIO DA PÁGINA (conversa de exemplo + patinhas) ============
-         Entre "Para quem" e as terapias: alterna com as faixas claras ao redor -->
-    <SiteClosing
-      title="Não sabe por onde começar?"
-      text="Me conte o que mudou na rotina do seu animal. A partir daí, indico o caminho: avaliação, terapia ou ajuste no manejo."
-      message="Olá, Dra. Fernanda! Vim pelo site e gostaria de entender por onde começar com o meu animal."
-    />
-
-    <!-- ============ TERAPIAS (componente compartilhado) ============ -->
-    <TherapiesSection />
-
-    <!-- ============ FORMAÇÃO ============ -->
-    <section class="education">
+    <!-- ============ 3. COMO FUNCIONA (avaliação numerada + onde atende) ============ -->
+    <section id="como-funciona" class="t-method">
       <div class="wrap">
-        <div class="edu-head">
-          <h2>Formação que sustenta o método</h2>
-          <p>
-            Ciência, ética e atualização constante. Cada protocolo nasce da soma
-            entre clínica, reabilitação e comportamento.
-          </p>
-        </div>
-
-        <ul class="edu-main">
-          <li v-for="e in mainEducation" :key="e.title">
-            <Icon :name="e.icon" class="edu-icon" />
-            <h3>{{ e.title }}</h3>
-            <p>{{ e.place }}</p>
-            <span class="edu-level">{{ e.level }}</span>
+        <p class="kicker on-dark">Como funciona</p>
+        <h2>Uma avaliação, quatro olhares.</h2>
+        <ol class="t-steps">
+          <li v-for="(m, i) in method" :key="m.name">
+            <span class="num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+            <strong>{{ m.name }}</strong>
+            <p>{{ m.text }}</p>
           </li>
-        </ul>
+        </ol>
 
-        <div class="edu-extra">
-          <h3>Especializações complementares</h3>
+        <div class="t-places">
+          <span class="t-places-label">Onde</span>
           <ul>
-            <li v-for="e in extraEducation" :key="e.title">
-              <strong>{{ e.title }}</strong>
-              <span>{{ e.place }}</span>
+            <li v-for="p in places" :key="p.title">
+              <Icon :name="p.icon" />
+              <span><strong>{{ p.title }}</strong> {{ p.text }}</span>
             </li>
           </ul>
         </div>
 
-        <NuxtLink to="/sobre" class="link-cta on-dark edu-cta">Conhecer a trajetória completa <Icon name="ph:arrow-right" /></NuxtLink>
+        <button type="button" class="next-step on-dark" @click="goTo('terapias')">
+          <Icon name="ph:paw-print-fill" /> Próximo: as terapias <Icon name="ph:arrow-down" />
+        </button>
       </div>
     </section>
 
-    <!-- ============ DEPOIMENTOS ============ -->
-    <section class="voices">
+    <!-- ============ FRASE DE RESPIRO ============ -->
+    <section class="t-statement" aria-label="Princípio do método">
       <div class="wrap">
-        <h2>Tutores e criadores</h2>
-        <div class="voices-grid">
-          <blockquote v-for="(t, i) in testimonials" :key="t.author" :class="{ lead: i === 0 }">
-            <p>“{{ t.text }}”</p>
-            <footer><strong>{{ t.author }}</strong> · {{ t.pet }}</footer>
-          </blockquote>
+        <p>
+          Cada protocolo nasce da soma entre
+          <em>clínica</em>, <em>reabilitação</em> e <em>comportamento</em>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 4. TERAPIAS: só os nomes, agrupados ============ -->
+    <section id="terapias" class="t-therapies">
+      <div class="wrap">
+        <div class="t-therapies-head">
+          <div>
+            <p class="kicker">Terapias</p>
+            <h2>Com o que ela trata.</h2>
+          </div>
+          <p>
+            Combinadas em protocolos individuais. Toque numa terapia para saber como funciona
+            ou conheça a <NuxtLink to="/terapias/fisioterapia-veterinaria">fisioterapia veterinária</NuxtLink>, que reúne várias delas.
+          </p>
+        </div>
+
+        <div class="t-groups">
+          <div v-for="g in therapyGroups" :key="g.name" class="t-group">
+            <h3>{{ g.name }}</h3>
+            <ul class="chips">
+              <li v-for="t in g.items" :key="t.name">
+                <NuxtLink v-if="t.to" :to="t.to" class="chip is-link">
+                  <Icon :name="t.icon" /> {{ t.name }} <Icon name="ph:arrow-right" class="chip-arrow" />
+                </NuxtLink>
+                <span v-else class="chip"><Icon :name="t.icon" /> {{ t.name }}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <NuxtLink to="/servicos" class="link-cta">Ver todos os serviços <Icon name="ph:arrow-right" /></NuxtLink>
+      </div>
+    </section>
+
+    <!-- ============ 5. FORMAÇÃO (seção própria, compacta) ============
+         Esquerda: chamada. Direita: as 3 formações principais em linhas
+         (nome grande + instituição + nível) e as especializações em etiquetas. -->
+    <section id="formacao" class="education">
+      <div class="wrap edu-grid">
+        <div class="edu-head">
+          <p class="kicker on-dark">Quem cuida</p>
+          <h2>Formação que sustenta o método</h2>
+          <p>Ciência, ética e atualização constante, entre clínica, reabilitação e comportamento.</p>
+          <NuxtLink to="/sobre" class="link-cta on-dark">Conhecer a trajetória completa <Icon name="ph:arrow-right" /></NuxtLink>
+        </div>
+
+        <div class="edu-body">
+          <ul class="edu-main">
+            <li v-for="e in mainEducation" :key="e.title">
+              <Icon :name="e.icon" class="edu-icon" />
+              <div class="edu-name">
+                <h3>{{ e.title }}</h3>
+                <p>{{ e.place }}</p>
+              </div>
+              <span class="edu-level">{{ e.level }}</span>
+            </li>
+          </ul>
+
+          <div class="edu-extra">
+            <h3>Especializações</h3>
+            <ul>
+              <li v-for="e in extraEducation" :key="e.title">
+                <strong>{{ e.title }}</strong>
+                <span>{{ e.place }}</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ ONDE ATENDE ============ -->
-    <section class="places">
+    <!-- ============ 6. CONFIANÇA: depoimentos ============ -->
+    <section id="confianca" class="t-trust">
       <div class="wrap">
-        <h2>Onde ela atende</h2>
-        <ul class="places-grid">
-          <li v-for="p in places" :key="p.title">
-            <Icon :name="p.icon" class="pl-icon" />
-            <h3>{{ p.title }}</h3>
-            <p>{{ p.text }}</p>
-          </li>
-        </ul>
+        <p class="kicker">Quem confia</p>
+        <div class="t-voices">
+          <blockquote class="lead">
+            <p>“{{ testimonials[0].text }}”</p>
+            <footer><strong>{{ testimonials[0].author }}</strong> · {{ testimonials[0].pet }}</footer>
+          </blockquote>
+          <div class="t-voices-side">
+            <blockquote v-for="t in testimonials.slice(1)" :key="t.author">
+              <p>“{{ t.text }}”</p>
+              <footer><strong>{{ t.author }}</strong> · {{ t.pet }}</footer>
+            </blockquote>
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <FAQSection />
-    <ContactSection />
+    <!-- ============ 7. CONTATO (dúvidas + formulário) ============ -->
+    <div id="contato">
+      <!-- Convite antes das perguntas frequentes (conversa de exemplo + patinhas) -->
+      <SiteClosing
+        title="Não sabe por onde começar?"
+        text="Me conte o que mudou na rotina do seu animal. A partir daí, indico o caminho: avaliação, terapia ou ajuste no manejo."
+        message="Olá, Dra. Fernanda! Vim pelo site e gostaria de entender por onde começar com o meu animal."
+      />
+      <FAQSection />
+      <ContactSection />
+    </div>
     </main>
     <TheFooter />
+
+    <!-- ============ GUIA LATERAL (desktop) ============ -->
+    <!-- Todas as etapas sempre à vista: as outras ficam translúcidas, a atual em destaque.
+         A linha atrás dos pontos se preenche conforme a pessoa avança. -->
+    <nav :class="['guide', { visible: guideVisible, flash: flashLabel, dark: guideDark }]" :style="{ '--p': guideProgress }" aria-label="Etapas da página">
+      <span class="g-track" aria-hidden="true"><span class="g-fill" /></span>
+      <ol>
+        <li v-for="(s, i) in steps" :key="s.id" :style="{ '--i': i }">
+          <button
+            type="button"
+            :class="{ active: activeStep === s.id, passed: i < activeIndex }"
+            :aria-current="activeStep === s.id ? 'step' : undefined"
+            @click="goTo(s.id)"
+          >
+            <span class="g-label">{{ s.label }}</span>
+            <span class="g-dot" aria-hidden="true" />
+          </button>
+        </li>
+      </ol>
+    </nav>
   </div>
 </template>
 
@@ -443,97 +663,6 @@ const places = [
 }
 
 /* ============================================================
-   A DOR FALA BAIXO
-   ============================================================ */
-.signs-grid {
-  display: grid;
-  grid-template-columns: 5fr 6fr;
-  gap: clamp(2.5rem, 7vw, 6.5rem);
-  align-items: start;
-}
-
-.signs-grid > div p {
-  font-size: 1.0625rem;
-  max-width: 30rem;
-}
-
-.sign-list li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 1.4rem 0;
-  border-top: 1px solid var(--line);
-}
-
-.sign-list li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.sign-list strong {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--burgundy);
-  letter-spacing: -0.01em;
-}
-
-.sign-list span {
-  color: var(--color-text-light);
-  font-size: 0.9375rem;
-}
-
-/* ============================================================
-   MÉTODO — faixa burgundy
-   ============================================================ */
-.method {
-  background: var(--burgundy);
-  color: var(--color-bg);
-}
-
-.method h2 {
-  color: var(--color-bg);
-  margin-bottom: 3rem;
-}
-
-.method-line {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
-  counter-reset: step;
-  border-top: 1px solid rgba(255, 250, 249, 0.25);
-}
-
-.method-line li {
-  position: relative;
-  padding-top: 1.75rem;
-}
-
-/* Marcador sobre a linha: a sequência é o próprio método */
-.method-line li::before {
-  content: '';
-  position: absolute;
-  top: -5px;
-  left: 0;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--rose-soft);
-}
-
-.method-line strong {
-  display: block;
-  font-size: 1.1875rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.method-line p {
-  color: rgba(255, 250, 249, 0.78);
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  margin: 0;
-}
-
-/* ============================================================
    PARA QUEM
    ============================================================ */
 .species-grid {
@@ -605,11 +734,10 @@ const places = [
 }
 
 /* ============================================================
-   FORMAÇÃO
+   FORMAÇÃO — compacta: lê-se de relance, sem perder o destaque
    ============================================================ */
-/* Faixa vinho-escuro: destaca a formação como prova de credibilidade */
 .education {
-  --edu-line: rgba(255, 250, 249, 0.18);
+  --edu-line: rgba(255, 250, 249, 0.16);
   --edu-muted: rgba(255, 250, 249, 0.74);
   background: var(--burgundy-deep);
   color: var(--color-bg);
@@ -620,70 +748,60 @@ const places = [
   color: var(--color-bg);
 }
 
-.edu-head {
+.edu-grid {
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: clamp(2rem, 6vw, 5rem);
-  align-items: end;
-  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+  grid-template-columns: 4fr 7fr;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
 }
 
 .edu-head h2 {
-  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
-  max-width: 14ch;
-  margin: 0;
+  max-width: 12ch;
 }
 
 .edu-head p {
   color: var(--edu-muted);
   font-size: 1.0625rem;
-  margin: 0;
+  max-width: 24rem;
+  margin-bottom: 1.75rem;
 }
 
-/* Três formações principais, lado a lado, separadas por linhas verticais */
-.edu-main {
+/* Formações principais: uma por linha, nome em destaque e nível à direita */
+.edu-main li {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.35rem 0;
   border-top: 1px solid var(--edu-line);
 }
 
-.edu-main li {
-  display: flex;
-  flex-direction: column;
-  padding: 2.25rem clamp(1.5rem, 3vw, 2.75rem) 2.5rem;
-}
-
-.edu-main li:first-child {
-  padding-left: 0;
-}
-
-.edu-main li + li {
-  border-left: 1px solid var(--edu-line);
+.edu-main li:last-child {
+  border-bottom: 1px solid var(--edu-line);
 }
 
 .edu-icon {
-  font-size: 2.25rem;
+  font-size: 1.75rem;
   color: var(--rose-soft);
-  margin-bottom: 1.5rem;
 }
 
-.edu-main h3 {
-  font-size: clamp(1.5rem, 2.3vw, 1.875rem);
+.edu-name h3 {
+  font-size: clamp(1.25rem, 1.9vw, 1.5rem);
   font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.15;
-  margin-bottom: 0.5rem;
+  line-height: 1.2;
+  margin: 0 0 0.2rem;
 }
 
-.edu-main p {
-  color: var(--edu-muted);
+.edu-name p {
+  margin: 0;
   font-size: 0.9375rem;
-  margin-bottom: 1.25rem;
+  color: var(--edu-muted);
 }
 
 .edu-level {
-  margin-top: auto;
-  align-self: flex-start;
+  justify-self: end;
+  white-space: nowrap;
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--rose-soft);
@@ -692,119 +810,44 @@ const places = [
   padding: 0.3rem 0.85rem;
 }
 
-/* Cursos complementares em linha, mais discretos */
+/* Especializações: etiquetas (mesma linguagem das terapias) */
 .edu-extra {
-  border-top: 1px solid var(--edu-line);
-  padding-top: 2.25rem;
+  margin-top: 1.75rem;
 }
 
 .edu-extra h3 {
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--edu-muted);
-  margin-bottom: 1.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rose-soft);
+  margin-bottom: 0.9rem;
 }
 
 .edu-extra ul {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
 .edu-extra li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 250, 249, 0.07);
+  border: 1px solid var(--edu-line);
 }
 
 .edu-extra strong {
   font-weight: 500;
-  font-size: 1rem;
-  line-height: 1.4;
+  font-size: 0.9375rem;
 }
 
 .edu-extra span {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: var(--rose-soft);
-}
-
-.education .edu-cta {
-  margin-top: 3rem;
-}
-
-/* ============================================================
-   DEPOIMENTOS
-   ============================================================ */
-.voices {
-  background: var(--color-bg-warm);
-}
-
-.voices-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  margin-top: 1.5rem;
-  align-items: start;
-}
-
-.voices blockquote {
-  margin: 0;
-  border-top: 1px solid var(--line);
-  padding-top: 1.5rem;
-}
-
-.voices blockquote p {
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  color: var(--color-text);
-}
-
-.voices blockquote.lead p {
-  font-size: clamp(1.25rem, 1.9vw, 1.5rem);
-  line-height: 1.45;
-  color: var(--burgundy);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.voices footer {
-  font-size: 0.875rem;
-  color: var(--color-text-light);
-}
-
-.voices footer strong {
-  color: var(--burgundy);
-  font-weight: 600;
-}
-
-/* ============================================================
-   ONDE ATENDE
-   ============================================================ */
-.places-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(2rem, 4vw, 3.5rem);
-  margin-top: 1.5rem;
-}
-
-.places-grid li {
-  border-top: 2px solid var(--burgundy);
-  padding-top: 1.5rem;
-}
-
-.pl-icon {
-  font-size: 1.75rem;
-  color: var(--rose);
-  margin-bottom: 0.75rem;
-}
-
-.places-grid h3 {
-  font-size: 1.375rem;
-  margin-bottom: 0.5rem;
-}
-
-.places-grid p {
-  margin: 0;
 }
 
 /* ============================================================
@@ -874,27 +917,10 @@ const places = [
     padding: 4rem 0 3rem;
   }
 
-  .signs-grid,
-  .edu-head {
+  .edu-grid {
     grid-template-columns: 1fr;
   }
 
-  .edu-extra ul {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .method-line {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 2.5rem;
-  }
-
-  .voices-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .voices blockquote.lead {
-    grid-column: 1 / -1;
-  }
 }
 
 @media (max-width: 680px) {
@@ -921,25 +947,7 @@ const places = [
     margin-right: 0.4rem;
   }
 
-  .method-line {
-    grid-template-columns: 1fr;
-    border-top: none;
-    border-left: 1px solid rgba(255, 250, 249, 0.25);
-    gap: 2rem;
-  }
-
-  .method-line li {
-    padding: 0 0 0 1.5rem;
-  }
-
-  .method-line li::before {
-    top: 0.45rem;
-    left: -5px;
-  }
-
-  .species-grid,
-  .voices-grid,
-  .places-grid {
+  .species-grid {
     grid-template-columns: 1fr;
   }
 
@@ -947,46 +955,763 @@ const places = [
     min-height: 20rem;
   }
 
-  /* Formação: as três principais empilham, separadas por linhas horizontais */
-  .edu-main {
-    grid-template-columns: 1fr;
+  /* Formação: mais enxuta; o nível desce para baixo do nome, como texto simples */
+  .edu-head p {
+    margin-bottom: 1.25rem;
   }
 
-  .edu-main li,
-  .edu-main li:first-child {
-    padding: 1.5rem 0;
+  .edu-main li {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0.25rem 1rem;
+    padding: 1.1rem 0;
   }
 
-  /* Formação mais compacta: ícone menor e mais perto do título */
   .edu-icon {
-    font-size: 1.75rem;
-    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+    margin-top: 0.15rem;
   }
 
-  .edu-main p {
-    margin-bottom: 0.85rem;
+  .edu-level {
+    grid-column: 2;
+    justify-self: start;
+    border: 0;
+    padding: 0;
+    font-size: 0.8125rem;
   }
 
-  .edu-head {
-    margin-bottom: 2rem;
-  }
-
-  .edu-main li + li {
-    border-left: none;
-    border-top: 1px solid var(--edu-line);
-  }
-
+  /* Especializações em lista corrida, separadas por linhas finas */
   .edu-extra ul {
-    grid-template-columns: 1fr;
-    gap: 1.1rem;
+    flex-direction: column;
+    gap: 0;
   }
 
-  .education .edu-cta {
-    margin-top: 2.25rem;
+  .edu-extra li {
+    flex-direction: column;
+    gap: 0.05rem;
+    padding: 0.7rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--edu-line);
+    border-radius: 0;
+    background: none;
   }
 
   .manifesto {
     padding: 2rem 0 2.25rem;
+  }
+}
+
+/* ============================================================
+   CONDUÇÃO DA LEITURA E ETAPAS
+   ============================================================ */
+/* Rótulo acima do título: diz em que etapa a pessoa está */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 1rem;
+}
+
+.kicker::before {
+  content: '';
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.kicker.on-dark {
+  color: var(--rose-soft);
+}
+
+/* Texto corrido mais legível: maior e mais escuro que antes */
+.t-signs p,
+.t-therapies-head p,
+.t-trust p {
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+/* Link "Próximo": conduz para a etapa seguinte */
+.next-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-light);
+  cursor: pointer;
+  transition: color 0.3s ease, gap 0.3s var(--ease-out);
+}
+
+.next-step .iconify:first-child {
+  color: var(--rose);
+}
+
+.next-step:hover {
+  color: var(--burgundy);
+  gap: 0.8rem;
+}
+
+.next-step.on-dark {
+  color: rgba(255, 250, 249, 0.75);
+}
+
+.next-step.on-dark .iconify:first-child {
+  color: var(--rose-soft);
+}
+
+.next-step.on-dark:hover {
+  color: var(--color-bg);
+}
+
+/* ---------- 1. Sinais (checklist) ---------- */
+.t-signs-grid {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(2.5rem, 7vw, 6.5rem);
+  align-items: start;
+}
+
+.t-signs-intro {
+  position: sticky;
+  top: 7rem;
+}
+
+.t-signs-intro > p {
+  max-width: 30rem;
+}
+
+.verdict {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--line);
+  transition: border-color 0.4s ease, background-color 0.4s ease;
+}
+
+.verdict p {
+  margin: 0;
+  font-weight: 500;
+  color: var(--color-text-light);
+}
+
+.verdict.on {
+  border-color: var(--rose);
+  background: var(--color-bg-warm);
+}
+
+.verdict.on p {
+  color: var(--burgundy);
+}
+
+.verdict .link-cta {
+  margin-top: 0.9rem;
+}
+
+.checklist {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  width: 100%;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s var(--ease-out);
+}
+
+.check:hover {
+  border-color: rgba(114, 30, 18, 0.35);
+}
+
+.check:active {
+  transform: scale(0.99);
+}
+
+.check .box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-top: 0.1rem;
+  border: 1.5px solid rgba(114, 30, 18, 0.35);
+  border-radius: 7px;
+  color: transparent;
+  font-size: 0.95rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.check-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.check-text strong {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  letter-spacing: -0.01em;
+}
+
+.check-text span {
+  color: var(--color-text-light);
+  font-size: 0.9375rem;
+}
+
+.check.on {
+  border-color: var(--burgundy);
+  background: var(--color-bg-warm);
+}
+
+.check.on .box {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--color-bg);
+}
+
+/* ---------- 3. Como funciona ---------- */
+.t-method {
+  background: var(--burgundy);
+  color: var(--color-bg);
+}
+
+.t-method h2 {
+  color: var(--color-bg);
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.t-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.t-steps li {
+  border-top: 1px solid rgba(255, 250, 249, 0.25);
+  padding-top: 1.5rem;
+}
+
+/* Número grande: dá para entender a sequência só passando o olho */
+.t-steps .num {
+  display: block;
+  font-size: clamp(2.75rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--rose-soft);
+  margin-bottom: 1.1rem;
+}
+
+.t-steps strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+.t-steps p {
+  color: rgba(255, 250, 249, 0.82);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.t-places {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem 2rem;
+  flex-wrap: wrap;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding: 1.25rem 1.5rem;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.t-places-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rose-soft);
+}
+
+.t-places ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.25rem;
+}
+
+.t-places li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  color: rgba(255, 250, 249, 0.82);
+}
+
+.t-places li .iconify {
+  font-size: 1.25rem;
+  color: var(--rose-soft);
+}
+
+.t-places strong {
+  color: var(--color-bg);
+  font-weight: 600;
+  margin-right: 0.25rem;
+}
+
+/* ---------- Frase de respiro ---------- */
+.ht section.t-statement {
+  padding: clamp(4rem, 10vw, 8rem) 0;
+}
+
+.t-statement p {
+  margin: 0;
+  max-width: 22ch;
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: var(--burgundy);
+  text-wrap: balance;
+}
+
+.t-statement em {
+  font-style: normal;
+  color: var(--rose);
+}
+
+/* ---------- 4. Terapias ---------- */
+.t-therapies {
+  background: var(--color-bg-warm);
+}
+
+.t-therapies-head {
+  display: grid;
+  grid-template-columns: 6fr 5fr;
+  gap: clamp(1rem, 6vw, 5rem);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.t-therapies-head h2 {
+  margin: 0;
+}
+
+.t-therapies-head p {
+  margin: 0;
+}
+
+.t-therapies-head a {
+  color: var(--burgundy);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-underline-offset: 4px;
+}
+
+.t-groups {
+  display: grid;
+  gap: 1.75rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.25rem);
+}
+
+.t-group {
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.t-group h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--color-bg);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.chip .iconify {
+  color: var(--rose);
+}
+
+.chip.is-link {
+  color: var(--burgundy);
+  font-weight: 600;
+  border-color: rgba(114, 30, 18, 0.3);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.chip-arrow {
+  font-size: 0.9rem;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.chip.is-link:hover {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--color-bg);
+}
+
+.chip.is-link:hover .iconify {
+  color: var(--rose-soft);
+}
+
+.chip.is-link:hover .chip-arrow {
+  transform: translateX(3px);
+}
+
+/* ---------- 6. Confiança ---------- */
+.t-voices {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.t-voices blockquote {
+  margin: 0;
+}
+
+.t-voices .lead p {
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--burgundy);
+  margin-bottom: 1.25rem;
+}
+
+.t-voices-side {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.t-voices-side blockquote {
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+
+.t-voices-side p {
+  margin-bottom: 0.75rem;
+}
+
+.t-voices footer {
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+}
+
+.t-voices footer strong {
+  color: var(--burgundy);
+  font-weight: 600;
+}
+
+
+/* ---------- Guia lateral (só em telas largas) ---------- */
+.guide {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .guide {
+    --row: 2.5rem; /* altura de cada etapa (a linha de progresso usa essa medida) */
+    display: block;
+    position: fixed;
+    right: 1.5rem;
+    top: 50%;
+    z-index: 40;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .guide.visible {
+    pointer-events: auto;
+  }
+
+  .guide ol {
+    display: grid;
+    justify-items: end;
+  }
+
+  /* Entrada: as etapas chegam uma a uma, da direita */
+  .guide li {
+    opacity: 0;
+    transform: translateX(14px);
+    transition: opacity 0.35s ease, transform 0.5s var(--ease-out);
+  }
+
+  .guide.visible li {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i) * 55ms);
+  }
+
+  /* Linha que liga os pontos e se preenche até a etapa atual */
+  .g-track {
+    position: absolute;
+    top: calc(var(--row) / 2);
+    bottom: calc(var(--row) / 2);
+    right: 2.5px;
+    width: 1px;
+    background: rgba(114, 30, 18, 0.15);
+    opacity: 0;
+    transition: opacity 0.5s ease 0.3s;
+  }
+
+  .guide.visible .g-track {
+    opacity: 1;
+  }
+
+  .g-fill {
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--p) * 100%);
+    background: var(--burgundy);
+    transition: height 0.7s var(--ease-out);
+  }
+
+  .guide button {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    height: var(--row);
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    opacity: 0.42;
+    transition: opacity 0.4s ease;
+  }
+
+  .guide button:hover,
+  .guide button:focus-visible {
+    opacity: 0.85;
+  }
+
+  .guide button.active {
+    opacity: 1;
+  }
+
+  /* Ponto: sólido (cobre a linha); vira um traço na etapa atual */
+  .g-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #e9d6d2;
+    transition: height 0.5s var(--ease-out), background-color 0.4s ease, transform 0.4s var(--ease-out);
+  }
+
+  .guide button.passed .g-dot {
+    background: var(--burgundy);
+  }
+
+  .guide button.active .g-dot {
+    height: 22px;
+    background: var(--burgundy);
+  }
+
+  .guide button:hover:not(.active) .g-dot {
+    transform: scale(1.5);
+  }
+
+  /* Nome da etapa: sempre visível; a atual vira pílula vinho e avança um pouco */
+  .g-label {
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(253, 251, 247, 0.94);
+    box-shadow: 0 2px 10px rgba(77, 19, 10, 0.08);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--burgundy);
+    white-space: nowrap;
+    transition: background-color 0.4s ease, color 0.4s ease, transform 0.5s var(--ease-out), box-shadow 0.4s ease;
+  }
+
+  .guide button.active .g-label {
+    background: var(--burgundy);
+    color: var(--color-bg);
+    box-shadow: 0 6px 18px rgba(77, 19, 10, 0.22);
+    transform: translateX(-4px);
+  }
+}
+
+/* Sobre fundo vinho: tons claros (a pílula e os pontos vinho sumiriam) */
+@media (min-width: 1200px) {
+  .g-track,
+  .g-fill {
+    transition: background-color 0.4s ease, height 0.7s var(--ease-out), opacity 0.5s ease 0.3s;
+  }
+
+  .guide.dark .g-track {
+    background: rgba(255, 250, 249, 0.22);
+  }
+
+  .guide.dark .g-fill,
+  .guide.dark button.passed .g-dot,
+  .guide.dark button.active .g-dot {
+    background: var(--color-bg);
+  }
+
+  .guide.dark .g-dot {
+    background: rgba(255, 250, 249, 0.4);
+  }
+
+  .guide.dark button.active .g-label {
+    background: var(--color-bg);
+    color: var(--burgundy);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* Telas de 1200 a 1499px: os nomes invadiriam o conteúdo. Ficam os pontos e a
+   linha; o nome aparece ao passar o mouse e, por um instante, quando a etapa muda */
+@media (min-width: 1200px) and (max-width: 1499px) {
+  .g-label {
+    opacity: 0;
+    transform: translateX(8px);
+    transition: opacity 0.35s ease, background-color 0.4s ease, color 0.4s ease,
+      transform 0.5s var(--ease-out), box-shadow 0.4s ease;
+  }
+
+  .guide:hover .g-label,
+  .guide button:focus-visible .g-label,
+  .guide.flash button.active .g-label {
+    opacity: 1;
+    transform: none;
+  }
+
+  .guide.flash button.active .g-label,
+  .guide:hover button.active .g-label {
+    transform: translateX(-4px);
+  }
+}
+
+/* ---------- Responsivo dos blocos novos ---------- */
+@media (max-width: 1024px) {
+  .t-signs-grid,
+  .t-therapies-head,
+  .t-voices {
+    grid-template-columns: 1fr;
+  }
+
+  /* No celular, a resposta vem depois da lista: aparece logo abaixo de onde a pessoa tocou */
+  .t-signs-grid {
+    gap: 0;
+  }
+
+  .t-signs-intro {
+    display: contents;
+  }
+
+  .t-signs-intro .verdict {
+    order: 2;
+  }
+
+  .checklist {
+    order: 1;
+    margin-top: 1.5rem;
+  }
+
+  .t-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .t-group {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .t-steps {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .t-steps li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1.1rem;
+  }
+
+  .t-steps .num {
+    grid-row: span 2;
+    font-size: 2.25rem;
+    margin: 0;
+  }
+
+  .t-places {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .t-places ul {
+    flex-direction: column;
+  }
+
+  .check {
+    padding: 1.1rem 1.15rem;
+  }
+
+  .check-text strong {
+    font-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check {
+    transition: none;
+  }
+
+  /* Guia: as animações são pequenas e ficam; só a entrada perde o deslize */
+  .guide li {
+    transform: none;
   }
 }
 </style>

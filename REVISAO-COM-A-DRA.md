@@ -95,16 +95,17 @@ Marque cada item com um `x` quando estiver resolvido: `- [x]`.
 - [ ] Texto de abertura: *"Antes de tratar um comportamento como emocional, investigo a dor. Antes de tratar a dor, entendo a rotina."*
 - [ ] As 4 etapas da avaliação: História → Exame físico → Comportamento → Plano integrado.
 - [ ] Os 4 sinais de dor (hesita antes de pular, lambe o mesmo ponto, demora para levantar, mudou de humor).
-- [ ] **Se a nova home (teste em `/home-teste`) for aprovada**, validar os textos novos:
+- [ ] Textos novos da home (versão com checklist e guia de etapas):
   - Respostas do checklist de sinais: nenhum marcado: *"Marque o que você tem notado no seu animal."*;
     1 sinal: *"Um sinal sozinho já vale uma conversa, principalmente se começou de repente."*;
     2 ou mais: *"N sinais juntos merecem uma avaliação. Me conte o que está acontecendo."*
   - Mensagem que vai para o WhatsApp com os sinais marcados: *"Olá, Dra. Fernanda! Vim pelo site. Tenho notado que o meu animal
     hesita antes de pular e demora para levantar. Gostaria de entender se é o caso de uma avaliação."*
-  - Títulos: *"Cães, gatos e cavalos."*, *"Uma avaliação, quatro olhares."*, *"Com o que ela trata."*, *"Quem confia"*.
+  - Títulos e rótulos: *"Cães, gatos e cavalos."*, *"Uma avaliação, quatro olhares."*, *"Com o que ela trata."*,
+    *"Quem cuida"* (acima da formação), *"Quem confia"* (acima dos depoimentos).
+  - Frase de destaque: *"Cada protocolo nasce da soma entre clínica, reabilitação e comportamento."*
   - Grupos das terapias: Medicina tradicional chinesa (acupuntura, eletroacupuntura, moxabustão) · Recursos físicos
     (laser, campo magnético, infrassom, eletroterapia) · Exercício terapêutico (cinesioterapia, esteira aquática).
-  - Formação resumida: *"+4 especializações em comportamento, dor e bem-estar"*.
 
 ### Sobre
 - [ ] Título: *"Traduzo o que o seu animal não consegue dizer."*
@@ -237,7 +238,6 @@ Esta é a informação mais importante: a página não pode prometer o que não 
   Hoje as prévias usam fotos de banco de imagens; trocar quando houver fotos reais.
 - [ ] Validar os dados estruturados em <https://search.google.com/test/rich-results> (colar o endereço de uma página).
 - [ ] Ícone para a tela inicial do celular (`apple-touch-icon`): precisa de uma imagem quadrada da marca (logo).
-- [ ] Página de teste `/home-teste`: apagar (`app/pages/home-teste.vue`) ou transformar na home antes de publicar.
 
 ---
 

@@ -138,7 +138,11 @@ const peek = () => {
     return
   }
   sessionStorage.setItem(STORAGE_KEY, String(Date.now()))
-  side.value = Math.random() < 0.5 ? 'left' : 'right'
+  // Páginas com o sumário lateral (home, telas largas): espia só pela esquerda,
+  // para não cobrir o sumário
+  const guide = document.querySelector('.guide')
+  const guideShown = guide && getComputedStyle(guide).display !== 'none'
+  side.value = guideShown || Math.random() < 0.5 ? 'left' : 'right'
   // Sorteia o bicho; para testar um específico: ?espiar=cachorro | gato | cavalo
   const forced = { cachorro: 'dog', gato: 'cat', cavalo: 'horse' }[route.query.espiar]
   kind.value = forced || ['dog', 'cat', 'horse'][Math.floor(Math.random() * 3)]
