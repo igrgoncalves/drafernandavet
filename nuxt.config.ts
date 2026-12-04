@@ -56,6 +56,10 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css', '~/assets/css/site.css'],
 
   app: {
+    // Transição entre páginas (estilos em app/app.vue). "layout" cobre a troca
+    // entre a home (layout próprio) e as demais páginas (layout "site").
+    pageTransition: { name: 'page', mode: 'out-in' },
+    layoutTransition: { name: 'layout', mode: 'out-in' },
     head: {
       htmlAttrs: { lang: 'pt-BR' },
       title: 'Dra. Fernanda Moreno — Medicina Veterinária Integrativa',

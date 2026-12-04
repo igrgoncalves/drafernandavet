@@ -2,7 +2,7 @@
 // Home principal — estrutura "Retrato e manifesto".
 // Usa layout próprio: o menu compartilhado (SiteNav) fica na coluna da direita
 // da primeira dobra e, ao rolar, desliza até o centro.
-definePageMeta({ layout: false })
+definePageMeta({ layout: 'blank' }) // layout vazio (app/layouts/blank.vue), para a transição de página funcionar
 
 // Slides da imagem principal (mesmo tamanho; só a foto alterna)
 const slides = [

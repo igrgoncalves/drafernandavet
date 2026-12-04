@@ -9,14 +9,16 @@ const isScrolled = computed(() => scrollY.value > 80)
 // No tablet/celular a cápsula com menu fica sempre ativa (ver CSS)
 const isCompact = useMediaQuery('(max-width: 1024px)')
 
-const WHATSAPP = 'https://wa.me/5511966176405?text=' + encodeURIComponent('Olá, Dra. Fernanda! Vim pelo site e gostaria de conversar sobre o meu animal.')
-
-const nav = [
+// Fora da home, o menu ganha "Início" como primeiro item.
+// O WhatsApp não fica no menu: o botão flutuante (canto inferior esquerdo) cumpre esse papel.
+const route = useRoute()
+const nav = computed(() => [
+  ...(route.path === '/' ? [] : [{ label: 'Início', to: '/' }]),
   { label: 'Sobre', to: '/sobre' },
   { label: 'Serviços', to: '/servicos' },
   { label: 'Blog', to: '/blog' },
   { label: 'Contato', to: '/contato' }
-]
+])
 
 // Posição original do menu (medida no "trilho"), ponto de partida/volta da animação
 const navSlot = ref(null)
@@ -64,8 +66,13 @@ onMounted(settle)
         <span class="brand-icon"><Icon name="ph:leaf-bold" /></span> Fernanda Moreno
       </NuxtLink>
       <nav aria-label="Principal">
-        <NuxtLink v-for="n in nav" :key="n.to" :to="n.to">{{ n.label }}</NuxtLink>
-        <a :href="WHATSAPP" target="_blank" rel="noopener" class="nav-wa">WhatsApp</a>
+        <!-- "Início" não usa a classe de ativo: todo caminho começa com "/" e ele ficaria sempre destacado -->
+        <NuxtLink
+          v-for="n in nav"
+          :key="n.to"
+          :to="n.to"
+          :active-class="n.to === '/' ? 'nav-home' : undefined"
+        >{{ n.label }}</NuxtLink>
       </nav>
     </header>
   </div>
@@ -117,7 +124,7 @@ onMounted(settle)
   top: 1rem;
   left: var(--dock-inset);
   right: var(--dock-inset);
-  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  padding: 0.5rem 1.75rem 0.5rem 1rem; /* direita: respiro depois de "Contato" (antes era o botão do WhatsApp) */
   background: rgba(253, 251, 247, 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -168,27 +175,6 @@ onMounted(settle)
 .topbar nav a:hover,
 .topbar nav a.router-link-active {
   color: var(--color-primary);
-}
-
-/* WhatsApp: texto no topo, vira botão-pílula na cápsula */
-.topbar .nav-wa {
-  color: var(--color-primary);
-  font-weight: 600;
-  padding: 0.55rem 1.25rem;
-  margin: 0 -1.25rem; /* no topo, o espaço interno da pílula não aparece como lacuna */
-  border-radius: 100px;
-  background: rgba(114, 30, 18, 0);
-  transition: background-color 0.6s ease, color 0.6s ease, margin 0.9s var(--ease-out);
-}
-
-.topbar.docked .nav-wa {
-  margin: 0;
-  background: var(--color-primary);
-  color: var(--color-white);
-}
-
-.topbar.docked .nav-wa:hover {
-  background: var(--color-primary-dark);
 }
 
 /* ============================================================

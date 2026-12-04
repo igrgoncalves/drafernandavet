@@ -90,8 +90,12 @@ export default defineNuxtPlugin((nuxtApp) => {
     })
   }
 
-  // Ao abrir o site e a cada troca de página
+  // Ao abrir o site e a cada troca de página. A espera deixa a transição de
+  // página terminar a troca e a rolagem voltar ao topo antes de medir o que
+  // está abaixo da primeira dobra.
+  let pending: ReturnType<typeof setTimeout> | undefined
   nuxtApp.hook('page:finish', () => {
-    requestAnimationFrame(() => requestAnimationFrame(setup))
+    clearTimeout(pending)
+    pending = setTimeout(() => requestAnimationFrame(setup), 320)
   })
 })
