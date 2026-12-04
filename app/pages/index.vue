@@ -135,8 +135,8 @@ const testimonials = [
 // ---------- Formação (seção própria) ----------
 const mainEducation = [
   { icon: 'ph:graduation-cap', level: 'Graduação', title: 'Medicina Veterinária', place: 'Universidade São Judas Tadeu' },
-  { icon: 'ph:needle', level: 'Pós-graduação · em andamento', title: 'Acupuntura Veterinária', place: 'Controle da dor e equilíbrio' },
-  { icon: 'ph:person-simple-walk', level: 'Formação · em andamento', title: 'Fisiatria Veterinária', place: 'Fisio Care Pet Academy' }
+  { icon: 'ph:needle', level: 'Pós-graduação', title: 'Acupuntura Veterinária', place: 'Controle da dor e equilíbrio' },
+  { icon: 'ph:person-simple-walk', level: 'Formação', title: 'Fisiatria Veterinária', place: 'Fisio Care Pet Academy' }
 ]
 
 const extraEducation = [

@@ -60,13 +60,13 @@ Marque cada item com um `x` quando estiver resolvido: `- [x]`.
 
 ## 2. Informações que aparecem em várias páginas
 
-- [ ] **Formação** — confirmar a situação de cada uma:
+- [ ] **Formação** — confirmar a situação de cada uma (acupuntura e fisiatria já concluídas, segundo o desenvolvedor; site atualizado em 04/12/2026):
 
   | Formação | Instituição | Como está no site |
   |---|---|---|
   | Medicina Veterinária | Universidade São Judas Tadeu | Graduação |
-  | Acupuntura Veterinária | Pós-graduação | **Em andamento** |
-  | Fisiatria Veterinária | Fisio Care Pet Academy | **Em andamento** |
+  | Acupuntura Veterinária | Pós-graduação | Pós-graduação (concluída) |
+  | Fisiatria Veterinária | Fisio Care Pet Academy | Formação (concluída) |
   | Comportamento canino (adestramento positivo) | Tudo de Cão | Formação |
   | Psicofarmacologia veterinária | INSPA Animal | Curso |
   | Aromaterapia animal | ABRATH | Certificação |
@@ -118,8 +118,8 @@ Marque cada item com um `x` quando estiver resolvido: `- [x]`.
     ("atrasam a recuperação" é novo).
   - Frase de abertura da seção: *"Na prática convencional, corpo e comportamento nem sempre se encontram. Aqui, as duas pontas são avaliadas juntas."*
   - Frase de destaque: *"Antes de interpretar um problema como emocional, faço um exame físico completo."*
-  - Formação: título *"Três frentes que conversam entre si."* e rótulos *"Pós-graduação · em andamento"* (acupuntura)
-    e *"Formação · em andamento"* (fisiatria). Confirmar se a pós de acupuntura tem instituição para exibir.
+  - Formação: título *"Três frentes que conversam entre si."* e rótulos *"Pós-graduação"* (acupuntura)
+    e *"Formação"* (fisiatria), ambas concluídas. Confirmar se a pós de acupuntura tem instituição para exibir.
   - Rótulos das etapas: *"O olhar"*, *"Formação"*, *"Passo a passo"*, *"Onde"*.
 
 ### Serviços (`/servicos`)
@@ -134,9 +134,28 @@ Marque cada item com um `x` quando estiver resolvido: `- [x]`.
   - Fisioterapia veterinária em destaque no arsenal: *"Reúne várias dessas terapias em um programa de reabilitação."*
 
 ### Cães e gatos (`/servicos/pequenos-animais`)
+- [ ] **Novo modelo (dez/2026, também em Equinos e Comportamento):** os sinais viraram um checklist
+  (*"Você tem notado no seu animal?"* / *"…no seu cavalo?"*). Quem marca recebe um link de WhatsApp com a mensagem:
+  *"Olá, Dra. Fernanda! Vim pela página de cães e gatos. Tenho notado no meu animal: hesita antes de pular; demora
+  para levantar. Gostaria de agendar uma avaliação."* Rótulos de etapa novos: "Os sinais", "Como funciona",
+  "Tratamentos" (em Equinos, "Benefícios"). Na faixa final de Equinos, a conversa de exemplo agora é só a do cavalo.
 - [ ] Frase de destaque: *"O analgésico desliga o alarme de incêndio, mas não apaga o fogo."*
 - [ ] Afirmação: *"A medicação entra apenas na crise e é reduzida conforme as terapias assumem o controle da dor."* — a Dra. concorda com essa forma de dizer?
 - [ ] Tratamentos citados: laserterapia, acupuntura, esteira aquática e cinesioterapia, manejo ambiental.
+
+### Atendimento comportamental (`/servicos/comportamento`) — página nova (dez/2026)
+
+- [ ] **Todos os textos foram escritos por nós** a partir do `util/infosite.txt` e precisam do aval da Dra.:
+  título, abertura (*"Antes de tratar como manha, investigo se há dor por trás"*), os 4 sinais do checklist
+  (rosna ou morde ao ser tocado; xixi fora do lugar; sofre quando fica sozinho; ficou medroso ou isolado),
+  a frase *"Bronca não cura dor…"*, as 3 etapas (exame físico primeiro; histórico, rotina e ambiente; plano de manejo
+  com você) e os 4 recursos (adestramento positivo, manejo ambiental, medicação quando indicada, consultoria online).
+- [ ] Confirmar se a Dra. **prescreve medicação comportamental** (o texto cita a formação em psicofarmacologia).
+  Se não, tirar o item "Medicação, quando indicada".
+- [ ] Confirmar se o atendimento comportamental também é para **cavalos** (hoje a página fala só de cães e gatos).
+- [ ] Mensagem do WhatsApp do checklist: *"Olá, Dra. Fernanda! Vim pela página de atendimento comportamental.
+  Tenho notado no meu animal: (sinais marcados). Gostaria de agendar uma avaliação."*
+- [ ] A foto é de banco (a mesma do artigo sobre ansiedade em gatos); trocar quando houver fotos reais.
 
 ### Equinos (`/servicos/equinos`)
 - [ ] Benefícios citados — confirmar se a Dra. se sente confortável com cada afirmação:

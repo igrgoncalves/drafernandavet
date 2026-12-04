@@ -131,6 +131,58 @@ export const services: Service[] = [
       text: 'Atendimento itinerante em haras, propriedades rurais e centros de criação em São Paulo e no Vale do Paraíba.',
       message: 'Olá, Dra. Fernanda! Gostaria de agendar uma avaliação para os meus cavalos.'
     }
+  },
+  {
+    // Textos novos (dez/2026), escritos a partir de util/infosite.txt: validar com a Dra.
+    slug: 'comportamento',
+    name: 'Atendimento comportamental',
+    headline: 'Atendimento comportamental para cães e gatos',
+    seoTitle: 'Comportamento de cães e gatos: atendimento em SP e online',
+    lede: 'Agressividade, medo, ansiedade, xixi fora do lugar. Antes de tratar como manha, investigo se há dor por trás. Depois, montamos juntos um plano de manejo com adestramento positivo.',
+    image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=1000&auto=format&fit=crop',
+    imageAlt: 'Gato deitado olhando para a câmera',
+    caption: 'Atendimento em casa, em clínica parceira ou por consultoria online.',
+    summary: 'Agressividade, medo, ansiedade e mudanças de hábito, investigando a dor antes de tudo. Também online.',
+    focus: ['Agressividade e medo', 'Ansiedade de separação', 'Xixi fora do lugar', 'Consultoria online'],
+    signs: {
+      title: 'Nem toda mudança de comportamento é manha',
+      intro: 'Um animal que de repente rosna, se esconde ou muda de hábito está comunicando alguma coisa. Muitas vezes, é uma dor ou um desconforto que ele não consegue mostrar de outro jeito.',
+      items: [
+        { title: 'Rosna ou morde ao ser tocado', text: 'Reage quando é pego no colo, escovado ou tocado em certas partes do corpo.' },
+        { title: 'Faz xixi fora do lugar', text: 'Urina ou defeca fora da caixa de areia ou do tapete, sem que nada tenha mudado na casa.' },
+        { title: 'Sofre quando fica sozinho', text: 'Late, mia, destrói objetos ou se lambe demais durante a ausência do tutor.' },
+        { title: 'Ficou medroso ou isolado', text: 'Se esconde, evita a família ou outros animais, ou perdeu o interesse por brincar.' }
+      ]
+    },
+    alert: {
+      title: 'Por que só corrigir o comportamento não basta',
+      highlight: 'Bronca não cura dor. E treino sozinho não resolve um comportamento que nasce de um desconforto.',
+      text: 'Quando a causa é física, o animal até muda por um tempo, mas o problema volta ou aparece de outra forma. Por isso a avaliação clínica vem antes, e o plano de comportamento caminha junto com o tratamento da dor, quando ela existe.'
+    },
+    method: {
+      title: 'Como funciona o atendimento',
+      subtitle: 'Corpo e comportamento avaliados juntos, com você participando de cada etapa.',
+      steps: [
+        { title: 'Exame físico primeiro', text: 'Palpação, exames ortopédico e neurológico, marcha e postura, para descartar ou tratar a dor.' },
+        { title: 'Histórico, rotina e ambiente', text: 'Quando o comportamento começou, como é a rotina da casa e a relação com a família e outros animais.' },
+        { title: 'Plano de manejo com você', text: 'Adestramento positivo, ajustes no ambiente e acompanhamento, com orientações que cabem na sua rotina.' }
+      ]
+    },
+    treatments: {
+      title: 'O que pode entrar no plano',
+      subtitle: 'Recursos combinados conforme o caso, sempre com métodos éticos e sem punição.',
+      items: [
+        { icon: 'ph:paw-print', title: 'Adestramento positivo', text: 'Novos comportamentos ensinados com recompensa, sem punição, no tempo de cada animal.' },
+        { icon: 'ph:house-line', title: 'Manejo ambiental', text: 'Ajustes na casa, como esconderijos, caixas de areia, rotina de passeios e enriquecimento, para reduzir o estresse.' },
+        { icon: 'ph:first-aid', title: 'Medicação, quando indicada', text: 'Com formação em psicofarmacologia veterinária, avalio se e quando um medicamento ajuda o plano.' },
+        { icon: 'ph:video-camera', title: 'Consultoria online', text: 'Para tutores de qualquer lugar: conversa por vídeo, plano de manejo e acompanhamento a distância.' }
+      ]
+    },
+    closing: {
+      title: 'Vamos entender o que o seu animal está dizendo?',
+      text: 'Atendimento em casa ou em clínica parceira, em São Paulo e no Vale do Paraíba, e consultoria online para qualquer lugar.',
+      message: 'Olá, Dra. Fernanda! Gostaria de conversar sobre o comportamento do meu cão/gato.'
+    }
   }
 ]
 

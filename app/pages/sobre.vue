@@ -58,8 +58,8 @@ const pillars = [
 // Formação: as três principais em destaque, as demais como especializações
 const mainEducation = [
   { icon: 'ph:graduation-cap', level: 'Graduação', title: 'Medicina Veterinária', place: 'Universidade São Judas Tadeu', text: 'Base clínica para pequenos animais e equinos.' },
-  { icon: 'ph:needle', level: 'Pós-graduação · em andamento', title: 'Acupuntura Veterinária', place: '', text: 'Controle da dor e reequilíbrio do organismo.' },
-  { icon: 'ph:person-simple-walk', level: 'Formação · em andamento', title: 'Fisiatria Veterinária', place: 'Fisio Care Pet Academy', text: 'Reabilitação física, fisioterapia e manejo da dor.' }
+  { icon: 'ph:needle', level: 'Pós-graduação', title: 'Acupuntura Veterinária', place: '', text: 'Controle da dor e reequilíbrio do organismo.' },
+  { icon: 'ph:person-simple-walk', level: 'Formação', title: 'Fisiatria Veterinária', place: 'Fisio Care Pet Academy', text: 'Reabilitação física, fisioterapia e manejo da dor.' }
 ]
 
 const extraEducation = [
@@ -167,18 +167,18 @@ const journey = [
               <span class="edu-level">{{ e.level }}</span>
             </li>
           </ul>
+        </div>
 
-          <div class="edu-extra">
-            <h3>Especializações</h3>
-            <ul>
-              <li v-for="e in extraEducation" :key="e.title">
-                <strong>{{ e.title }}</strong>
-                <span>{{ e.place }}</span>
-                <p>{{ e.text }}</p>
-              </li>
-            </ul>
-          </div>
-
+        <!-- Especializações: uma fileira só, na largura toda da faixa -->
+        <div class="edu-extra">
+          <h3>Especializações</h3>
+          <ul>
+            <li v-for="e in extraEducation" :key="e.title">
+              <strong>{{ e.title }}</strong>
+              <span>{{ e.place }}</span>
+              <p>{{ e.text }}</p>
+            </li>
+          </ul>
           <NextStep to="acompanhamento" label="como é o acompanhamento" on-dark />
         </div>
       </div>
@@ -462,7 +462,7 @@ const journey = [
 .edu-grid {
   display: grid;
   grid-template-columns: 4fr 7fr;
-  gap: clamp(2.5rem, 6vw, 5.5rem);
+  gap: clamp(2.5rem, 4vw, 3.5rem) clamp(2.5rem, 6vw, 5.5rem);
   align-items: start;
 }
 
@@ -526,9 +526,10 @@ const journey = [
   padding: 0.3rem 0.85rem;
 }
 
-/* Especializações: grade 2×2, nome + instituição + uma linha do que agrega */
+/* Especializações: fileira de 4 na largura toda (abaixo do título e da lista),
+   nome + instituição + uma linha do que agrega */
 .edu-extra {
-  margin-top: 2rem;
+  grid-column: 1 / -1;
 }
 
 .edu-extra h3 {
@@ -542,7 +543,7 @@ const journey = [
 
 .edu-extra ul {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.75rem;
 }
 
@@ -731,6 +732,10 @@ const journey = [
   .edu-head,
   .journey-head {
     position: static;
+  }
+
+  .edu-extra ul {
+    grid-template-columns: 1fr 1fr;
   }
 
   .pillars {

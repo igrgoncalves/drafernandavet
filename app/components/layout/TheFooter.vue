@@ -22,6 +22,7 @@ const therapyLinks = [...therapies]
 const areas = [
   { label: 'Cães e gatos', to: '/servicos/pequenos-animais' },
   { label: 'Equinos', to: '/servicos/equinos' },
+  { label: 'Comportamento', to: '/servicos/comportamento' },
   { label: 'Terapias', to: '/servicos#arsenal' }
 ]
 

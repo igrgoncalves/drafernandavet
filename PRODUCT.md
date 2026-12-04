@@ -38,7 +38,7 @@ Integração de avaliação clínica física (palpação, exame ortopédico e ne
 - CTAs discretos e orgânicos; nada de conversão agressiva.
 
 ## Evidence on Hand
-- Formação real: Medicina Veterinária (Universidade São Judas Tadeu); pós-graduação em acupuntura (em curso); formação em fisiatria veterinária (Fisio Care Pet Academy, em curso); comportamento canino com adestramento positivo (Tudo de Cão); psicofarmacologia veterinária (INSPA Animal); aromaterapia animal (ABRATH); capacitação em dor x comportamento.
+- Formação real: Medicina Veterinária (Universidade São Judas Tadeu); pós-graduação em acupuntura (concluída); formação em fisiatria veterinária (Fisio Care Pet Academy, concluída); comportamento canino com adestramento positivo (Tudo de Cão); psicofarmacologia veterinária (INSPA Animal); aromaterapia animal (ABRATH); capacitação em dor x comportamento.
 - CRMV ativo (número ainda não informado).
 - Foto real: `public/images/fernanda-perfil.jpg` (pequena, avatar).
 - **Placeholders (decisão do usuário em 01/12/2026: manter como estão por enquanto):** depoimentos de "Mariana Silva", "Ricardo Mendes", "Carla Ferreira", o "Caso de Sucesso" e as fotos do Unsplash. Não são reais; devem ser substituídos quando houver material verdadeiro. Não criar novos depoimentos ou números inventados.

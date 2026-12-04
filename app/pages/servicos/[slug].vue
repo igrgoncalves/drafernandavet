@@ -16,7 +16,43 @@ if (!service.value) {
   throw createError({ statusCode: 404, statusMessage: 'Serviço não encontrado', fatal: true })
 }
 
-const other = computed(() => services.find(s => s.slug !== service.value.slug))
+// Próxima área da lista (circular), para o card "Também atendo"
+const other = computed(() => {
+  const i = services.findIndex(s => s.slug === service.value.slug)
+  return services.length > 1 ? services[(i + 1) % services.length] : null
+})
+
+// Mesma condução das demais páginas: rótulos de etapa, guia lateral e "Próximo"
+const steps = [
+  { id: 'sinais', label: 'Sinais' },
+  { id: 'como-funciona', label: 'Como funciona' },
+  { id: 'tratamentos', label: 'Tratamentos' },
+  { id: 'contato', label: 'Contato' }
+]
+
+const isHorse = computed(() => service.value.slug === 'equinos')
+const pad = i => String(i + 1).padStart(2, '0')
+const wa = msg => 'https://wa.me/5511966176405?text=' + encodeURIComponent(msg)
+const whatsapp = computed(() => wa(service.value.closing.message))
+
+// Checklist de sinais (igual ao da home e das terapias): a pessoa marca o que
+// nota e a mensagem do WhatsApp já vai pronta, com os sinais marcados
+const checked = ref([])
+watch(() => service.value.slug, () => { checked.value = [] })
+const toggleSign = (i) => {
+  checked.value = checked.value.includes(i) ? checked.value.filter(x => x !== i) : [...checked.value, i].sort((a, b) => a - b)
+}
+const signsVerdict = computed(() => {
+  const n = checked.value.length
+  if (n === 0) return isHorse.value ? 'Marque o que você tem notado no seu cavalo.' : 'Marque o que você tem notado no seu animal.'
+  if (n === 1) return 'Um sinal sozinho já vale uma conversa, principalmente se começou de repente.'
+  return `${n} sinais juntos merecem uma avaliação. Me conte o que está acontecendo.`
+})
+const signsWhatsApp = computed(() => {
+  const list = checked.value.map(i => service.value.signs.items[i].title.toLowerCase())
+  const who = isHorse.value ? 'no meu cavalo' : 'no meu animal'
+  return wa(`Olá, Dra. Fernanda! Vim pela página de ${service.value.name.toLowerCase()}. Tenho notado ${who}: ${list.join('; ')}. Gostaria de agendar uma avaliação.`)
+})
 
 usePageSeo({
   title: () => service.value.seoTitle,
@@ -62,68 +98,107 @@ useJsonLd(() => [
           <Icon name="ph:arrow-left" /> Todos os serviços
         </NuxtLink>
       </template>
+
+      <div class="intro-actions">
+        <a :href="whatsapp" target="_blank" rel="noopener" class="link-cta">
+          Conversar no WhatsApp <Icon name="ph:arrow-up-right" />
+        </a>
+        <NextStep to="sinais" :label="service.slug === 'comportamento' ? 'os sinais' : 'os sinais de dor'" />
+      </div>
     </SiteIntro>
 
-    <!-- ============ SINAIS DE DOR ============ -->
-    <section class="band signs">
+    <!-- ============ 1. SINAIS (checklist interativo) ============ -->
+    <section id="sinais" class="band signs-band">
       <div class="wrap signs-grid">
-        <div>
+        <div class="signs-head">
+          <p class="kicker">Os sinais</p>
           <h2>{{ service.signs.title }}</h2>
           <p>{{ service.signs.intro }}</p>
+          <NextStep to="como-funciona" label="como funciona o atendimento" />
         </div>
-        <ul class="sign-list">
-          <li v-for="s in service.signs.items" :key="s.title">
-            <strong>{{ s.title }}</strong>
-            <span>{{ s.text }}</span>
-          </li>
-        </ul>
+
+        <aside class="signs" aria-labelledby="signs-title">
+          <h3 id="signs-title">{{ isHorse ? 'Você tem notado no seu cavalo?' : 'Você tem notado no seu animal?' }}</h3>
+          <p class="signs-hint">Toque no que reconhece.</p>
+          <ul class="checklist">
+            <li v-for="(s, i) in service.signs.items" :key="s.title">
+              <button
+                type="button"
+                :class="['check', { on: checked.includes(i) }]"
+                :aria-pressed="checked.includes(i)"
+                @click="toggleSign(i)"
+              >
+                <span class="box" aria-hidden="true"><Icon name="ph:check-bold" /></span>
+                <span class="check-text">
+                  <strong>{{ s.title }}</strong>
+                  <span>{{ s.text }}</span>
+                </span>
+              </button>
+            </li>
+          </ul>
+          <div :class="['verdict', { on: checked.length }]" aria-live="polite">
+            <p>{{ signsVerdict }}</p>
+            <a v-if="checked.length" :href="signsWhatsApp" target="_blank" rel="noopener" class="link-cta">
+              Contar isso no WhatsApp <Icon name="ph:arrow-up-right" />
+            </a>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- ============ SÓ REMÉDIO NÃO RESOLVE ============ -->
-    <section class="band alert">
+    <!-- ============ FRASE DE RESPIRO: só remédio não resolve ============ -->
+    <section class="band alert" aria-label="Por que só o remédio não resolve">
       <div class="wrap alert-inner">
         <h2 class="alert-highlight">{{ service.alert.highlight }}</h2>
         <p class="alert-text"><strong>{{ service.alert.title }}.</strong> {{ service.alert.text }}</p>
       </div>
     </section>
 
-    <!-- ============ COMO FUNCIONA (faixa vinho) ============ -->
-    <section class="band method">
+    <!-- ============ 2. COMO FUNCIONA (faixa vinho, passos numerados) ============ -->
+    <section id="como-funciona" class="band method">
       <div class="wrap">
         <div class="method-head">
+          <p class="kicker on-dark">Como funciona</p>
           <h2>{{ service.method.title }}</h2>
           <p>{{ service.method.subtitle }}</p>
         </div>
-        <ol class="method-line">
-          <li v-for="m in service.method.steps" :key="m.title">
-            <strong>{{ m.title }}</strong>
+        <ol class="method-steps">
+          <li v-for="(m, i) in service.method.steps" :key="m.title">
+            <span class="num" aria-hidden="true">{{ pad(i) }}</span>
+            <h3>{{ m.title }}</h3>
             <p>{{ m.text }}</p>
           </li>
         </ol>
+        <NextStep to="tratamentos" :label="isHorse ? 'os benefícios' : 'os tratamentos'" on-dark />
       </div>
     </section>
 
-    <!-- ============ TRATAMENTOS ============ -->
-    <section class="band treatments">
+    <!-- ============ 3. TRATAMENTOS ============ -->
+    <section id="tratamentos" class="band treatments">
       <div class="wrap">
         <div class="treat-head">
-          <h2>{{ service.treatments.title }}</h2>
+          <div>
+            <p class="kicker">{{ isHorse ? 'Benefícios' : 'Tratamentos' }}</p>
+            <h2>{{ service.treatments.title }}</h2>
+          </div>
           <p>{{ service.treatments.subtitle }}</p>
         </div>
         <ul class="treat-grid">
           <li v-for="t in service.treatments.items" :key="t.title">
-            <Icon :name="t.icon" class="treat-icon" />
+            <span class="treat-icon"><Icon :name="t.icon" /></span>
             <h3>{{ t.title }}</h3>
             <p>{{ t.text }}</p>
             <NuxtLink v-if="t.to" :to="t.to" class="treat-more">
-              Saiba mais <Icon name="ph:arrow-right" />
+              Como funciona <Icon name="ph:arrow-right" />
             </NuxtLink>
           </li>
         </ul>
-        <NuxtLink to="/servicos#arsenal" class="link-cta">
-          Ver todas as terapias <Icon name="ph:arrow-right" />
-        </NuxtLink>
+        <div class="treat-foot">
+          <NuxtLink to="/servicos#arsenal" class="link-cta">
+            Ver todas as terapias <Icon name="ph:arrow-right" />
+          </NuxtLink>
+          <NextStep to="contato" label="falar com a Dra. Fernanda" />
+        </div>
       </div>
     </section>
 
@@ -133,7 +208,8 @@ useJsonLd(() => [
         <NuxtLink :to="`/servicos/${other.slug}`" class="other-card">
           <img :src="other.image.replace('w=1000', 'w=1200')" :alt="other.imageAlt" loading="lazy" width="1200" height="600" />
           <div class="other-text">
-            <h2>Também atendo {{ other.name.toLowerCase() }}</h2>
+            <p class="other-kicker">Também atendo</p>
+            <h2>{{ other.name }}</h2>
             <p>{{ other.summary }}</p>
             <span class="other-link">Ver {{ other.name.toLowerCase() }} <Icon name="ph:arrow-right" /></span>
           </div>
@@ -141,11 +217,16 @@ useJsonLd(() => [
       </div>
     </section>
 
-    <SiteClosing
-      :title="service.closing.title"
-      :text="service.closing.text"
-      :message="service.closing.message"
-    />
+    <div id="contato">
+      <SiteClosing
+        :title="service.closing.title"
+        :text="service.closing.text"
+        :message="service.closing.message"
+        :species="isHorse ? ['cavalo'] : ['cão', 'gato']"
+      />
+    </div>
+
+    <ReadingGuide :steps="steps" />
   </main>
 </template>
 
@@ -169,10 +250,23 @@ useJsonLd(() => [
   gap: 0.6rem;
 }
 
+/* Ações da abertura: WhatsApp + "Próximo" lado a lado */
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.25rem;
+  margin-top: 0.5rem;
+}
+
+.intro-actions :deep(.next-step) {
+  margin-top: 0;
+}
+
 /* ============================================================
-   SINAIS DE DOR
+   1. SINAIS (texto à esquerda, checklist à direita)
    ============================================================ */
-.signs {
+.signs-band {
   background: var(--color-bg-warm);
 }
 
@@ -183,37 +277,127 @@ useJsonLd(() => [
   align-items: start;
 }
 
-.signs-grid > div p {
-  font-size: 1.0625rem;
-  max-width: 30rem;
+.signs-head {
+  position: sticky;
+  top: 6.5rem; /* abaixo da cápsula do menu */
 }
 
-.sign-list li {
+.signs-head h2 {
+  max-width: 16ch;
+}
+
+.signs-head p:not(.kicker) {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  max-width: 30rem;
+  margin: 0;
+}
+
+.signs {
+  background: var(--color-bg);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: clamp(1.5rem, 3vw, 2rem);
+}
+
+.signs h3 {
+  font-size: 1.375rem;
+  color: var(--burgundy);
+  margin-bottom: 0.25rem;
+}
+
+.signs-hint {
+  margin: 0 0 1rem;
+  font-size: 0.9375rem;
+  color: var(--color-text-light);
+}
+
+.checklist {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.check {
   display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 1.4rem 0;
+  align-items: flex-start;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.95rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--color-bg);
+  font: inherit;
+  text-align: left;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.check:hover {
+  border-color: var(--burgundy);
+}
+
+.check .box {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.15rem;
+  border: 1.5px solid var(--rose);
+  border-radius: 6px;
+  color: transparent;
+  font-size: 0.8rem;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.check-text strong {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--burgundy);
+}
+
+.check-text span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-text-light);
+}
+
+.check.on {
+  border-color: var(--burgundy);
+  background: #fbf3f0;
+}
+
+.check.on .box {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--color-bg);
+}
+
+.verdict {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--line);
 }
 
-.sign-list li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.sign-list strong {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--burgundy);
-  letter-spacing: -0.01em;
-}
-
-.sign-list span {
-  color: var(--color-text-light);
+.verdict p {
+  margin: 0;
   font-size: 0.9375rem;
+  color: var(--color-text-light);
+}
+
+.verdict.on p {
+  color: var(--burgundy);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
 }
 
 /* ============================================================
-   SÓ REMÉDIO NÃO RESOLVE
+   FRASE DE RESPIRO: SÓ REMÉDIO NÃO RESOLVE
    ============================================================ */
 .alert-inner {
   max-width: 900px;
@@ -250,55 +434,52 @@ useJsonLd(() => [
 }
 
 .method-head {
-  margin-bottom: 3rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
-.method h2 {
+.method h2,
+.method h3 {
   color: var(--color-bg);
 }
 
-.method-head p {
+.method-head p:not(.kicker) {
   color: rgba(255, 250, 249, 0.78);
   font-size: 1.0625rem;
   margin: 0;
 }
 
-.method-line {
+.method-steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-  border-top: 1px solid rgba(255, 250, 249, 0.25);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-.method-line li {
-  position: relative;
-  padding-top: 1.75rem;
+.method-steps li {
+  border-top: 1px solid rgba(255, 250, 249, 0.22);
+  padding-top: 1.5rem;
 }
 
-/* Marcador sobre a linha: a sequência é o próprio método */
-.method-line li::before {
-  content: '';
-  position: absolute;
-  top: -5px;
-  left: 0;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--rose-soft);
-}
-
-.method-line strong {
+.num {
   display: block;
-  font-size: 1.1875rem;
+  font-size: clamp(2.25rem, 3.6vw, 3rem);
   font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--rose-soft);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 1rem;
+}
+
+.method-steps h3 {
+  font-size: 1.25rem;
   margin-bottom: 0.5rem;
 }
 
-.method-line p {
-  color: rgba(255, 250, 249, 0.78);
+.method-steps p {
+  margin: 0;
   font-size: 0.9375rem;
   line-height: 1.6;
-  margin: 0;
+  color: rgba(255, 250, 249, 0.78);
 }
 
 /* ============================================================
@@ -313,12 +494,13 @@ useJsonLd(() => [
 }
 
 .treat-head h2,
-.treat-head p {
+.treat-head > p {
   margin: 0;
 }
 
-.treat-head p {
+.treat-head > p {
   font-size: 1.0625rem;
+  max-width: 30rem;
 }
 
 .treat-grid {
@@ -334,9 +516,15 @@ useJsonLd(() => [
 }
 
 .treat-icon {
-  font-size: 1.75rem;
-  color: var(--rose);
-  margin-bottom: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--color-bg-warm);
+  color: var(--burgundy);
+  font-size: 1.4rem;
 }
 
 .treat-grid h3 {
@@ -364,6 +552,17 @@ useJsonLd(() => [
 
 .treat-more:hover {
   text-decoration-color: var(--burgundy);
+}
+
+.treat-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.25rem;
+}
+
+.treat-foot :deep(.next-step) {
+  margin-top: 0;
 }
 
 /* ============================================================
@@ -411,6 +610,15 @@ useJsonLd(() => [
   max-width: 34rem;
 }
 
+.other-kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rose-soft);
+}
+
 .other h2 {
   color: var(--color-bg);
   margin-bottom: 0.75rem;
@@ -447,27 +655,31 @@ useJsonLd(() => [
   .treat-head {
     grid-template-columns: 1fr;
   }
+
+  .signs-head {
+    position: static;
+  }
+
+  .method-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .method-steps li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1.25rem;
+  }
+
+  .num {
+    grid-row: span 2;
+    font-size: 2rem;
+    margin: 0;
+  }
 }
 
 @media (max-width: 680px) {
   .treat-grid {
     grid-template-columns: 1fr;
-  }
-
-  .method-line {
-    grid-template-columns: 1fr;
-    border-top: none;
-    border-left: 1px solid rgba(255, 250, 249, 0.25);
-    gap: 2rem;
-  }
-
-  .method-line li {
-    padding: 0 0 0 1.5rem;
-  }
-
-  .method-line li::before {
-    top: 0.45rem;
-    left: -5px;
   }
 
   .other-card {

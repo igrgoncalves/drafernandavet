@@ -4,16 +4,17 @@ const isScrolled = ref(false)
 const isServicesOpen = ref(false)
 
 const navLinks = [
-  { name: 'Home', path: '/' },
+  { name: 'Início', path: '/' },
   { name: 'Sobre', path: '/sobre' },
   { 
     name: 'Serviços', 
     path: '/servicos',
     hasDropdown: true,
     children: [
-      { name: 'Pequenos Animais', path: '/servicos/pequenos-animais', icon: 'ph:paw-print-fill', desc: 'Cães e Gatos' },
-      { name: 'Equinos', path: '/servicos/equinos', icon: 'ph:horse-fill', desc: 'Trabalho e Reprodução' },
-      { name: 'Visão Geral dos Serviços', path: '/servicos', icon: 'ph:squares-four-fill', desc: 'Terapias e Avaliação' }
+      { name: 'Cães e gatos', path: '/servicos/pequenos-animais', icon: 'ph:dog', desc: 'Reabilitação, dor crônica e pós-operatório' },
+      { name: 'Equinos', path: '/servicos/equinos', icon: 'ph:horse', desc: 'Trabalho e reprodução, na propriedade' },
+      { name: 'Comportamento', path: '/servicos/comportamento', icon: 'ph:brain', desc: 'Medo, agressividade e ansiedade, também online' },
+      { name: 'Todos os serviços', path: '/servicos', icon: 'ph:squares-four', desc: 'Formatos de atendimento e terapias' }
     ]
   },
   { name: 'Blog', path: '/blog' },
@@ -39,7 +40,7 @@ const toggleMenu = () => {
 <template>
   <header :class="['the-header', { 'header-scrolled': isScrolled }]">
     <div class="container">
-      <div class="header-wrapper">
+      <div :class="['header-wrapper', { 'menu-open': isMenuOpen }]">
         <NuxtLink to="/" class="logo">
           <div class="logo-icon">
             <Icon name="ph:leaf-bold" />
@@ -135,7 +136,7 @@ const toggleMenu = () => {
                 <!-- Sublinks no Mobile -->
                 <div v-if="link.hasDropdown" class="mobile-sublinks">
                   <NuxtLink 
-                    v-for="sub in link.children.slice(0, 3)" 
+                    v-for="sub in link.children" 
                     :key="sub.path" 
                     :to="sub.path"
                     class="mobile-sublink"
@@ -183,6 +184,13 @@ const toggleMenu = () => {
   justify-content: space-between;
   transition: all 0.4s ease;
   box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.03);
+}
+
+/* Com o menu aberto, sem desfoque: o backdrop-filter faria a cápsula prender o
+   overlay (position: fixed) dentro dela, e ele não cobriria a tela inteira */
+.header-wrapper.menu-open {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .header-scrolled .header-wrapper {
@@ -381,8 +389,7 @@ const toggleMenu = () => {
   background: rgba(114, 30, 18, 0.04);
   padding: 1rem 1.5rem;
   border-radius: 16px;
-  width: 80%;
-  max-width: 280px;
+  width: auto; /* acompanha o item mais longo */
 }
 
 .mobile-sublink {
@@ -393,9 +400,11 @@ const toggleMenu = () => {
   font-weight: 500;
   color: var(--color-primary);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .mobile-sublink .iconify {
+  flex-shrink: 0;
   font-size: 1.2rem;
   color: var(--color-accent);
 }
@@ -443,8 +452,7 @@ const toggleMenu = () => {
   left: 0;
   width: 100%;
   height: 100vh;
-  background: rgba(253, 251, 247, 0.98);
-  backdrop-filter: blur(10px);
+  background: #fffaf9; /* opaco: o texto da página não aparece por trás dos itens */
   z-index: 1000;
   display: flex;
   align-items: center;

@@ -16,16 +16,38 @@ const mounted = ref(false)
 onMounted(() => { mounted.value = true })
 const menuInert = computed(() => (mounted.value && !isScrolled.value && !isCompact.value) || undefined)
 
-// Fora da home, o menu ganha "Início" como primeiro item.
+// "Início" aparece em todas as páginas. "Serviços" abre um submenu com as áreas.
 // O WhatsApp não fica no menu: o botão flutuante (canto inferior esquerdo) cumpre esse papel.
-const route = useRoute()
-const nav = computed(() => [
-  ...(route.path === '/' ? [] : [{ label: 'Início', to: '/' }]),
+const nav = [
+  { label: 'Início', to: '/' },
   { label: 'Sobre', to: '/sobre' },
-  { label: 'Serviços', to: '/servicos' },
+  {
+    label: 'Serviços',
+    to: '/servicos',
+    children: [
+      { label: 'Cães e gatos', to: '/servicos/pequenos-animais', icon: 'ph:dog', desc: 'Reabilitação, dor crônica e pós-operatório' },
+      { label: 'Equinos', to: '/servicos/equinos', icon: 'ph:horse', desc: 'Trabalho e reprodução, na propriedade' },
+      { label: 'Atendimento comportamental', to: '/servicos/comportamento', icon: 'ph:brain', desc: 'Medo, agressividade e ansiedade, também online' },
+      { label: 'Todos os serviços', to: '/servicos', icon: 'ph:squares-four', desc: 'Formatos de atendimento e terapias' }
+    ]
+  },
   { label: 'Blog', to: '/blog' },
   { label: 'Contato', to: '/contato' }
-])
+]
+
+// Submenu: abre ao passar o mouse ou ao focar pelo teclado (CSS :hover/:focus-within).
+// Esc fecha e devolve o foco para "Serviços"; ao trocar de página, fecha também.
+const route = useRoute()
+const closedSub = ref(false)
+const closeSub = (e) => {
+  closedSub.value = true
+  e?.currentTarget?.querySelector('.has-sub > a')?.focus()
+}
+watch(() => route.fullPath, () => { closedSub.value = true })
+// Reabre só com uma nova intenção: o mouse sai e volta, ou o foco chega de fora
+const reopenOnFocus = (e) => {
+  if (!e.currentTarget.contains(e.relatedTarget)) closedSub.value = false
+}
 
 // Posição original do menu (medida no "trilho"), ponto de partida/volta da animação
 const navSlot = ref(null)
@@ -72,14 +94,39 @@ onMounted(settle)
       <NuxtLink to="/" class="brand">
         <span class="brand-icon"><Icon name="ph:leaf-bold" /></span> Fernanda Moreno
       </NuxtLink>
-      <nav aria-label="Principal">
-        <!-- "Início" não usa a classe de ativo: todo caminho começa com "/" e ele ficaria sempre destacado -->
-        <NuxtLink
-          v-for="n in nav"
-          :key="n.to"
-          :to="n.to"
-          :active-class="n.to === '/' ? 'nav-home' : undefined"
-        >{{ n.label }}</NuxtLink>
+      <nav aria-label="Principal" @keydown.esc="closeSub">
+        <template v-for="n in nav" :key="n.label">
+          <!-- Serviços: link para a página geral + submenu com as áreas -->
+          <div
+            v-if="n.children"
+            :class="['has-sub', { 'sub-closed': closedSub }]"
+            @mouseenter="closedSub = false"
+            @focusin="reopenOnFocus"
+          >
+            <NuxtLink :to="n.to" class="sub-trigger">
+              {{ n.label }} <Icon name="ph:caret-down" class="caret" aria-hidden="true" />
+            </NuxtLink>
+            <div class="sub-panel">
+              <ul>
+                <li v-for="c in n.children" :key="c.to">
+                  <NuxtLink :to="c.to" exact-active-class="is-current" active-class="">
+                    <span class="sub-icon"><Icon :name="c.icon" /></span>
+                    <span class="sub-text">
+                      <strong>{{ c.label }}</strong>
+                      <span>{{ c.desc }}</span>
+                    </span>
+                  </NuxtLink>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <!-- "Início" só fica destacado na própria home (todo caminho começa com "/") -->
+          <NuxtLink
+            v-else
+            :to="n.to"
+            :active-class="n.to === '/' ? 'nav-home' : undefined"
+          >{{ n.label }}</NuxtLink>
+        </template>
       </nav>
     </header>
   </div>
@@ -180,8 +227,127 @@ onMounted(settle)
 }
 
 .topbar nav a:hover,
-.topbar nav a.router-link-active {
+.topbar nav > a.router-link-active,
+.topbar nav > a.router-link-exact-active,
+.topbar nav .sub-trigger.router-link-active {
   color: var(--color-primary);
+}
+
+/* ---------- Submenu de Serviços ---------- */
+.has-sub {
+  position: relative;
+}
+
+.sub-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.caret {
+  font-size: 0.8em;
+  transition: transform 0.3s var(--ease-out);
+}
+
+/* O painel começa logo abaixo do link; o padding-top é a "ponte" invisível
+   que mantém o submenu aberto enquanto o mouse desce até ele */
+.sub-panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  padding-top: 0.9rem;
+  transform: translate(-50%, 6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.3s var(--ease-out), visibility 0s linear 0.3s;
+}
+
+.has-sub:hover .sub-panel,
+.has-sub:focus-within .sub-panel {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s ease, transform 0.3s var(--ease-out), visibility 0s;
+}
+
+.has-sub:hover .caret,
+.has-sub:focus-within .caret {
+  transform: rotate(180deg);
+}
+
+/* Esc ou troca de página: fecha mesmo com o mouse ou o foco ainda ali */
+.has-sub.sub-closed .sub-panel {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.has-sub.sub-closed .caret {
+  transform: none;
+}
+
+.sub-panel ul {
+  width: 19rem;
+  padding: 0.5rem;
+  background: var(--color-bg, #fffaf9);
+  border: 1px solid rgba(114, 30, 18, 0.12);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px -14px rgba(77, 19, 10, 0.22);
+}
+
+.sub-panel a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.7rem 0.75rem;
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.sub-panel a:hover,
+.sub-panel a:focus-visible,
+.sub-panel a.is-current {
+  background: #f7ede8;
+}
+
+.sub-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(114, 30, 18, 0.08);
+  color: var(--color-primary);
+  font-size: 1.15rem;
+}
+
+.sub-panel a:hover .sub-icon,
+.sub-panel a.is-current .sub-icon {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.sub-text strong {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  line-height: 1.25;
+}
+
+.sub-text span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--color-text-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sub-panel,
+  .caret {
+    transition: none;
+  }
 }
 
 /* ============================================================

@@ -19,7 +19,7 @@ const goTo = useGoTo()
 
 // As três perguntas da página (índice da abertura + guia lateral)
 const questions = [
-  { id: 'areas', n: '01', ask: 'Para quem?', answer: 'Cães e gatos ou cavalos' },
+  { id: 'areas', n: '01', ask: 'Para quem?', answer: 'Cães e gatos, cavalos ou comportamento' },
   { id: 'formatos', n: '02', ask: 'Como?', answer: 'Consulta, pacote, sessão avulsa ou online' },
   { id: 'arsenal', n: '03', ask: 'Com o quê?', answer: '9 terapias combinadas' }
 ]
@@ -31,7 +31,7 @@ const steps = [
   { id: 'contato', label: 'Contato' }
 ]
 
-const areaIcons = { 'pequenos-animais': 'ph:dog', equinos: 'ph:horse' }
+const areaIcons = { 'pequenos-animais': 'ph:dog', equinos: 'ph:horse', comportamento: 'ph:brain' }
 
 // Formatos: a consulta inicial é sempre o primeiro passo; depois, um dos caminhos
 const continuations = [
@@ -81,7 +81,7 @@ const places = [
             <p class="kicker">01 · Para quem</p>
             <h2>Áreas de atuação</h2>
           </div>
-          <p>Escolha o seu animal para ver sinais de dor, como funciona o tratamento e as terapias mais usadas.</p>
+          <p>Escolha a área para ver os sinais, como funciona o atendimento e o que pode entrar no tratamento.</p>
         </div>
 
         <div class="areas-grid">
@@ -148,7 +148,7 @@ const places = [
           <Icon name="ph:video-camera" class="path-icon" />
           <div>
             <h3>Consultoria online</h3>
-            <p>Orientação de comportamento para tutores de qualquer lugar.</p>
+            <p>Orientação de comportamento para tutores de qualquer lugar. <NuxtLink to="/servicos/comportamento" class="online-link">Ver atendimento comportamental</NuxtLink></p>
           </div>
         </article>
 
@@ -280,8 +280,8 @@ const places = [
 
 .areas-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
   align-items: start;
 }
 
@@ -312,7 +312,7 @@ const places = [
 
 .area h3 {
   display: flex;
-  align-items: center;
+  align-items: flex-start; /* ícone alinhado à primeira linha quando o nome quebra */
   gap: 0.6rem;
   font-size: clamp(1.625rem, 2.6vw, 2.25rem);
   letter-spacing: -0.02em;
@@ -320,6 +320,8 @@ const places = [
 }
 
 .area-icon {
+  flex-shrink: 0;
+  margin-top: 0.12em;
   color: var(--rose);
   font-size: 0.9em;
 }
@@ -471,6 +473,19 @@ const places = [
   color: var(--color-text);
 }
 
+.online-link {
+  font-weight: 600;
+  color: var(--burgundy);
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+.online-link:hover {
+  text-decoration-color: var(--burgundy);
+}
+
 .path-when {
   display: inline-block;
   margin-top: 0.5rem;
@@ -557,6 +572,10 @@ const places = [
    RESPONSIVO
    ============================================================ */
 @media (max-width: 1024px) {
+  .areas-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .sec-head {
     grid-template-columns: 1fr;
   }

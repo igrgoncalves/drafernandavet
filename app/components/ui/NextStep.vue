@@ -26,6 +26,7 @@ const goTo = useGoTo()
   font: inherit;
   font-size: 0.9375rem;
   font-weight: 500;
+  text-align: left; /* botão centraliza por padrão; quando quebra linha, fica alinhado */
   color: var(--color-text-light);
   cursor: pointer;
   transition: color 0.3s ease, gap 0.3s var(--ease-out);

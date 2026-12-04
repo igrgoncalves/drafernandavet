@@ -7,17 +7,20 @@
 const props = defineProps({
   title: { type: String, default: 'Vamos conversar sobre o seu animal?' },
   text: { type: String, default: 'Conte o que mudou na rotina dele. A partir daí, indico o melhor caminho.' },
-  message: { type: String, default: 'Olá, Dra. Fernanda! Vim pelo site e gostaria de conversar sobre o meu animal.' }
+  message: { type: String, default: 'Olá, Dra. Fernanda! Vim pelo site e gostaria de conversar sobre o meu animal.' },
+  // Só estas espécies nas conversas de exemplo (ex.: ['cavalo'] na página de equinos)
+  species: { type: Array, default: null }
 })
 
 const whatsapp = computed(() => 'https://wa.me/5511966176405?text=' + encodeURIComponent(props.message))
 
 // Conversas de exemplo, uma depois da outra
-const chats = [
-  { ask: 'Meu cachorro parou de subir no sofá.', reply: 'Isso pode ser dor, não teimosia. Vamos avaliar?' },
-  { ask: 'Minha gata começou a fazer xixi fora da caixa.', reply: 'Antes de pensar em comportamento, investigo a dor. Me conta mais?' },
-  { ask: 'Meu cavalo está mancando depois do treino.', reply: 'Consigo avaliar no próprio haras. Qual dia fica bom?' }
+const allChats = [
+  { species: 'cão', ask: 'Meu cachorro parou de subir no sofá.', reply: 'Isso pode ser dor, não teimosia. Vamos avaliar?' },
+  { species: 'gato', ask: 'Minha gata começou a fazer xixi fora da caixa.', reply: 'Antes de pensar em comportamento, investigo a dor. Me conta mais?' },
+  { species: 'cavalo', ask: 'Meu cavalo está mancando depois do treino.', reply: 'Consigo avaliar no próprio haras. Qual dia fica bom?' }
 ]
+const chats = props.species ? allChats.filter(c => props.species.includes(c.species)) : allChats
 
 // Estado da conversa. Antes da animação começar (e para quem não roda
 // JavaScript), mostra a primeira conversa completa.
