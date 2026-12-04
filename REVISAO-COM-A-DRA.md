@@ -111,6 +111,27 @@ Marque cada item com um `x` quando estiver resolvido: `- [x]`.
 - [ ] Título: *"Traduzo o que o seu animal não consegue dizer."*
 - [ ] Texto "Por que medicina integrativa" e os 3 pilares (Individualidade, Ciência e empatia, Equilíbrio).
 - [ ] As 4 etapas do acompanhamento (Primeiro contato → Avaliação completa → Plano sob medida → Acompanhamento).
+- [ ] Textos novos do Sobre (versão com guia de etapas):
+  - "Por que medicina integrativa" foi reescrito em duas partes: *"Do corpo para o comportamento: uma agressividade
+    repentina, uma apatia ou um medo novo muitas vezes escondem dor, desconforto ou limitação física."* e
+    *"Do comportamento para o corpo: estresse, rotina e ambiente agravam quadros clínicos e atrasam a recuperação."*
+    ("atrasam a recuperação" é novo).
+  - Frase de abertura da seção: *"Na prática convencional, corpo e comportamento nem sempre se encontram. Aqui, as duas pontas são avaliadas juntas."*
+  - Frase de destaque: *"Antes de interpretar um problema como emocional, faço um exame físico completo."*
+  - Formação: título *"Três frentes que conversam entre si."* e rótulos *"Pós-graduação · em andamento"* (acupuntura)
+    e *"Formação · em andamento"* (fisiatria). Confirmar se a pós de acupuntura tem instituição para exibir.
+  - Rótulos das etapas: *"O olhar"*, *"Formação"*, *"Passo a passo"*, *"Onde"*.
+
+### Serviços (`/servicos`)
+- [ ] Textos novos da versão com as "três perguntas":
+  - Índice da abertura: *"Encontre o atendimento em três perguntas"*: Para quem? (cães e gatos ou cavalos) ·
+    Como? (consulta, pacote, sessão avulsa ou online) · Com o quê? (9 terapias combinadas).
+  - Áreas: *"Escolha o seu animal para ver sinais de dor, como funciona o tratamento e as terapias mais usadas."*
+  - Formatos: a consulta inicial aparece como *"Sempre o primeiro passo"*; depois *"Pacote de reabilitação: para quem
+    está em recuperação"* e *"Sessões avulsas: para manter o que foi conquistado"*. Confirmar se é isso mesmo
+    e se a consultoria online dispensa a consulta inicial (hoje aparece como alternativa à parte).
+  - Arsenal: *"Nenhuma terapia trabalha sozinha: elas se combinam em protocolos individuais, conforme o caso."*
+  - Fisioterapia veterinária em destaque no arsenal: *"Reúne várias dessas terapias em um programa de reabilitação."*
 
 ### Cães e gatos (`/servicos/pequenos-animais`)
 - [ ] Frase de destaque: *"O analgésico desliga o alarme de incêndio, mas não apaga o fogo."*
@@ -145,6 +166,15 @@ Marque cada item com um `x` quando estiver resolvido: `- [x]`.
 
 Páginas com conteúdo próprio, ligadas ao resto do site por links (rodapé, seção de terapias,
 páginas de Cães e gatos/Equinos e blog). **Todo o texto é rascunho e precisa da revisão da Dra.**
+
+- [ ] **Novo modelo (agora em todas as seis terapias)**: os "Sinais de que pode ajudar" viraram um checklist
+  (*"Toque no que você tem notado."*), com as mesmas respostas da home. Quem marca sinais recebe um link para o
+  WhatsApp com a mensagem: *"Olá, Dra. Fernanda! Vim pela página de acupuntura veterinária. Tenho notado no meu
+  animal: rigidez ao levantar ou nos primeiros passos; reage com dor ao toque nas costas. Gostaria de saber se a
+  acupuntura veterinária é indicada para ele."* Rótulos novos: "Como age", "Indicações", "A sessão", "Onde",
+  "Cuidados", "Dúvidas". Na esteira aquática, os dois locais da seção "Onde" aparecem sem rótulo (no texto
+  original eles não têm "Clínica:" / "Em casa:"). Vale conferir se a lista de técnicas da fisioterapia (seis
+  itens) e o gráfico da esteira continuam corretos no novo formato, sobre a foto.
 
 ### 4.1 Confirmar onde cada terapia é feita e para quais animais
 
@@ -226,6 +256,8 @@ Esta é a informação mais importante: a página não pode prometer o que não 
 
 - [ ] Testar o site **em celulares reais** (Android e iPhone): abrir e fechar o **menu ☰**, navegar
   pelas páginas, enviar o formulário de contato (deve abrir o WhatsApp com a mensagem pronta).
+  Atenção especial ao menu ☰ **logo ao abrir a página, sem rolar**: até dezembro/2026 ele não respondia
+  ao toque nessa situação (corrigido em `SiteNav.vue`; vale confirmar no aparelho).
 - [ ] Testar também em tablet e no computador (no computador, o menu desliza para o centro ao rolar).
 - [ ] Domínio e e-mail da página Links (ver seção 1).
 - [ ] Trocar o endereço do site no `nuxt.config.ts` (`siteUrl`) quando houver domínio próprio.

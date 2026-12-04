@@ -1,6 +1,12 @@
 <script setup>
-// Página de cada terapia — página de SEO com conteúdo próprio.
+// Página de cada terapia: página de SEO com conteúdo próprio.
 // Dados em app/utils/therapies.ts. Ligada às demais páginas por links internos.
+//
+// Novo modelo (mesma condução da home, do Sobre e de Serviços): rótulos de etapa,
+// guia lateral e links "Próximo". As duas fotos ficam separadas: uma na abertura e
+// a outra no meio da página, como uma faixa larga com a lista de técnicas (ou o
+// gráfico) por cima. Os sinais viram um checklist que leva ao WhatsApp.
+
 const route = useRoute()
 
 definePageMeta({ layout: 'site' })
@@ -24,7 +30,7 @@ usePageSeo({
 
 // Fotos do Unsplash no tamanho certo para cada tela
 const photo = (src, w) => `${src}?q=75&w=${w}&auto=format&fit=crop`
-const srcset = src => [600, 900, 1200].map(w => `${photo(src, w)} ${w}w`).join(', ')
+const srcset = (src, sizes = [600, 900, 1200]) => sizes.map(w => `${photo(src, w)} ${w}w`).join(', ')
 
 // Dados estruturados: serviço, trilha de navegação e perguntas frequentes
 const absoluteUrl = useAbsoluteUrl()
@@ -55,12 +61,54 @@ useJsonLd(() => [
     }))
   }
 ])
+
+// ---------- Novo modelo ----------
+// Etapas da página: alimentam o guia lateral
+const steps = [
+  { id: 'como-age', label: 'Como age' },
+  { id: 'indicacoes', label: 'Indicações' },
+  { id: 'sessao', label: 'A sessão' },
+  { id: 'onde', label: 'Onde' },
+  { id: 'cuidados', label: 'Cuidados' },
+  { id: 'duvidas', label: 'Dúvidas' },
+  { id: 'contato', label: 'Contato' }
+]
+
+const pad = i => String(i + 1).padStart(2, '0')
+const factIcons = { Onde: 'ph:map-pin', Para: 'ph:paw-print', Sessão: 'ph:clock' }
+const speciesIcons = { Cães: 'ph:dog', Gatos: 'ph:cat', Cavalos: 'ph:horse' }
+
+// "Em casa: São Paulo..." → { label: 'Em casa', text: 'São Paulo...' }
+const whereIcons = { 'Em casa': 'ph:house-line', Clínica: 'ph:buildings', Cavalos: 'ph:barn' }
+const whereItems = computed(() => t.value.where.details.map((d) => {
+  const i = d.indexOf(': ')
+  const label = i > 0 ? d.slice(0, i) : ''
+  return { label, text: i > 0 ? d.slice(i + 2) : d, icon: whereIcons[label] || 'ph:map-pin' }
+}))
+
+// Checklist de sinais: a pessoa marca o que nota e a mensagem do WhatsApp já vai pronta
+const checked = ref([])
+const toggleSign = (i) => {
+  checked.value = checked.value.includes(i) ? checked.value.filter(x => x !== i) : [...checked.value, i].sort((a, b) => a - b)
+}
+const signsVerdict = computed(() => {
+  const n = checked.value.length
+  if (n === 0) return 'Marque o que você tem notado no seu animal.'
+  if (n === 1) return 'Um sinal sozinho já vale uma conversa, principalmente se começou de repente.'
+  return `${n} sinais juntos merecem uma avaliação. Me conte o que está acontecendo.`
+})
+const signsWhatsApp = computed(() => {
+  const list = checked.value.map(i => t.value.signs[i].charAt(0).toLowerCase() + t.value.signs[i].slice(1))
+  return 'https://wa.me/5511966176405?text=' + encodeURIComponent(
+    `Olá, Dra. Fernanda! Vim pela página de ${t.value.name.toLowerCase()}. Tenho notado no meu animal: ${list.join('; ')}. Gostaria de saber se ${t.value.slug === 'campo-magnetico' ? 'o' : 'a'} ${t.value.name.toLowerCase()} é ${t.value.slug === 'campo-magnetico' ? 'indicado' : 'indicada'} para ele.`
+  )
+})
 </script>
 
 <template>
-  <main class="terapia">
-    <!-- ============ ABERTURA ============ -->
-    <section :class="['intro', `intro--${t.look.intro}`]">
+  <main class="terapia-v2">
+    <!-- ============ ABERTURA (primeira foto) ============ -->
+    <section class="intro">
       <div class="wrap intro-grid">
         <div class="intro-text">
           <nav class="crumbs" aria-label="Você está em">
@@ -74,67 +122,76 @@ useJsonLd(() => [
           <h1>{{ t.headline }}</h1>
           <p class="lede">{{ t.lede }}</p>
 
-          <dl class="facts">
-            <div v-for="f in t.facts" :key="f.label">
-              <dt>{{ f.label }}</dt>
-              <dd>{{ f.value }}</dd>
-            </div>
-          </dl>
+          <ul class="facts">
+            <li v-for="f in t.facts" :key="f.label">
+              <Icon :name="factIcons[f.label] || 'ph:check'" class="fact-icon" />
+              <span>
+                <small>{{ f.label }}</small>
+                <strong>{{ f.value }}</strong>
+              </span>
+            </li>
+          </ul>
 
-          <a :href="whatsapp" target="_blank" rel="noopener" class="link-cta">
-            Agendar uma avaliação <Icon name="ph:arrow-up-right" />
-          </a>
+          <div class="intro-actions">
+            <a :href="whatsapp" target="_blank" rel="noopener" class="link-cta">
+              Agendar uma avaliação <Icon name="ph:arrow-up-right" />
+            </a>
+            <NextStep to="como-age" label="como ela age" />
+          </div>
         </div>
 
-        <!-- Foto da abertura: à direita, à esquerda ou larga, conforme a terapia -->
         <div class="intro-photo">
           <img
             :src="photo(t.photos.intro.src, 900)"
             :srcset="srcset(t.photos.intro.src)"
-            :sizes="t.look.intro === 'wide' ? '(max-width: 1180px) 100vw, 1116px' : '(max-width: 1024px) 100vw, 460px'"
+            sizes="(max-width: 1024px) 100vw, 460px"
             :alt="t.photos.intro.alt"
-            :width="t.look.intro === 'wide' ? 1200 : 900"
-            :height="t.look.intro === 'wide' ? 514 : 1050"
+            width="900"
+            height="1050"
             fetchpriority="high"
           >
         </div>
       </div>
     </section>
 
-    <!-- ============ DESTAQUE: foto + gráfico ou lista de técnicas ============ -->
-    <section :class="['band', 'feature', `feature--${t.look.feature}`]">
-      <div class="wrap feature-grid">
-        <figure class="feature-photo">
+    <!-- ============ 1. COMO AGE: quatro efeitos numerados ============ -->
+    <section id="como-age" class="band how">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Como age</p>
+            <h2>{{ t.benefitsTitle }}</h2>
+          </div>
+        </div>
+        <ol class="how-grid">
+          <li v-for="(b, i) in t.benefits" :key="b.title">
+            <span class="num" aria-hidden="true">{{ pad(i) }}</span>
+            <h3>{{ b.title }}</h3>
+            <p>{{ b.text }}</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FAIXA DE FOTO (segunda foto, longe da primeira) ============
+         Foto larga com a lista de técnicas (ou o gráfico) por cima, no desktop -->
+    <section class="photo-band" :aria-label="t.toolkit?.title || t.highlight?.title">
+      <div class="wrap photo-wrap">
+        <figure class="pb-photo">
           <img
-            :src="photo(t.photos.feature.src, 900)"
-            :srcset="srcset(t.photos.feature.src)"
-            sizes="(max-width: 1024px) 100vw, 540px"
+            :src="photo(t.photos.feature.src, 1400)"
+            :srcset="srcset(t.photos.feature.src, [800, 1200, 1600])"
+            sizes="(max-width: 1180px) 100vw, 1116px"
             :alt="t.photos.feature.alt"
-            width="900"
-            height="900"
+            width="1400"
+            height="700"
             loading="lazy"
           >
-          <figcaption>{{ t.photos.feature.caption }}</figcaption>
         </figure>
 
-        <!-- Dado de estudo em forma de gráfico -->
-        <figure v-if="t.highlight" class="highlight">
-          <figcaption class="hl-title">{{ t.highlight.title }}</figcaption>
-          <ul class="hl-bars">
-            <li v-for="(item, i) in t.highlight.items" :key="item.label" :style="{ '--v': item.value, '--i': i }">
-              <div class="hl-row">
-                <span class="hl-label">{{ item.label }}</span>
-                <strong class="hl-value">−{{ item.value }}{{ t.highlight.unit }}</strong>
-              </div>
-              <span class="hl-track" aria-hidden="true"><span class="hl-fill" /></span>
-            </li>
-          </ul>
-          <p class="hl-note">{{ t.highlight.note }}</p>
-        </figure>
-
-        <!-- Sem gráfico: lista das técnicas, com links para as que têm página -->
-        <aside v-else-if="t.toolkit" class="highlight toolkit" aria-labelledby="toolkit-title">
-          <h2 id="toolkit-title" class="hl-title">{{ t.toolkit.title }}</h2>
+        <!-- Sem gráfico: técnicas, com link para as que têm página -->
+        <aside v-if="t.toolkit" class="pb-card" aria-labelledby="toolkit-title">
+          <h2 id="toolkit-title">{{ t.toolkit.title }}</h2>
           <ul class="tk-list">
             <li v-for="item in t.toolkit.items" :key="item.name">
               <NuxtLink v-if="item.to" :to="item.to" class="tk-name tk-link">
@@ -145,97 +202,146 @@ useJsonLd(() => [
             </li>
           </ul>
         </aside>
+
+        <!-- Dado de estudo em forma de gráfico -->
+        <figure v-else-if="t.highlight" class="pb-card">
+          <figcaption class="hl-title">{{ t.highlight.title }}</figcaption>
+          <ul class="hl-bars">
+            <li v-for="(item, i) in t.highlight.items" :key="item.label" :style="{ '--v': item.value, '--i': i }">
+              <div class="hl-row">
+                <span>{{ item.label }}</span>
+                <strong>−{{ item.value }}{{ t.highlight.unit }}</strong>
+              </div>
+              <span class="hl-track" aria-hidden="true"><span class="hl-fill" /></span>
+            </li>
+          </ul>
+          <p class="hl-note">{{ t.highlight.note }}</p>
+        </figure>
+
+        <p class="pb-caption">{{ t.photos.feature.caption }}</p>
       </div>
     </section>
 
-    <!-- ============ COMO AJUDA ============ -->
-    <section class="band benefits">
-      <div class="wrap">
-        <h2>{{ t.benefitsTitle }}</h2>
-        <ul class="benefit-grid">
-          <li v-for="b in t.benefits" :key="b.title">
-            <h3>{{ b.title }}</h3>
-            <p>{{ b.text }}</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ INDICAÇÕES + SINAIS ============ -->
-    <section class="band indications">
+    <!-- ============ 2. INDICAÇÕES + CHECKLIST DE SINAIS ============ -->
+    <section id="indicacoes" class="band indications">
       <div class="wrap ind-grid">
         <div>
+          <p class="kicker">Indicações</p>
           <h2>Para quais casos é indicada</h2>
           <ul class="ind-list">
             <li v-for="i in t.indications" :key="i.title">
-              <strong>{{ i.title }}</strong>
-              <span>{{ i.text }}</span>
+              <Icon name="ph:check-circle" class="ind-icon" />
+              <span>
+                <strong>{{ i.title }}</strong>
+                <span>{{ i.text }}</span>
+              </span>
             </li>
           </ul>
+          <NextStep to="sessao" label="como é uma sessão" />
         </div>
+
         <aside class="signs" aria-labelledby="signs-title">
-          <h2 id="signs-title" class="signs-title">Sinais de que pode ajudar</h2>
-          <ul>
-            <li v-for="s in t.signs" :key="s">{{ s }}</li>
+          <h3 id="signs-title">Sinais de que pode ajudar</h3>
+          <p class="signs-hint">Toque no que você tem notado.</p>
+          <ul class="checklist">
+            <li v-for="(s, i) in t.signs" :key="s">
+              <button
+                type="button"
+                :class="['check', { on: checked.includes(i) }]"
+                :aria-pressed="checked.includes(i)"
+                @click="toggleSign(i)"
+              >
+                <span class="box" aria-hidden="true"><Icon name="ph:check-bold" /></span>
+                {{ s }}
+              </button>
+            </li>
           </ul>
-          <p>Percebeu algum deles? Uma avaliação mostra a causa e se a {{ t.name.toLowerCase() }} é o melhor caminho.</p>
+          <div :class="['verdict', { on: checked.length }]" aria-live="polite">
+            <p>{{ signsVerdict }}</p>
+            <a v-if="checked.length" :href="signsWhatsApp" target="_blank" rel="noopener" class="link-cta">
+              Contar isso no WhatsApp <Icon name="ph:arrow-up-right" />
+            </a>
+          </div>
         </aside>
       </div>
     </section>
 
-    <!-- ============ COMO É A SESSÃO (faixa vinho) ============ -->
-    <section class="band session">
+    <!-- ============ 3. A SESSÃO (faixa vinho, passos numerados) ============ -->
+    <section id="sessao" class="band session">
       <div class="wrap">
+        <p class="kicker on-dark">A sessão</p>
         <h2>Como é uma sessão</h2>
-        <ol class="session-line">
-          <li v-for="s in t.session" :key="s.title">
-            <strong>{{ s.title }}</strong>
+        <ol class="session-steps">
+          <li v-for="(s, i) in t.session" :key="s.title">
+            <span class="num" aria-hidden="true">{{ pad(i) }}</span>
+            <h3>{{ s.title }}</h3>
             <p>{{ s.text }}</p>
           </li>
         </ol>
+        <NextStep to="onde" label="onde é feita" on-dark />
       </div>
     </section>
 
-    <!-- ============ ONDE + ESPÉCIES ============ -->
-    <section class="band where">
-      <div class="wrap where-grid">
-        <div>
-          <h2>{{ t.where.title }}</h2>
-          <p class="where-text">{{ t.where.text }}</p>
-          <ul class="where-details">
-            <li v-for="d in t.where.details" :key="d">{{ d }}</li>
-          </ul>
+    <!-- ============ 4. ONDE + PARA QUAIS ANIMAIS ============ -->
+    <section id="onde" class="band where">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Onde</p>
+            <h2>{{ t.where.title }}</h2>
+          </div>
+          <p>{{ t.where.text }}</p>
         </div>
-        <div>
-          <h3 class="species-title">Para quais animais</h3>
-          <ul class="species-list">
-            <li v-for="s in t.species" :key="s.name">
-              <NuxtLink v-if="s.to" :to="s.to" class="species-name">{{ s.name }}</NuxtLink>
-              <strong v-else class="species-name">{{ s.name }}</strong>
+
+        <ul class="where-list">
+          <li v-for="w in whereItems" :key="w.text">
+            <Icon :name="w.icon" class="where-icon" />
+            <span>
+              <strong v-if="w.label">{{ w.label }}</strong>
+              <span>{{ w.text }}</span>
+            </span>
+          </li>
+        </ul>
+
+        <h3 class="species-title">Para quais animais</h3>
+        <ul class="species">
+          <li v-for="s in t.species" :key="s.name">
+            <component :is="s.to ? 'NuxtLink' : 'div'" :to="s.to" :class="['sp-card', { link: s.to }]">
+              <Icon :name="speciesIcons[s.name] || 'ph:paw-print'" class="sp-icon" />
+              <strong>{{ s.name }} <Icon v-if="s.to" name="ph:arrow-right" class="sp-arrow" /></strong>
               <span>{{ s.text }}</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CUIDADOS ============ -->
-    <section class="band cautions">
-      <div class="wrap cautions-grid">
-        <div>
-          <h2>Quando não é indicada</h2>
-          <p>{{ t.cautionsIntro }}</p>
-        </div>
-        <ul class="caution-list">
-          <li v-for="c in t.cautions" :key="c">{{ c }}</li>
+            </component>
+          </li>
         </ul>
       </div>
     </section>
 
-    <!-- ============ PERGUNTAS ============ -->
-    <section class="band faqs">
+    <!-- ============ 5. CUIDADOS (aviso curto) ============ -->
+    <section id="cuidados" class="cautions">
+      <div class="wrap">
+        <div class="caution-box">
+          <div class="caution-head">
+            <Icon name="ph:warning-circle" class="caution-icon" />
+            <div>
+              <p class="kicker">Cuidados</p>
+              <h2>Quando não é indicada</h2>
+              <p>{{ t.cautionsIntro }}</p>
+            </div>
+          </div>
+          <ul class="caution-list">
+            <li v-for="c in t.cautions" :key="c">{{ c }}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. DÚVIDAS + CONTINUE LENDO ============ -->
+    <section id="duvidas" class="band faqs">
       <div class="wrap faq-grid">
-        <h2>Perguntas sobre {{ t.name.toLowerCase() }}</h2>
+        <div>
+          <p class="kicker">Dúvidas</p>
+          <h2>Perguntas sobre {{ t.name.toLowerCase() }}</h2>
+        </div>
         <div class="faq-list">
           <details v-for="f in t.faqs" :key="f.question" name="terapia-faq">
             <summary>
@@ -246,12 +352,9 @@ useJsonLd(() => [
           </details>
         </div>
       </div>
-    </section>
 
-    <!-- ============ RELACIONADOS (links internos) ============ -->
-    <section class="band related">
-      <div class="wrap">
-        <h2>Continue lendo</h2>
+      <div class="wrap related">
+        <h3>Continue lendo</h3>
         <ul class="related-grid">
           <li v-for="r in t.related" :key="r.to">
             <NuxtLink :to="r.to" class="related-card">
@@ -263,23 +366,77 @@ useJsonLd(() => [
       </div>
     </section>
 
-    <SiteClosing :title="t.closing.title" :text="t.closing.text" :message="t.closing.message" />
+    <!-- ============ CONTATO ============ -->
+    <div id="contato">
+      <SiteClosing :title="t.closing.title" :text="t.closing.text" :message="t.closing.message" />
+    </div>
+
+    <ReadingGuide :steps="steps" />
   </main>
 </template>
 
 <style scoped>
+/* Base compartilhada (cores, .wrap, h2, .kicker, .link-cta) em assets/css/site.css */
+
+.terapia-v2 .num {
+  display: block;
+  font-size: clamp(2.25rem, 3.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--rose);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 1rem;
+}
+
+.sec-head {
+  display: grid;
+  grid-template-columns: 6fr 5fr;
+  gap: clamp(1rem, 6vw, 5rem);
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.sec-head h2 {
+  margin: 0;
+  max-width: 16ch;
+}
+
+.sec-head > p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  max-width: 30rem;
+}
+
 /* ============================================================
    ABERTURA
    ============================================================ */
 .intro {
-  padding: clamp(3rem, 6vw, 5rem) 0 clamp(3.5rem, 9vw, 7.5rem);
+  padding: clamp(3rem, 6vw, 5rem) 0 clamp(3.5rem, 8vw, 6.5rem);
 }
 
 .intro-grid {
   display: grid;
-  grid-template-columns: 7fr 5fr;
+  grid-template-columns: 5fr 7fr;
   gap: clamp(2.5rem, 6vw, 5.5rem);
   align-items: center;
+}
+
+.intro-photo {
+  order: -1;
+  animation: fade-up 1.1s var(--ease-out) 0.3s both;
+}
+
+.intro-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 7;
+  object-fit: cover;
+  border-radius: 20px;
+  background: var(--color-bg-warm);
 }
 
 .crumbs {
@@ -330,219 +487,152 @@ useJsonLd(() => [
 .lede {
   font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
   line-height: 1.65;
+  color: var(--color-text);
   max-width: 36rem;
   margin-bottom: 2rem;
   animation: fade-up 1s var(--ease-out) 0.2s both;
 }
 
+/* Fatos rápidos: ícone + rótulo + valor */
 .facts {
   display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: start;
-  gap: 1rem 2.5rem;
-  margin: 0 0 2rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
   padding: 1.25rem 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
-.facts dt {
+.facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.fact-icon {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  font-size: 1.25rem;
+  color: var(--rose);
+}
+
+.facts small {
+  display: block;
   font-size: 0.8125rem;
   color: var(--color-text-light);
 }
 
-.facts dd {
-  margin: 0;
+.facts strong {
   font-size: 0.9375rem;
   font-weight: 600;
+  line-height: 1.35;
   color: var(--burgundy);
 }
 
-/* Foto da abertura */
-.intro-photo {
-  animation: fade-up 1.1s var(--ease-out) 0.3s both;
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.25rem;
 }
 
-.intro-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 6 / 7;
-  object-fit: cover;
-  border-radius: 20px;
-  background: var(--color-bg-warm);
-}
-
-/* Variação "left": foto à esquerda do texto */
-.intro--left .intro-grid {
-  grid-template-columns: 5fr 7fr;
-}
-
-.intro--left .intro-photo {
-  order: -1;
-}
-
-/* Variação "wide": título à esquerda, texto à direita e foto panorâmica embaixo */
-.intro--wide .intro-grid {
-  grid-template-columns: 1fr;
-  gap: clamp(2.5rem, 5vw, 4rem);
-}
-
-.intro--wide .intro-text {
-  display: grid;
-  grid-template-columns: 6fr 5fr;
-  column-gap: clamp(2.5rem, 6vw, 5.5rem);
-  align-items: end;
-}
-
-.intro--wide .crumbs {
-  grid-column: 1 / -1;
-}
-
-.intro--wide h1 {
-  grid-column: 1;
-  grid-row: 2 / span 3;
-  align-self: start;
-  max-width: 14ch;
-}
-
-.intro--wide .lede,
-.intro--wide .facts,
-.intro--wide .link-cta {
-  grid-column: 2;
-}
-
-.intro--wide .link-cta {
-  justify-self: start;
-}
-
-.intro--wide .facts {
-  grid-template-columns: repeat(3, auto);
-}
-
-.intro--wide .intro-photo img {
-  aspect-ratio: 7 / 3;
+.intro-actions :deep(.next-step) {
+  margin-top: 0;
 }
 
 /* ============================================================
-   DESTAQUE: foto + gráfico ou lista de técnicas
+   1. COMO AGE
    ============================================================ */
-.feature {
-  padding-top: 0; /* continua a abertura, sem um vão duplo entre as duas */
+.how {
+  background: var(--color-bg-warm);
+  padding-bottom: clamp(9rem, 16vw, 13rem); /* espaço para a foto subir por cima */
 }
 
-.feature-grid {
+.how-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
   gap: clamp(1.5rem, 3vw, 2.5rem);
-  align-items: center;
 }
 
-/* Variação "right": foto à direita do cartão */
-.feature--right .feature-photo {
-  order: 2;
+.how-grid li {
+  border-top: 2px solid var(--burgundy);
+  padding-top: 1.5rem;
 }
 
-.feature-photo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
+.how-grid h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.how-grid p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+/* ============================================================
+   FAIXA DE FOTO (sobe sobre o fim da seção anterior)
+   ============================================================ */
+.photo-band {
+  margin-top: calc(-1 * clamp(6rem, 11vw, 9rem));
+}
+
+/* Foto e cartão dividem a mesma célula da grade: se o cartão for mais alto
+   que a foto (muitas técnicas), a foto cresce junto, em vez de o cartão vazar */
+.photo-wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.pb-photo,
+.pb-card {
+  grid-area: 1 / 1;
+}
+
+.pb-photo {
   margin: 0;
 }
 
-.feature-photo img {
+.pb-photo img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 2 / 1;
   object-fit: cover;
-  border-radius: 20px;
+  border-radius: 24px;
   background: var(--color-bg-warm);
 }
 
-.feature-photo figcaption {
+.pb-caption {
+  margin: 0.85rem 0 0;
   font-size: 0.9375rem;
   color: var(--color-text-light);
   max-width: 34rem;
 }
 
-/* Gráfico de destaque */
-.highlight {
-  margin: 0;
+/* Cartão vinho sobre a foto (lado direito) */
+.pb-card {
+  position: relative;
+  z-index: 1;
+  justify-self: end;
+  align-self: center;
+  width: min(26rem, 42%);
+  margin: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2.5rem);
   background: var(--burgundy-deep);
   color: var(--color-bg);
   border-radius: 20px;
-  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 24px 60px rgba(41, 9, 4, 0.35);
 }
 
+.pb-card h2,
 .hl-title {
   font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  margin-bottom: 1.75rem;
-}
-
-.hl-bars {
-  display: flex;
-  flex-direction: column;
-  gap: 1.4rem;
-  margin-bottom: 1.75rem;
-}
-
-.hl-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 0.5rem;
-}
-
-.hl-label {
-  font-size: 0.9375rem;
-  color: rgba(255, 250, 249, 0.82);
-}
-
-.hl-value {
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--color-bg);
-  font-variant-numeric: tabular-nums;
-}
-
-/* A maior redução recebe mais destaque */
-.hl-bars li:last-child .hl-value {
-  font-size: 2.25rem;
-  color: var(--rose-soft);
-}
-
-.hl-track {
-  display: block;
-  height: 10px;
-  border-radius: 999px;
-  background: rgba(255, 250, 249, 0.12);
-  overflow: hidden;
-}
-
-.hl-fill {
-  display: block;
-  height: 100%;
-  width: calc(var(--v) * 1%);
-  border-radius: 999px;
-  background: var(--rose-soft);
-  transform-origin: left;
-  animation: grow 1.2s var(--ease-out) both;
-  animation-delay: calc(0.6s + var(--i) * 0.15s);
-}
-
-.hl-note {
-  margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.55;
-  color: rgba(255, 250, 249, 0.72);
-}
-
-/* Lista de técnicas (quando não há gráfico) */
-.toolkit .hl-title {
   color: var(--color-bg);
   margin-bottom: 1rem;
 }
@@ -581,257 +671,392 @@ useJsonLd(() => [
   color: rgba(255, 250, 249, 0.75);
 }
 
-/* ============================================================
-   COMO AJUDA
-   ============================================================ */
-.benefits {
-  background: var(--color-bg-warm);
-}
-
-.benefit-grid {
+/* Gráfico (terapias com dado de estudo) */
+.hl-bars {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  margin-top: 1.5rem;
+  gap: 1.1rem;
+  margin-bottom: 1.25rem;
 }
 
-.benefit-grid li {
-  border-top: 2px solid var(--burgundy);
-  padding-top: 1.5rem;
-}
-
-.benefit-grid h3 {
-  font-size: 1.1875rem;
-  margin-bottom: 0.5rem;
-}
-
-.benefit-grid p {
-  margin: 0;
+.hl-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
   font-size: 0.9375rem;
+  color: rgba(255, 250, 249, 0.82);
+}
+
+.hl-row strong {
+  font-size: 1.375rem;
+  color: var(--color-bg);
+}
+
+.hl-track {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 250, 249, 0.12);
+  overflow: hidden;
+}
+
+.hl-fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--v) * 1%);
+  border-radius: 999px;
+  background: var(--rose-soft);
+}
+
+.hl-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: rgba(255, 250, 249, 0.72);
 }
 
 /* ============================================================
-   INDICAÇÕES + SINAIS
+   2. INDICAÇÕES + CHECKLIST
    ============================================================ */
 .ind-grid {
   display: grid;
   grid-template-columns: 7fr 5fr;
-  gap: clamp(2.5rem, 6vw, 5.5rem);
+  gap: clamp(2.5rem, 6vw, 5rem);
   align-items: start;
 }
 
 .ind-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: 2.5rem;
+  gap: 0.5rem 2rem;
+  margin-top: 1.5rem;
 }
 
 .ind-list li {
   display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 1.25rem 0;
+  gap: 0.75rem;
+  padding: 1rem 0;
   border-top: 1px solid var(--line);
 }
 
+.ind-icon {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  font-size: 1.3rem;
+  color: var(--rose);
+}
+
 .ind-list strong {
+  display: block;
   font-size: 1.0625rem;
   font-weight: 600;
   color: var(--burgundy);
+  margin-bottom: 0.15rem;
 }
 
-.ind-list span {
+.ind-list li > span > span {
+  font-size: 0.9375rem;
+  color: var(--color-text);
+}
+
+/* Cartão do checklist (acompanha a rolagem no desktop) */
+.signs {
+  position: sticky;
+  top: 6.5rem;
+  background: var(--color-bg-warm);
+  border-radius: 22px;
+  padding: clamp(1.5rem, 3vw, 2rem);
+}
+
+.signs h3 {
+  font-size: 1.375rem;
+  color: var(--burgundy);
+  margin-bottom: 0.25rem;
+}
+
+.signs-hint {
+  margin: 0 0 1rem;
   font-size: 0.9375rem;
   color: var(--color-text-light);
 }
 
-.signs {
-  background: var(--color-bg-warm);
-  border-radius: 20px;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+.checklist {
+  display: grid;
+  gap: 0.5rem;
 }
 
-.signs .signs-title {
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--color-bg);
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-align: left;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.check:hover {
+  border-color: var(--burgundy);
+}
+
+.check .box {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.05rem;
+  border: 1.5px solid var(--rose);
+  border-radius: 6px;
+  color: transparent;
+  font-size: 0.8rem;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.check.on {
+  border-color: var(--burgundy);
+  color: var(--burgundy);
+  font-weight: 500;
+}
+
+.check.on .box {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--color-bg);
+}
+
+.verdict {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.verdict p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-light);
+}
+
+.verdict.on p {
+  color: var(--burgundy);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+/* ============================================================
+   3. SESSÃO (faixa vinho)
+   ============================================================ */
+.session {
+  background: var(--burgundy-deep);
+  color: var(--color-bg);
+}
+
+.session h2,
+.session h3 {
+  color: var(--color-bg);
+}
+
+.session h2 {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.session-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.session-steps li {
+  border-top: 1px solid rgba(255, 250, 249, 0.22);
+  padding-top: 1.5rem;
+}
+
+.session .num {
+  color: var(--rose-soft);
+}
+
+.session-steps h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.session-steps p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(255, 250, 249, 0.78);
+}
+
+/* ============================================================
+   4. ONDE + ANIMAIS
+   ============================================================ */
+.where-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.where-list li {
+  display: flex;
+  gap: 0.85rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--burgundy);
+}
+
+.where-icon {
+  flex-shrink: 0;
+  font-size: 1.5rem;
+  color: var(--rose);
+}
+
+.where-list strong {
+  display: block;
+  font-size: 1.0625rem;
+  color: var(--burgundy);
+  margin-bottom: 0.2rem;
+}
+
+.where-list li > span > span {
+  font-size: 0.9375rem;
+  color: var(--color-text);
+}
+
+.species-title {
   font-size: 1.375rem;
-  margin-bottom: 1rem;
+  color: var(--burgundy);
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 1rem;
 }
 
-.signs ul {
-  margin-bottom: 1.25rem;
+.species {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.75rem, 2vw, 1.25rem);
 }
 
-.signs li {
+.sp-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--color-bg-warm);
+  color: inherit;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.sp-card.link:hover {
+  border-color: var(--burgundy);
+  background: var(--color-bg);
+}
+
+.sp-icon {
+  font-size: 2rem;
+  color: var(--rose);
+  margin-bottom: 0.75rem;
+}
+
+.sp-card strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.1875rem;
+  color: var(--burgundy);
+  margin-bottom: 0.3rem;
+}
+
+.sp-arrow {
+  font-size: 1rem;
+  color: var(--rose);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.sp-card.link:hover .sp-arrow {
+  transform: translateX(3px);
+}
+
+.sp-card > span:not(.sp-icon) {
+  font-size: 0.9375rem;
+  color: var(--color-text);
+}
+
+/* ============================================================
+   5. CUIDADOS (caixa de aviso)
+   ============================================================ */
+.cautions {
+  padding-bottom: clamp(3.5rem, 9vw, 7.5rem);
+}
+
+.caution-box {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border: 1px solid rgba(220, 159, 137, 0.6);
+  border-left: 4px solid var(--rose);
+  border-radius: 22px;
+  background: var(--color-bg-warm);
+}
+
+.caution-head {
+  display: flex;
+  gap: 1rem;
+}
+
+.caution-icon {
+  flex-shrink: 0;
+  font-size: 2rem;
+  color: var(--rose);
+}
+
+.caution-head h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  margin-bottom: 0.75rem;
+}
+
+.caution-head p:not(.kicker) {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.caution-list li {
   position: relative;
-  padding: 0.65rem 0 0.65rem 1.4rem;
+  padding: 0.75rem 0 0.75rem 1.4rem;
   border-top: 1px solid var(--line);
   font-size: 0.9375rem;
   color: var(--color-text);
 }
 
-.signs li::before {
+.caution-list li:first-child {
+  border-top: 0;
+}
+
+.caution-list li::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 1.2rem;
+  top: 1.3rem;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--rose);
 }
 
-.signs p {
-  margin: 0;
-  font-size: 0.9375rem;
-}
-
 /* ============================================================
-   SESSÃO — faixa vinho
+   6. DÚVIDAS + CONTINUE LENDO
    ============================================================ */
-.session {
-  background: var(--burgundy);
-  color: var(--color-bg);
-}
-
-.session h2 {
-  color: var(--color-bg);
-  margin-bottom: 3rem;
-}
-
-.session-line {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
-  border-top: 1px solid rgba(255, 250, 249, 0.25);
-}
-
-.session-line li {
-  position: relative;
-  padding-top: 1.75rem;
-}
-
-.session-line li::before {
-  content: '';
-  position: absolute;
-  top: -5px;
-  left: 0;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--rose-soft);
-}
-
-.session-line strong {
-  display: block;
-  font-size: 1.125rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.session-line p {
-  color: rgba(255, 250, 249, 0.78);
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  margin: 0;
-}
-
-/* ============================================================
-   ONDE + ESPÉCIES
-   ============================================================ */
-.where-grid {
-  display: grid;
-  grid-template-columns: 6fr 5fr;
-  gap: clamp(2.5rem, 6vw, 5.5rem);
-  align-items: start;
-}
-
-.where-text {
-  font-size: 1.0625rem;
-  margin-bottom: 1.5rem;
-}
-
-.where-details li {
-  padding: 0.75rem 0;
-  border-top: 1px solid var(--line);
-  font-size: 0.9375rem;
-  color: var(--color-text);
-}
-
-.where-details li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.species-title {
-  font-size: 1.375rem;
-  margin-bottom: 1rem;
-}
-
-.species-list li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 1rem 0;
-  border-top: 1px solid var(--line);
-}
-
-.species-list li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.species-name {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: var(--burgundy);
-  align-self: flex-start;
-}
-
-a.species-name {
-  text-decoration: underline;
-  text-decoration-color: var(--rose);
-  text-underline-offset: 4px;
-}
-
-a.species-name:hover {
-  text-decoration-color: var(--burgundy);
-}
-
-.species-list span {
-  font-size: 0.9375rem;
-  color: var(--color-text-light);
-}
-
-/* ============================================================
-   CUIDADOS
-   ============================================================ */
-.cautions {
+.faqs {
   background: var(--color-bg-warm);
 }
 
-.cautions-grid {
-  display: grid;
-  grid-template-columns: 5fr 6fr;
-  gap: clamp(2.5rem, 6vw, 5.5rem);
-  align-items: start;
-}
-
-.cautions-grid > div p {
-  font-size: 1.0625rem;
-  max-width: 26rem;
-}
-
-.caution-list li {
-  padding: 1rem 0;
-  border-top: 1px solid var(--line);
-  font-size: 1rem;
-  color: var(--color-text);
-}
-
-.caution-list li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-/* ============================================================
-   PERGUNTAS
-   ============================================================ */
 .faq-grid {
   display: grid;
   grid-template-columns: 5fr 7fr;
@@ -871,13 +1096,13 @@ summary::-webkit-details-marker {
 summary:hover span {
   text-decoration: underline;
   text-decoration-color: var(--rose);
-  text-underline-offset: 5px;
+  text-underline-offset: 4px;
 }
 
 .faq-icon {
   flex-shrink: 0;
   font-size: 1.25rem;
-  color: var(--color-primary-light);
+  color: var(--rose);
   transition: transform 0.4s var(--ease-out);
 }
 
@@ -886,33 +1111,39 @@ details[open] .faq-icon {
 }
 
 details p {
-  margin: 0;
-  padding: 0 3rem 1.4rem 0;
+  margin: 0 0 1.4rem;
+  max-width: 40rem;
+  color: var(--color-text);
 }
 
-/* ============================================================
-   RELACIONADOS
-   ============================================================ */
 .related {
-  background: var(--color-bg-warm);
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.related h3 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 1rem;
 }
 
 .related-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(1.25rem, 3vw, 2rem);
-  margin-top: 1.5rem;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
 }
 
 .related-card {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.35rem;
   height: 100%;
-  padding: 1.5rem;
-  background: var(--color-bg);
+  padding: 1.35rem;
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 18px;
+  background: var(--color-bg);
   color: inherit;
   transition: border-color 0.3s ease;
 }
@@ -925,14 +1156,12 @@ details p {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 1.125rem;
-  font-weight: 600;
   color: var(--burgundy);
 }
 
 .related-card span {
   font-size: 0.9375rem;
-  color: var(--color-text-light);
+  color: var(--color-text);
 }
 
 /* ============================================================
@@ -943,22 +1172,20 @@ details p {
   to { opacity: 1; transform: none; }
 }
 
-@keyframes grow {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .intro h1,
   .lede,
-  .intro-photo,
-  .hl-fill {
+  .intro-photo {
     animation: none;
   }
 
+  .check,
+  .check .box,
+  .sp-card,
+  .sp-arrow,
+  .related-card,
   .faq-icon,
-  .crumbs a,
-  .related-card {
+  .crumbs a {
     transition: none;
   }
 }
@@ -967,53 +1194,47 @@ details p {
    RESPONSIVO
    ============================================================ */
 @media (max-width: 1024px) {
-  /* Tablet/celular: texto primeiro, foto depois, em qualquer variação */
   .intro-grid,
-  .intro--left .intro-grid,
-  .intro--wide .intro-text,
-  .feature-grid,
+  .sec-head,
   .ind-grid,
-  .where-grid,
-  .cautions-grid,
-  .faq-grid {
+  .faq-grid,
+  .caution-box {
     grid-template-columns: 1fr;
   }
 
-  .benefit-grid,
-  .session-line {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 2.5rem;
-  }
-
-  .faq-grid h2 {
-    max-width: none;
-  }
-
-  .intro--left .intro-photo {
+  .intro-photo {
     order: 0;
   }
 
-  /* A segunda foto vem depois do cartão, para não ficar colada na foto da abertura */
-  .feature-photo,
-  .feature--right .feature-photo {
-    order: 2;
+  .intro-photo img {
+    aspect-ratio: 4 / 3;
   }
 
-  .intro--wide h1,
-  .intro--wide .lede,
-  .intro--wide .facts,
-  .intro--wide .link-cta {
-    grid-column: 1;
-    grid-row: auto;
+  .how-grid,
+  .session-steps {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .intro-photo img,
-  .intro--wide .intro-photo img {
-    aspect-ratio: 3 / 2;
+  .signs {
+    position: static;
   }
 
-  .feature-photo img {
-    aspect-ratio: 3 / 2;
+  /* A foto e o cartão empilham */
+  .pb-card {
+    grid-area: 2 / 1;
+    z-index: 1; /* por cima da foto (a foto ganha camada própria na animação de entrada) */
+    justify-self: stretch;
+    width: auto;
+    margin: -3rem clamp(1rem, 4vw, 2rem) 0;
+  }
+
+  .pb-caption {
+    display: none; /* o cartão sobe sobre a foto; a legenda vai para o fim */
+  }
+
+  .where-list,
+  .related-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1023,29 +1244,51 @@ details p {
     gap: 0.75rem;
   }
 
-  .benefit-grid,
+  .how-grid,
+  .session-steps,
   .ind-list,
-  .related-grid {
+  .species {
     grid-template-columns: 1fr;
   }
 
-  .session-line {
-    grid-template-columns: 1fr;
-    border-top: none;
-    border-left: 1px solid rgba(255, 250, 249, 0.25);
+  .how-grid li,
+  .session-steps li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1rem;
   }
 
-  .session-line li {
-    padding: 0 0 0 1.5rem;
+  .terapia-v2 .how-grid .num,
+  .terapia-v2 .session-steps .num {
+    grid-row: span 2;
+    font-size: 2rem;
+    margin: 0;
   }
 
-  .session-line li::before {
-    top: 0.45rem;
-    left: -5px;
+  .pb-photo img {
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
   }
 
-  details p {
-    padding-right: 0;
+  .pb-card {
+    margin-inline: 0.75rem;
+  }
+
+  .caution-head {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .sp-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1rem;
+    padding: 1.1rem;
+  }
+
+  .sp-icon {
+    grid-row: span 2;
+    margin: 0;
   }
 }
 </style>

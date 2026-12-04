@@ -1,5 +1,7 @@
 <script setup>
-// Página Sobre — novo layout ("Retrato e manifesto").
+// Página Sobre, com a mesma condução de leitura da home: cada seção tem um
+// rótulo de etapa, termina num link "Próximo" e um guia lateral (desktop)
+// mostra onde se está. Ordem: o olhar → a formação → o acompanhamento → onde → contato.
 // Conteúdo baseado em util/infosite.txt.
 definePageMeta({ layout: 'site' })
 
@@ -32,21 +34,39 @@ useJsonLd([
 const baseURL = useRuntimeConfig().app.baseURL
 const MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Rua Alonso Calhamares, 363, Penha, São Paulo')
 
-const pillars = [
-  { title: 'Individualidade', text: 'Nenhum protocolo se repete. Cada animal tem história, rotina e limites próprios.' },
-  { title: 'Ciência e empatia', text: 'Métodos éticos e com fundamentação científica, com o acolhimento que o tutor precisa.' },
-  { title: 'Equilíbrio', text: 'O objetivo é sempre o mesmo: corpo funcional e mente tranquila, juntos.' }
+// Etapas da página: alimentam o guia lateral
+const steps = [
+  { id: 'olhar', label: 'Por que integrativa' },
+  { id: 'formacao', label: 'Formação' },
+  { id: 'acompanhamento', label: 'Acompanhamento' },
+  { id: 'onde', label: 'Onde atendo' },
+  { id: 'contato', label: 'Contato' }
 ]
 
-// Formação completa (em ordem de peso na prática clínica)
-const education = [
-  { title: 'Medicina Veterinária', place: 'Universidade São Judas Tadeu', status: 'Graduação', text: 'Base clínica para pequenos animais e equinos.' },
-  { title: 'Acupuntura Veterinária', place: 'Pós-graduação', status: 'Em andamento', text: 'Controle da dor e reequilíbrio do organismo.' },
-  { title: 'Fisiatria Veterinária', place: 'Fisio Care Pet Academy', status: 'Em andamento', text: 'Reabilitação física, fisioterapia e manejo da dor.' },
-  { title: 'Comportamento canino', place: 'Tudo de Cão', status: 'Formação', text: 'Análise comportamental e adestramento positivo.' },
-  { title: 'Psicofarmacologia veterinária', place: 'INSPA Animal', status: 'Curso', text: 'Como medicamentos agem no sistema nervoso e no comportamento.' },
-  { title: 'Aromaterapia animal', place: 'ABRATH', status: 'Certificação', text: 'Óleos essenciais como suporte físico e emocional.' },
-  { title: 'Dor × comportamento', place: 'Formação complementar', status: 'Capacitação', text: 'Reconhecer quando uma mudança de comportamento é dor.' }
+// As duas pontas que a medicina integrativa junta
+const ways = [
+  { icon: 'ph:heartbeat', title: 'Do corpo para o comportamento', text: 'Uma agressividade repentina, uma apatia ou um medo novo muitas vezes escondem dor, desconforto ou limitação física.' },
+  { icon: 'ph:brain', title: 'Do comportamento para o corpo', text: 'Estresse, rotina e ambiente agravam quadros clínicos e atrasam a recuperação.' }
+]
+
+const pillars = [
+  { icon: 'ph:fingerprint', title: 'Individualidade', text: 'Nenhum protocolo se repete. Cada animal tem história, rotina e limites próprios.' },
+  { icon: 'ph:hand-heart', title: 'Ciência e empatia', text: 'Métodos éticos e com fundamentação científica, com o acolhimento que o tutor precisa.' },
+  { icon: 'ph:scales', title: 'Equilíbrio', text: 'O objetivo é sempre o mesmo: corpo funcional e mente tranquila, juntos.' }
+]
+
+// Formação: as três principais em destaque, as demais como especializações
+const mainEducation = [
+  { icon: 'ph:graduation-cap', level: 'Graduação', title: 'Medicina Veterinária', place: 'Universidade São Judas Tadeu', text: 'Base clínica para pequenos animais e equinos.' },
+  { icon: 'ph:needle', level: 'Pós-graduação · em andamento', title: 'Acupuntura Veterinária', place: '', text: 'Controle da dor e reequilíbrio do organismo.' },
+  { icon: 'ph:person-simple-walk', level: 'Formação · em andamento', title: 'Fisiatria Veterinária', place: 'Fisio Care Pet Academy', text: 'Reabilitação física, fisioterapia e manejo da dor.' }
+]
+
+const extraEducation = [
+  { title: 'Comportamento canino', place: 'Tudo de Cão', text: 'Análise comportamental e adestramento positivo.' },
+  { title: 'Psicofarmacologia veterinária', place: 'INSPA Animal', text: 'Como medicamentos agem no sistema nervoso e no comportamento.' },
+  { title: 'Aromaterapia animal', place: 'ABRATH', text: 'Óleos essenciais como suporte físico e emocional.' },
+  { title: 'Dor × comportamento', place: 'Capacitação', text: 'Reconhecer quando uma mudança de comportamento é dor.' }
 ]
 
 const journey = [
@@ -80,124 +100,177 @@ const journey = [
       </div>
     </SiteIntro>
 
-    <!-- ============ POR QUE INTEGRATIVA ============ -->
-    <section class="band why">
+    <!-- ============ 1. POR QUE INTEGRATIVA: as duas pontas + os pilares ============ -->
+    <section id="olhar" class="band why">
       <div class="wrap">
-        <div class="why-grid">
-          <h2>Por que medicina integrativa</h2>
-          <div class="why-text">
-            <p>
-              Alterações de comportamento muitas vezes escondem dor, desconforto ou limitação física.
-              E o caminho inverso também existe: estresse, rotina e ambiente agravam quadros clínicos.
-              Na prática convencional, essas duas pontas nem sempre se encontram.
-            </p>
-            <p>
-              Por isso, antes de interpretar um problema como emocional, faço um exame físico completo.
-              Em paralelo, levanto histórico, rotina e ambiente. Você, tutor, participa de tudo:
-              sem a sua observação do dia a dia, o tratamento não se sustenta.
-            </p>
+        <div class="why-head">
+          <div>
+            <p class="kicker">O olhar</p>
+            <h2>Por que medicina integrativa</h2>
           </div>
+          <p>
+            Na prática convencional, corpo e comportamento nem sempre se encontram.
+            Aqui, as duas pontas são avaliadas juntas.
+          </p>
+        </div>
+
+        <div class="ways">
+          <article v-for="(w, i) in ways" :key="w.title" class="way">
+            <Icon :name="w.icon" class="way-icon" />
+            <h3>{{ w.title }}</h3>
+            <p>{{ w.text }}</p>
+            <span v-if="i === 0" class="way-link" aria-hidden="true"><Icon name="ph:arrows-left-right" /></span>
+          </article>
         </div>
 
         <ul class="pillars">
           <li v-for="p in pillars" :key="p.title">
-            <h3>{{ p.title }}</h3>
-            <p>{{ p.text }}</p>
+            <Icon :name="p.icon" class="pillar-icon" />
+            <div>
+              <h3>{{ p.title }}</h3>
+              <p>{{ p.text }}</p>
+            </div>
           </li>
         </ul>
+
+        <NextStep to="formacao" label="a formação" />
       </div>
     </section>
 
-    <!-- ============ FORMAÇÃO COMPLETA (faixa vinho-escuro) ============ -->
-    <section class="band education">
+    <!-- ============ FRASE DE RESPIRO ============ -->
+    <section class="statement" aria-label="Princípio do atendimento">
       <div class="wrap">
+        <p>
+          Antes de interpretar um problema como emocional, faço um
+          <em>exame físico completo</em>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 2. FORMAÇÃO (faixa vinho, compacta) ============ -->
+    <section id="formacao" class="band education">
+      <div class="wrap edu-grid">
         <div class="edu-head">
-          <h2>Formação</h2>
-          <p>
-            Atualização constante em três frentes que conversam entre si:
-            clínica, reabilitação e comportamento.
-          </p>
+          <p class="kicker on-dark">Formação</p>
+          <h2>Três frentes que conversam entre si.</h2>
+          <p>Atualização constante em clínica, reabilitação e comportamento.</p>
         </div>
 
-        <ol class="edu-list">
-          <li v-for="e in education" :key="e.title">
-            <div class="edu-name">
-              <h3>{{ e.title }}</h3>
-              <span>{{ e.place }}</span>
-            </div>
-            <p>{{ e.text }}</p>
-            <span class="edu-status">{{ e.status }}</span>
-          </li>
-        </ol>
+        <div class="edu-body">
+          <ul class="edu-main">
+            <li v-for="e in mainEducation" :key="e.title">
+              <Icon :name="e.icon" class="edu-icon" />
+              <div class="edu-name">
+                <h3>{{ e.title }}</h3>
+                <p>{{ e.place ? `${e.place} · ` : '' }}{{ e.text }}</p>
+              </div>
+              <span class="edu-level">{{ e.level }}</span>
+            </li>
+          </ul>
+
+          <div class="edu-extra">
+            <h3>Especializações</h3>
+            <ul>
+              <li v-for="e in extraEducation" :key="e.title">
+                <strong>{{ e.title }}</strong>
+                <span>{{ e.place }}</span>
+                <p>{{ e.text }}</p>
+              </li>
+            </ul>
+          </div>
+
+          <NextStep to="acompanhamento" label="como é o acompanhamento" on-dark />
+        </div>
       </div>
     </section>
 
-    <!-- ============ COMO É O ACOMPANHAMENTO ============ -->
-    <section class="band journey">
+    <!-- ============ 3. COMO É O ACOMPANHAMENTO ============ -->
+    <section id="acompanhamento" class="band journey">
       <div class="wrap journey-grid">
         <div class="journey-head">
+          <p class="kicker">Passo a passo</p>
           <h2>Como é o acompanhamento</h2>
-          <p>Do primeiro contato à alta, cada etapa é pensada para o seu animal e para a sua rotina.</p>
-        </div>
-
-        <ol class="journey-list">
-          <li v-for="(j, i) in journey" :key="j.title">
-            <span class="journey-n" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
-            <div>
-              <h3>{{ j.title }}</h3>
-              <p>{{ j.text }}</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ ONDE ATENDO ============ -->
-    <section class="band where">
-      <div class="wrap where-grid">
-        <div class="where-text">
-          <h2>Onde atendo</h2>
           <p>
-            Para consultas e sessões presenciais com estrutura de reabilitação, atendo na
-            <strong>Fisio Care Pet</strong>, referência em fisioterapia veterinária na Zona Leste de São Paulo.
-            Também vou até você em São Paulo e no Vale do Paraíba / Alto Tietê, e ofereço consultoria
-            de comportamento online.
+            Do primeiro contato à alta. Você participa de tudo: sem a sua observação
+            do dia a dia, o tratamento não se sustenta.
           </p>
-          <a :href="MAPS" target="_blank" rel="noopener" class="link-cta">
-            Ver a clínica no mapa <Icon name="ph:arrow-up-right" />
-          </a>
         </div>
 
-        <dl class="where-card">
-          <div>
-            <dt>Clínica</dt>
-            <dd>Fisio Care Pet — Rua Alonso Calhamares, 363 (Pet Shop Bicho Solto), Penha, São Paulo</dd>
-          </div>
-          <div>
-            <dt>Telefones da clínica</dt>
-            <dd>(11) 99591-1206 · (11) 95303-1449</dd>
-          </div>
-          <div>
-            <dt>Site da clínica</dt>
-            <dd><a href="https://fisiocarepet.com.br" target="_blank" rel="noopener">fisiocarepet.com.br</a></dd>
-          </div>
-          <div>
-            <dt>Em domicílio</dt>
-            <dd>São Paulo (foco na Zona Leste) e Vale do Paraíba / Alto Tietê</dd>
-          </div>
-          <div>
-            <dt>Online</dt>
-            <dd>Consultoria de comportamento para tutores de qualquer lugar</dd>
-          </div>
-        </dl>
+        <div>
+          <ol class="journey-list">
+            <li v-for="(j, i) in journey" :key="j.title">
+              <span class="journey-n" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+              <div>
+                <h3>{{ j.title }}</h3>
+                <p>{{ j.text }}</p>
+              </div>
+            </li>
+          </ol>
+          <NextStep to="onde" label="onde ela atende" />
+        </div>
       </div>
     </section>
 
-    <SiteClosing message="Olá, Dra. Fernanda! Vim pela página Sobre e gostaria de conversar sobre o meu animal." />
+    <!-- ============ 4. ONDE ATENDO: três formas, lado a lado ============ -->
+    <section id="onde" class="band where">
+      <div class="wrap">
+        <p class="kicker">Onde</p>
+        <h2>Onde atendo</h2>
+
+        <ul class="places">
+          <li class="place is-main">
+            <Icon name="ph:buildings" class="place-icon" />
+            <h3>Na clínica</h3>
+            <p>
+              <strong>Fisio Care Pet</strong>, referência em fisioterapia veterinária na
+              Zona Leste de São Paulo, com estrutura de reabilitação.
+            </p>
+            <dl>
+              <div>
+                <dt><Icon name="ph:map-pin" /><span class="sr-only">Endereço</span></dt>
+                <dd>Rua Alonso Calhamares, 363 (Pet Shop Bicho Solto), Penha, São Paulo</dd>
+              </div>
+              <div>
+                <dt><Icon name="ph:phone" /><span class="sr-only">Telefones</span></dt>
+                <dd>(11) 99591-1206 · (11) 95303-1449</dd>
+              </div>
+              <div>
+                <dt><Icon name="ph:globe" /><span class="sr-only">Site</span></dt>
+                <dd><a href="https://fisiocarepet.com.br" target="_blank" rel="noopener">fisiocarepet.com.br</a></dd>
+              </div>
+            </dl>
+            <a :href="MAPS" target="_blank" rel="noopener" class="link-cta">
+              Ver no mapa <Icon name="ph:arrow-up-right" />
+            </a>
+          </li>
+          <li class="place">
+            <Icon name="ph:house-line" class="place-icon" />
+            <h3>Em domicílio</h3>
+            <p>São Paulo (foco na Zona Leste) e Vale do Paraíba / Alto Tietê.</p>
+          </li>
+          <li class="place">
+            <Icon name="ph:video-camera" class="place-icon" />
+            <h3>Online</h3>
+            <p>Consultoria de comportamento para tutores de qualquer lugar.</p>
+          </li>
+        </ul>
+
+        <NextStep to="contato" label="falar com a Dra. Fernanda" />
+      </div>
+    </section>
+
+    <!-- ============ 5. CONTATO ============ -->
+    <div id="contato">
+      <SiteClosing message="Olá, Dra. Fernanda! Vim pela página Sobre e gostaria de conversar sobre o meu animal." />
+    </div>
+
+    <ReadingGuide :steps="steps" />
   </main>
 </template>
 
 <style scoped>
+/* Base compartilhada (cores, .wrap, h2, .kicker, .link-cta) em assets/css/site.css */
+
 /* ============================================================
    ASSINATURA (dentro da abertura)
    ============================================================ */
@@ -230,64 +303,152 @@ const journey = [
   font-weight: 600;
 }
 
+/* Texto corrido mais legível (mesmo ajuste da home) */
+.why-head p:not(.kicker),
+.journey-head p:not(.kicker),
+.place p {
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
 /* ============================================================
-   POR QUE INTEGRATIVA
+   1. POR QUE INTEGRATIVA
    ============================================================ */
 .why {
   background: var(--color-bg-warm);
 }
 
-.why-grid {
+.why-head {
   display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: clamp(2rem, 6vw, 5.5rem);
-  align-items: start;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(1.5rem, 6vw, 5.5rem);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
 }
 
-.why-grid h2 {
+.why-head h2 {
   max-width: 12ch;
+  margin: 0;
 }
 
-.why-text p {
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  max-width: 40rem;
+.why-head > p {
+  max-width: 32rem;
+  margin: 0;
 }
 
-.why-text p:first-child {
-  font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
-  line-height: 1.55;
+/* As duas pontas: dois cartões ligados por uma seta de mão dupla */
+.ways {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.way {
+  position: relative;
+  background: var(--color-bg);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.way-icon {
+  font-size: 2rem;
+  color: var(--rose);
+  margin-bottom: 1rem;
+}
+
+.way h3 {
+  font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+  letter-spacing: -0.02em;
   color: var(--burgundy);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
 }
 
+.way p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-text);
+}
+
+/* Seta de mão dupla entre os cartões */
+.way-link {
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * clamp(1.25rem, 3vw, 2.5rem) / 2);
+  z-index: 1;
+  transform: translate(50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.35rem;
+  border-radius: 50%;
+  background: var(--burgundy);
+  color: var(--color-bg);
+  box-shadow: 0 0 0 6px var(--color-bg-warm);
+}
+
+/* Pilares: ícone + nome + frase, em linha */
 .pillars {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(2rem, 4vw, 3.5rem);
-  margin-top: clamp(3rem, 6vw, 4.5rem);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
 }
 
 .pillars li {
-  border-top: 2px solid var(--burgundy);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
   padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.pillar-icon {
+  font-size: 1.6rem;
+  color: var(--rose);
 }
 
 .pillars h3 {
-  font-size: 1.375rem;
-  margin-bottom: 0.5rem;
+  font-size: 1.1875rem;
+  margin-bottom: 0.3rem;
 }
 
 .pillars p {
   margin: 0;
+  font-size: 0.9375rem;
 }
 
 /* ============================================================
-   FORMAÇÃO (faixa vinho-escuro, lista completa)
+   FRASE DE RESPIRO
+   ============================================================ */
+.statement {
+  padding: clamp(4rem, 10vw, 8rem) 0;
+}
+
+.statement p {
+  margin: 0;
+  max-width: 22ch;
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: var(--burgundy);
+  text-wrap: balance;
+}
+
+.statement em {
+  font-style: normal;
+  color: var(--rose);
+}
+
+/* ============================================================
+   2. FORMAÇÃO (faixa vinho, compacta: lê-se de relance)
    ============================================================ */
 .education {
-  --edu-line: rgba(255, 250, 249, 0.18);
+  --edu-line: rgba(255, 250, 249, 0.16);
   --edu-muted: rgba(255, 250, 249, 0.74);
   background: var(--burgundy-deep);
   color: var(--color-bg);
@@ -298,76 +459,122 @@ const journey = [
   color: var(--color-bg);
 }
 
-.edu-head {
+.edu-grid {
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: clamp(2rem, 6vw, 5rem);
-  align-items: end;
-  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  grid-template-columns: 4fr 7fr;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+.edu-head {
+  position: sticky;
+  top: 6.5rem; /* abaixo da cápsula do menu */
 }
 
 .edu-head h2 {
-  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
-  margin: 0;
+  max-width: 12ch;
 }
 
 .edu-head p {
   color: var(--edu-muted);
   font-size: 1.0625rem;
+  max-width: 24rem;
   margin: 0;
 }
 
-/* Uma formação por linha: nome + instituição | o que agrega | status */
-.edu-list li {
+/* Formações principais: uma por linha, nome em destaque e nível à direita */
+.edu-main li {
   display: grid;
-  grid-template-columns: 5fr 5fr 2fr;
-  gap: 1rem clamp(1.5rem, 4vw, 3rem);
-  align-items: baseline;
-  padding: 1.6rem 0;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.35rem 0;
   border-top: 1px solid var(--edu-line);
 }
 
-.edu-list li:last-child {
+.edu-main li:last-child {
   border-bottom: 1px solid var(--edu-line);
 }
 
-/* As três formações principais ganham mais peso */
-.edu-list li:nth-child(-n + 3) h3 {
-  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
-}
-
-.edu-name h3 {
-  font-size: 1.1875rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  margin-bottom: 0.2rem;
-}
-
-.edu-name span {
-  font-size: 0.875rem;
+.edu-icon {
+  font-size: 1.75rem;
   color: var(--rose-soft);
 }
 
-.edu-list p {
-  color: var(--edu-muted);
-  font-size: 0.9375rem;
-  margin: 0;
+.edu-name h3 {
+  font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0 0 0.25rem;
 }
 
-.edu-status {
+.edu-name p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--edu-muted);
+}
+
+.edu-level {
   justify-self: end;
+  white-space: nowrap;
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--rose-soft);
   border: 1px solid rgba(220, 159, 137, 0.45);
   border-radius: 999px;
   padding: 0.3rem 0.85rem;
-  white-space: nowrap;
+}
+
+/* Especializações: grade 2×2, nome + instituição + uma linha do que agrega */
+.edu-extra {
+  margin-top: 2rem;
+}
+
+.edu-extra h3 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rose-soft);
+  margin-bottom: 1rem;
+}
+
+.edu-extra ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.edu-extra li {
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  background: rgba(255, 250, 249, 0.06);
+  border: 1px solid var(--edu-line);
+}
+
+.edu-extra strong {
+  display: block;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.edu-extra span {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--rose-soft);
+  margin-bottom: 0.4rem;
+}
+
+.edu-extra p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--edu-muted);
 }
 
 /* ============================================================
-   ACOMPANHAMENTO
+   3. ACOMPANHAMENTO
    ============================================================ */
 .journey-grid {
   display: grid;
@@ -386,13 +593,12 @@ const journey = [
 }
 
 .journey-head p {
-  font-size: 1.0625rem;
   max-width: 26rem;
 }
 
 .journey-list li {
   display: grid;
-  grid-template-columns: 4.5rem 1fr;
+  grid-template-columns: 5rem 1fr;
   gap: 1rem;
   padding: 2rem 0;
   border-top: 1px solid var(--line);
@@ -402,11 +608,12 @@ const journey = [
   border-bottom: 1px solid var(--line);
 }
 
+/* Números grandes: dá para entender o processo só passando o olho */
 .journey-n {
-  font-size: 2rem;
+  font-size: clamp(2.25rem, 3.6vw, 3rem);
   font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
   color: var(--rose);
   font-variant-numeric: tabular-nums;
 }
@@ -419,130 +626,175 @@ const journey = [
 .journey-list p {
   margin: 0;
   max-width: 36rem;
+  color: var(--color-text);
 }
 
 /* ============================================================
-   ONDE ATENDO
+   4. ONDE ATENDO
    ============================================================ */
 .where {
   background: var(--color-bg-warm);
 }
 
-.where-grid {
+.places {
   display: grid;
-  grid-template-columns: 5fr 6fr;
-  gap: clamp(2.5rem, 6vw, 5.5rem);
-  align-items: start;
+  grid-template-columns: 6fr 4fr 4fr;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-.where-text p {
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  margin-bottom: 2rem;
-}
-
-.where-text strong {
-  color: var(--burgundy);
-}
-
-.where-card {
-  margin: 0;
+.place {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   background: var(--color-bg);
   border: 1px solid var(--line);
   border-radius: 20px;
-  padding: 0.5rem clamp(1.5rem, 3vw, 2.25rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
 }
 
-.where-card div {
-  display: grid;
-  grid-template-columns: 10rem 1fr;
-  gap: 1rem;
-  padding: 1.15rem 0;
+.place-icon {
+  font-size: 2rem;
+  color: var(--rose);
+  margin-bottom: 1rem;
 }
 
-.where-card div + div {
-  border-top: 1px solid var(--line);
+.place h3 {
+  font-size: 1.375rem;
+  color: var(--burgundy);
+  margin-bottom: 0.5rem;
 }
 
-.where-card dt {
-  font-size: 0.875rem;
-  font-weight: 600;
+.place p {
+  margin: 0;
+}
+
+.place strong {
   color: var(--burgundy);
 }
 
-.where-card dd {
+.place dl {
+  margin: 1.25rem 0 1.5rem;
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.place dl div {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr;
+  gap: 0.6rem;
+  align-items: start;
+}
+
+.place dt {
+  color: var(--rose);
+  padding-top: 0.2rem;
+}
+
+.place dd {
   margin: 0;
   font-size: 0.9375rem;
   color: var(--color-text);
 }
 
-.where-card a {
+.place dd a {
   color: var(--burgundy);
   text-decoration: underline;
   text-decoration-color: var(--rose);
   text-underline-offset: 3px;
 }
 
+.place .link-cta {
+  margin-top: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* ============================================================
    RESPONSIVO
    ============================================================ */
 @media (max-width: 1024px) {
-  .why-grid,
-  .edu-head,
-  .journey-grid,
-  .where-grid {
+  .why-head,
+  .edu-grid,
+  .journey-grid {
     grid-template-columns: 1fr;
   }
 
+  .edu-head,
   .journey-head {
     position: static;
   }
 
-  .edu-list li {
+  .pillars {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .places {
     grid-template-columns: 1fr 1fr;
   }
 
-  .edu-list p {
+  .place.is-main {
     grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  .edu-status {
-    grid-row: 1;
-    grid-column: 2;
   }
 }
 
 @media (max-width: 680px) {
-  .pillars {
+  /* As pontas empilham; a seta fica entre elas, girada */
+  .ways {
     grid-template-columns: 1fr;
   }
 
-  .edu-list li {
-    grid-template-columns: 1fr;
+  .way-link {
+    top: auto;
+    right: 50%;
+    bottom: calc(-1 * clamp(1.25rem, 3vw, 2.5rem) / 2);
+    transform: translate(50%, 50%) rotate(90deg);
   }
 
-  .edu-status {
-    grid-row: auto;
-    grid-column: auto;
+  /* Formação: o nível desce para baixo do nome, como texto simples */
+  .edu-main li {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0.25rem 1rem;
+    padding: 1.1rem 0;
+  }
+
+  .edu-icon {
+    font-size: 1.5rem;
+    margin-top: 0.15rem;
+  }
+
+  .edu-level {
+    grid-column: 2;
     justify-self: start;
+    border: 0;
+    padding: 0;
   }
 
-  .edu-list p {
-    grid-row: auto;
+  .edu-extra ul {
+    grid-template-columns: 1fr;
   }
 
   .journey-list li {
-    grid-template-columns: 3rem 1fr;
+    grid-template-columns: 3.25rem 1fr;
+    padding: 1.5rem 0;
   }
 
   .journey-n {
-    font-size: 1.5rem;
+    font-size: 1.875rem;
   }
 
-  .where-card div {
+  .places {
     grid-template-columns: 1fr;
-    gap: 0.25rem;
   }
 }
 </style>

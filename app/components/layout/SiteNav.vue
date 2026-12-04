@@ -8,6 +8,13 @@ const { y: scrollY } = useWindowScroll()
 const isScrolled = computed(() => scrollY.value > 80)
 // No tablet/celular a cápsula com menu fica sempre ativa (ver CSS)
 const isCompact = useMediaQuery('(max-width: 1024px)')
+// A cápsula escondida (desktop, no topo) fica inerte para o teclado. Só é decidido
+// depois de montar: o servidor não sabe o tamanho da tela e marcava "inert" também
+// no celular; na hidratação o navegador não corrige o atributo, e o botão de menu
+// ficava sem responder ao toque até a pessoa rolar a página.
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
+const menuInert = computed(() => (mounted.value && !isScrolled.value && !isCompact.value) || undefined)
 
 // Fora da home, o menu ganha "Início" como primeiro item.
 // O WhatsApp não fica no menu: o botão flutuante (canto inferior esquerdo) cumpre esse papel.
@@ -55,7 +62,7 @@ onMounted(settle)
 
 <template>
   <!-- Tablet/celular: cápsula com botão de menu, sempre visível -->
-  <div :class="['floating-menu', { visible: isScrolled }]" :inert="!isScrolled && !isCompact">
+  <div :class="['floating-menu', { visible: isScrolled }]" :inert="menuInert">
     <TheHeader />
   </div>
 
