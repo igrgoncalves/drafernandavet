@@ -10,13 +10,14 @@ const navLinks = [
     name: 'Serviços', 
     path: '/servicos',
     hasDropdown: true,
+    // Mesmas áreas do menu do computador (app/utils/menu.ts)
     children: [
-      { name: 'Cães e gatos', path: '/servicos/pequenos-animais', icon: 'ph:dog', desc: 'Reabilitação, dor crônica e pós-operatório' },
-      { name: 'Equinos', path: '/servicos/equinos', icon: 'ph:horse', desc: 'Trabalho e reprodução, na propriedade' },
-      { name: 'Comportamento', path: '/servicos/comportamento', icon: 'ph:brain', desc: 'Medo, agressividade e ansiedade, também online' },
-      { name: 'Todos os serviços', path: '/servicos', icon: 'ph:squares-four', desc: 'Formatos de atendimento e terapias' }
-    ]
+      ...menuAreas.map(c => ({ ...c, label: c.label === 'Atendimento comportamental' ? 'Comportamento' : c.label })),
+      menuAllServices
+    ].map(c => ({ name: c.label, path: c.to, icon: c.icon, desc: c.desc }))
   },
+  // Terapias: item próprio; no celular leva direto à página com todas (a lista aberta deixaria o menu longo)
+  { name: 'Terapias', path: '/terapias' },
   { name: 'Blog', path: '/blog' },
   { name: 'Contato', path: '/contato' }
 ]

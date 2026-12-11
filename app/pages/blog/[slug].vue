@@ -21,6 +21,7 @@ usePageSeo({
   title: () => post.value.title,
   description: () => post.value.desc,
   image: () => post.value.image,
+  imageAlt: () => post.value.imageAlt,
   type: 'article'
 })
 useSeoMeta({ articlePublishedTime: () => postIsoDate(post.value) })
@@ -34,7 +35,7 @@ useJsonLd(() => [
     '@type': 'BlogPosting',
     headline: post.value.title,
     description: post.value.desc,
-    image: ogImageUrl(post.value.image),
+    image: ogImageUrl(post.value.image, siteUrl),
     datePublished: postIsoDate(post.value),
     inLanguage: 'pt-BR',
     mainEntityOfPage: absoluteUrl(`/blog/${post.value.slug}`),

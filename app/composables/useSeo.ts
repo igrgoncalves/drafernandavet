@@ -4,8 +4,10 @@
 // - siteUrl / absoluteUrl: endereço público do site (nuxt.config → runtimeConfig.public.siteUrl)
 import type { MaybeRefOrGetter } from 'vue'
 
-// Foto padrão da prévia (a mesma da primeira dobra da home)
-const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7'
+// Prévia padrão: arte com nome e marca (public/og-image.jpg, 1200 × 630).
+// Usada nas páginas sem foto própria (home, sobre, contato, links).
+const DEFAULT_IMAGE = '/og-image.jpg'
+const DEFAULT_IMAGE_ALT = 'Dra. Fernanda Moreno, Medicina Veterinária Integrativa'
 
 /** Endereço público do site, sem barra no final */
 export const useSiteUrl = () => useRuntimeConfig().public.siteUrl.replace(/\/$/, '')
@@ -33,27 +35,32 @@ export const fitTitle = (title: string) => {
 }
 
 /**
- * Imagem no tamanho recomendado para prévias (1200 × 630).
- * Fotos do Unsplash são recortadas pelo próprio serviço.
+ * Imagem no tamanho recomendado para prévias (1200 × 630), sempre com endereço completo.
+ * Fotos do Unsplash são recortadas pelo próprio serviço; arquivos do site
+ * ("/og-image.jpg") recebem o endereço público na frente.
  */
-export const ogImageUrl = (src?: string) => {
+export const ogImageUrl = (src: string | undefined, siteUrl: string) => {
   const url = src || DEFAULT_IMAGE
-  return url.startsWith('https://images.unsplash.com')
-    ? `${url.split('?')[0]}?q=80&w=1200&h=630&auto=format&fit=crop`
-    : url
+  if (url.startsWith('https://images.unsplash.com')) {
+    return `${url.split('?')[0]}?q=80&w=1200&h=630&auto=format&fit=crop`
+  }
+  return url.startsWith('/') ? `${siteUrl}${url}` : url
 }
 
 interface PageSeo {
   title: MaybeRefOrGetter<string>
   description: MaybeRefOrGetter<string>
   image?: MaybeRefOrGetter<string | undefined>
+  /** Descrição da imagem da prévia (acessibilidade) */
+  imageAlt?: MaybeRefOrGetter<string | undefined>
   type?: 'website' | 'article'
 }
 
 /** Título, descrição e prévia ao compartilhar (WhatsApp, Instagram, Facebook, X) */
-export const usePageSeo = ({ title, description, image, type = 'website' }: PageSeo) => {
+export const usePageSeo = ({ title, description, image, imageAlt, type = 'website' }: PageSeo) => {
   const route = useRoute()
   const absoluteUrl = useAbsoluteUrl()
+  const siteUrl = useSiteUrl()
 
   useSeoMeta({
     title: () => fitTitle(toValue(title)),
@@ -62,9 +69,11 @@ export const usePageSeo = ({ title, description, image, type = 'website' }: Page
     ogDescription: () => toValue(description),
     ogUrl: () => absoluteUrl(route.path),
     ogType: type,
-    ogImage: () => ogImageUrl(toValue(image)),
+    ogImage: () => ogImageUrl(toValue(image), siteUrl),
     ogImageWidth: 1200,
     ogImageHeight: 630,
+    // Sem imagem própria, a prévia é a arte da marca: o texto alternativo acompanha
+    ogImageAlt: () => (toValue(image) && toValue(imageAlt)) || DEFAULT_IMAGE_ALT,
     twitterCard: 'summary_large_image'
   })
 }
@@ -85,7 +94,7 @@ export const useVetBusiness = () => {
     name: 'Dra. Fernanda Moreno — Medicina Veterinária Integrativa',
     url: `${siteUrl}/`,
     telephone: '+55 11 96617-6405',
-    image: ogImageUrl(),
+    image: ogImageUrl(undefined, siteUrl),
     // Atende no local do cliente (domicílio, clínica parceira, haras): sem endereço próprio
     areaServed: [
       { '@type': 'Place', name: 'Zona Leste, São Paulo - SP' },

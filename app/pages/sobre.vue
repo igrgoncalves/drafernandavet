@@ -20,7 +20,13 @@ useJsonLd([
     '@id': `${siteUrl}/sobre#fernanda`,
     name: 'Fernanda Moreno',
     honorificPrefix: 'Dra.',
-    jobTitle: 'Médica veterinária',
+    jobTitle: ['Médica veterinária', 'Fisiatra veterinária'],
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'Registro profissional',
+      name: 'CRMV-SP 76495',
+      recognizedBy: { '@type': 'Organization', name: 'Conselho Regional de Medicina Veterinária do Estado de São Paulo (CRMV-SP)' }
+    },
     url: absoluteUrl('/sobre'),
     image: `${siteUrl}/images/fernanda-perfil.jpg`,
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidade São Judas Tadeu' },
@@ -32,7 +38,6 @@ useJsonLd([
 ])
 
 const baseURL = useRuntimeConfig().app.baseURL
-const MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Rua Alonso Calhamares, 363, Penha, São Paulo')
 
 // Etapas da página: alimentam o guia lateral
 const steps = [
@@ -59,7 +64,7 @@ const pillars = [
 const mainEducation = [
   { icon: 'ph:graduation-cap', level: 'Graduação', title: 'Medicina Veterinária', place: 'Universidade São Judas Tadeu', text: 'Base clínica para pequenos animais e equinos.' },
   { icon: 'ph:needle', level: 'Pós-graduação', title: 'Acupuntura Veterinária', place: '', text: 'Controle da dor e reequilíbrio do organismo.' },
-  { icon: 'ph:person-simple-walk', level: 'Formação', title: 'Fisiatria Veterinária', place: 'Fisio Care Pet Academy', text: 'Reabilitação física, fisioterapia e manejo da dor.' }
+  { icon: 'ph:person-simple-walk', level: 'Formação', title: 'Fisiatria Veterinária', place: 'Fisio Care Pet Academy', text: 'Área da medicina veterinária dedicada à reabilitação física, à fisioterapia e ao manejo da dor.' }
 ]
 
 const extraEducation = [
@@ -82,7 +87,7 @@ const journey = [
     <!-- ============ ABERTURA ============ -->
     <SiteIntro
       title="Traduzo o que o seu animal não consegue dizer."
-      lede="Sou médica veterinária e uno clínica, reabilitação e comportamento em um só olhar. Uma agressividade repentina pode ser dor. Uma apatia pode ser o ambiente. Meu trabalho é encontrar a causa antes de tratar o sintoma."
+      lede="Sou médica veterinária fisiatra e uno clínica, reabilitação e comportamento em um só olhar. Uma agressividade repentina pode ser dor. Uma apatia pode ser o ambiente. Meu trabalho é encontrar a causa antes de tratar o sintoma."
       image="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?q=80&w=1000&auto=format&fit=crop"
       alt="Mãos de veterinária examinando um golden retriever"
       caption="O exame físico vem antes de qualquer conclusão sobre comportamento."
@@ -95,7 +100,7 @@ const journey = [
         />
         <p>
           <strong>Dra. Fernanda Moreno</strong>
-          <span>Médica veterinária · CRMV ativo</span>
+          <span>Médica veterinária fisiatra · CRMV-SP 76495</span>
         </p>
       </div>
     </SiteIntro>
@@ -228,18 +233,14 @@ const journey = [
             <dl>
               <div>
                 <dt><Icon name="ph:map-pin" /><span class="sr-only">Endereço</span></dt>
-                <dd>Rua Alonso Calhamares, 363 (Pet Shop Bicho Solto), Penha, São Paulo</dd>
-              </div>
-              <div>
-                <dt><Icon name="ph:phone" /><span class="sr-only">Telefones</span></dt>
-                <dd>(11) 99591-1206 · (11) 95303-1449</dd>
+                <dd>{{ CLINIC.address }} ({{ CLINIC.host }})</dd>
               </div>
               <div>
                 <dt><Icon name="ph:globe" /><span class="sr-only">Site</span></dt>
-                <dd><a href="https://fisiocarepet.com.br" target="_blank" rel="noopener">fisiocarepet.com.br</a></dd>
+                <dd><a :href="CLINIC.site" target="_blank" rel="noopener">fisiocarepet.com.br</a></dd>
               </div>
             </dl>
-            <a :href="MAPS" target="_blank" rel="noopener" class="link-cta">
+            <a :href="CLINIC.mapsUrl" target="_blank" rel="noopener" class="link-cta">
               Ver no mapa <Icon name="ph:arrow-up-right" />
             </a>
           </li>

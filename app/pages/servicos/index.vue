@@ -10,7 +10,8 @@ definePageMeta({ layout: 'site' })
 usePageSeo({
   title: 'Serviços: reabilitação, acupuntura e comportamento',
   description: 'Reabilitação, acupuntura, fisiatria e comportamento para cães, gatos e cavalos. Atendimento em clínica, em domicílio e online em São Paulo e no Vale do Paraíba.',
-  image: 'https://images.unsplash.com/photo-1599443015574-be5fe8a05783'
+  image: 'https://images.unsplash.com/photo-1599443015574-be5fe8a05783',
+  imageAlt: 'Pug preto usando colar de proteção após um procedimento'
 })
 
 useJsonLd(breadcrumbLd([{ name: 'Início', path: '/' }, { name: 'Serviços', path: '/servicos' }], useAbsoluteUrl()))

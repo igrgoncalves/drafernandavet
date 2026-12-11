@@ -6,8 +6,11 @@ const baseURL = useRuntimeConfig().app.baseURL
 
 useHead(() => ({
   link: [
-    // Favicon com o caminho base do site (funciona com ou sem domínio próprio)
-    { rel: 'icon', type: 'image/x-icon', href: `${baseURL}favicon.ico` },
+    // Favicon (folha do logo) com o caminho base do site (funciona com ou sem domínio próprio).
+    // SVG para navegadores atuais; .ico como reserva; PNG para "Adicionar à tela de início" no iPhone.
+    { rel: 'icon', type: 'image/svg+xml', href: `${baseURL}favicon.svg` },
+    { rel: 'icon', type: 'image/x-icon', href: `${baseURL}favicon.ico`, sizes: '32x32' },
+    { rel: 'apple-touch-icon', href: `${baseURL}apple-touch-icon.png` },
     // Endereço oficial de cada página (evita versões duplicadas no Google)
     { rel: 'canonical', href: absoluteUrl(route.path) }
   ]

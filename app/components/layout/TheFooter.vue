@@ -23,7 +23,7 @@ const areas = [
   { label: 'Cães e gatos', to: '/servicos/pequenos-animais' },
   { label: 'Equinos', to: '/servicos/equinos' },
   { label: 'Comportamento', to: '/servicos/comportamento' },
-  { label: 'Terapias', to: '/servicos#arsenal' }
+  { label: 'Terapias', to: '/terapias' }
 ]
 
 // Volta ao topo com a rolagem suave do site (Lenis); sem ela, rola direto
@@ -48,7 +48,7 @@ const year = new Date().getFullYear()
             Medicina veterinária integrativa para cães, gatos e cavalos.
             Clínica, reabilitação e comportamento em um só olhar.
           </p>
-          <p class="crmv">Médica veterinária · CRMV ativo</p>
+          <p class="crmv">Médica veterinária fisiatra · CRMV-SP 76495</p>
         </div>
 
         <nav class="footer-col" aria-labelledby="f-pages">

@@ -17,7 +17,24 @@ const form = reactive({
 
 const submitted = ref(false)
 
-const handleSubmit = () => {
+// O "required" do navegador aceita um campo só com espaços; aqui ele também
+// conta como vazio, com o aviso nativo apontando o campo a preencher
+const FIELD_MESSAGES = {
+  'contact-name': 'Escreva o seu nome.',
+  'contact-pet': 'Escreva o nome do animal.',
+  'contact-message': 'Conte um pouco do que está acontecendo.'
+}
+
+const clearFieldError = (e) => e.target.setCustomValidity('')
+
+const handleSubmit = (e) => {
+  const formEl = e.target
+  for (const [id, msg] of Object.entries(FIELD_MESSAGES)) {
+    const field = formEl.querySelector(`#${id}`)
+    field.setCustomValidity(field.value.trim() ? '' : msg)
+  }
+  if (!formEl.reportValidity()) return
+
   const text = [
     'Olá, Dra. Fernanda! Vim pelo site.',
     '',
@@ -67,7 +84,7 @@ const titleTag = computed(() => (props.page ? 'h1' : 'h2'))
         </dl>
       </div>
 
-      <form class="contact-form" @submit.prevent="handleSubmit">
+      <form class="contact-form" @submit.prevent="handleSubmit" @input="clearFieldError">
         <div class="field">
           <label for="contact-name">Seu nome</label>
           <input id="contact-name" v-model="form.name" type="text" autocomplete="name" placeholder="Ex.: Maria Silva" required />

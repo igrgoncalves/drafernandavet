@@ -16,32 +16,25 @@ const mounted = ref(false)
 onMounted(() => { mounted.value = true })
 const menuInert = computed(() => (mounted.value && !isScrolled.value && !isCompact.value) || undefined)
 
-// "Início" aparece em todas as páginas. "Serviços" abre um submenu com as áreas.
+// "Início" aparece em todas as páginas. "Serviços" (áreas: para quem) e "Terapias" abrem
+// cada um o seu submenu (itens em app/utils/menu.ts, os mesmos do menu do celular).
 // O WhatsApp não fica no menu: o botão flutuante (canto inferior esquerdo) cumpre esse papel.
 const nav = [
   { label: 'Início', to: '/' },
   { label: 'Sobre', to: '/sobre' },
-  {
-    label: 'Serviços',
-    to: '/servicos',
-    children: [
-      { label: 'Cães e gatos', to: '/servicos/pequenos-animais', icon: 'ph:dog', desc: 'Reabilitação, dor crônica e pós-operatório' },
-      { label: 'Equinos', to: '/servicos/equinos', icon: 'ph:horse', desc: 'Trabalho e reprodução, na propriedade' },
-      { label: 'Atendimento comportamental', to: '/servicos/comportamento', icon: 'ph:brain', desc: 'Medo, agressividade e ansiedade, também online' },
-      { label: 'Todos os serviços', to: '/servicos', icon: 'ph:squares-four', desc: 'Formatos de atendimento e terapias' }
-    ]
-  },
+  { label: 'Serviços', to: '/servicos', sub: 'areas' },
+  { label: 'Terapias', to: '/terapias', sub: 'therapies' },
   { label: 'Blog', to: '/blog' },
   { label: 'Contato', to: '/contato' }
 ]
 
 // Submenu: abre ao passar o mouse ou ao focar pelo teclado (CSS :hover/:focus-within).
-// Esc fecha e devolve o foco para "Serviços"; ao trocar de página, fecha também.
+// Esc fecha e devolve o foco para o item do submenu aberto; ao trocar de página, fecha também.
 const route = useRoute()
 const closedSub = ref(false)
 const closeSub = (e) => {
   closedSub.value = true
-  e?.currentTarget?.querySelector('.has-sub > a')?.focus()
+  e?.target?.closest?.('.has-sub')?.querySelector('.sub-trigger')?.focus()
 }
 watch(() => route.fullPath, () => { closedSub.value = true })
 // Reabre só com uma nova intenção: o mouse sai e volta, ou o foco chega de fora
@@ -96,9 +89,9 @@ onMounted(settle)
       </NuxtLink>
       <nav aria-label="Principal" @keydown.esc="closeSub">
         <template v-for="n in nav" :key="n.label">
-          <!-- Serviços: link para a página geral + submenu com as áreas -->
+          <!-- Serviços / Terapias: link para a página geral + submenu -->
           <div
-            v-if="n.children"
+            v-if="n.sub"
             :class="['has-sub', { 'sub-closed': closedSub }]"
             @mouseenter="closedSub = false"
             @focusin="reopenOnFocus"
@@ -107,17 +100,38 @@ onMounted(settle)
               {{ n.label }} <Icon name="ph:caret-down" class="caret" aria-hidden="true" />
             </NuxtLink>
             <div class="sub-panel">
-              <ul>
-                <li v-for="c in n.children" :key="c.to">
-                  <NuxtLink :to="c.to" exact-active-class="is-current" active-class="">
-                    <span class="sub-icon"><Icon :name="c.icon" /></span>
-                    <span class="sub-text">
-                      <strong>{{ c.label }}</strong>
-                      <span>{{ c.desc }}</span>
-                    </span>
-                  </NuxtLink>
-                </li>
-              </ul>
+              <!-- Serviços: as áreas (para quem), com descrição -->
+              <div v-if="n.sub === 'areas'" class="sub-card">
+                <ul>
+                  <li v-for="c in menuAreas" :key="c.to">
+                    <NuxtLink :to="c.to" exact-active-class="is-current" active-class="">
+                      <span class="sub-icon"><Icon :name="c.icon" /></span>
+                      <span class="sub-text">
+                        <strong>{{ c.label }}</strong>
+                        <span>{{ c.desc }}</span>
+                      </span>
+                    </NuxtLink>
+                  </li>
+                </ul>
+                <NuxtLink :to="menuAllServices.to" class="sub-more" exact-active-class="is-current" active-class="">
+                  {{ menuAllServices.label }} <Icon name="ph:arrow-right" aria-hidden="true" />
+                </NuxtLink>
+              </div>
+
+              <!-- Terapias: lista compacta -->
+              <div v-else class="sub-card is-therapies">
+                <ul>
+                  <li v-for="t in menuTherapies" :key="t.to">
+                    <NuxtLink :to="t.to" class="sub-therapy" exact-active-class="is-current" active-class="">
+                      <Icon :name="t.icon" class="sub-therapy-icon" aria-hidden="true" />
+                      {{ t.label }}
+                    </NuxtLink>
+                  </li>
+                </ul>
+                <NuxtLink :to="menuAllTherapies.to" class="sub-more" exact-active-class="is-current" active-class="">
+                  {{ menuAllTherapies.label }} <Icon name="ph:arrow-right" aria-hidden="true" />
+                </NuxtLink>
+              </div>
             </div>
           </div>
           <!-- "Início" só fica destacado na própria home (todo caminho começa com "/") -->
@@ -285,7 +299,9 @@ onMounted(settle)
   transform: none;
 }
 
-.sub-panel ul {
+.sub-card {
+  display: flex;
+  flex-direction: column;
   width: 19rem;
   padding: 0.5rem;
   background: var(--color-bg, #fffaf9);
@@ -294,7 +310,11 @@ onMounted(settle)
   box-shadow: 0 18px 40px -14px rgba(77, 19, 10, 0.22);
 }
 
-.sub-panel a {
+.sub-card.is-therapies {
+  width: 15rem;
+}
+
+.sub-panel .sub-card > ul a {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 0.8rem;
@@ -308,6 +328,35 @@ onMounted(settle)
 .sub-panel a:focus-visible,
 .sub-panel a.is-current {
   background: #f7ede8;
+}
+
+/* Terapias: uma linha por item, ícone pequeno em rosé */
+.sub-panel a.sub-therapy {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.sub-therapy-icon {
+  flex: none;
+  font-size: 1rem;
+  color: var(--color-accent);
+}
+
+/* "Todos os serviços" / "Todas as terapias": link de rodapé de cada coluna */
+.sub-panel a.sub-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-primary);
 }
 
 .sub-icon {

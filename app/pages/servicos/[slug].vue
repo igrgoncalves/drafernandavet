@@ -56,8 +56,9 @@ const signsWhatsApp = computed(() => {
 
 usePageSeo({
   title: () => service.value.seoTitle,
-  description: () => service.value.lede,
-  image: () => service.value.image
+  description: () => service.value.seoDescription || service.value.lede,
+  image: () => service.value.image,
+  imageAlt: () => service.value.imageAlt
 })
 
 // Dados estruturados: o serviço e a trilha de navegação
@@ -119,7 +120,7 @@ useJsonLd(() => [
 
         <aside class="signs" aria-labelledby="signs-title">
           <h3 id="signs-title">{{ isHorse ? 'Você tem notado no seu cavalo?' : 'Você tem notado no seu animal?' }}</h3>
-          <p class="signs-hint">Toque no que reconhece.</p>
+          <WritingHint class="signs-hint" text="Toque no que reconhece." :idle="!checked.length" />
           <ul class="checklist">
             <li v-for="(s, i) in service.signs.items" :key="s.title">
               <button
@@ -308,7 +309,7 @@ useJsonLd(() => [
 
 .signs-hint {
   margin: 0 0 1rem;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   color: var(--color-text-light);
 }
 

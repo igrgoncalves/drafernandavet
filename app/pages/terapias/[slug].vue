@@ -25,7 +25,8 @@ const whatsapp = computed(() => 'https://wa.me/5511966176405?text=' + encodeURIC
 usePageSeo({
   title: () => t.value.seoTitle,
   description: () => t.value.seoDescription,
-  image: () => t.value.photos.intro.src
+  image: () => t.value.photos.intro.src,
+  imageAlt: () => t.value.photos.intro.alt
 })
 
 // Fotos do Unsplash no tamanho certo para cada tela
@@ -48,7 +49,7 @@ useJsonLd(() => [
   },
   breadcrumbLd([
     { name: 'Início', path: '/' },
-    { name: 'Terapias', path: '/servicos' },
+    { name: 'Terapias', path: '/terapias' },
     { name: t.value.name, path: `/terapias/${t.value.slug}` }
   ], absoluteUrl),
   {
@@ -114,7 +115,7 @@ const signsWhatsApp = computed(() => {
           <nav class="crumbs" aria-label="Você está em">
             <NuxtLink to="/">Início</NuxtLink>
             <Icon name="ph:caret-right" aria-hidden="true" />
-            <NuxtLink to="/servicos#arsenal">Terapias</NuxtLink>
+            <NuxtLink to="/terapias">Terapias</NuxtLink>
             <Icon name="ph:caret-right" aria-hidden="true" />
             <span aria-current="page">{{ t.name }}</span>
           </nav>
@@ -242,7 +243,7 @@ const signsWhatsApp = computed(() => {
 
         <aside class="signs" aria-labelledby="signs-title">
           <h3 id="signs-title">Sinais de que pode ajudar</h3>
-          <p class="signs-hint">Toque no que você tem notado.</p>
+          <WritingHint class="signs-hint" text="Toque no que você tem notado." :idle="!checked.length" />
           <ul class="checklist">
             <li v-for="(s, i) in t.signs" :key="s">
               <button
@@ -775,7 +776,7 @@ const signsWhatsApp = computed(() => {
 
 .signs-hint {
   margin: 0 0 1rem;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   color: var(--color-text-light);
 }
 

@@ -237,7 +237,7 @@ const isDarkBehindGuide = () => {
         />
         <figcaption>
           <strong>Dra. Fernanda Moreno</strong>
-          <span>Médica veterinária · CRMV ativo</span>
+          <span>Médica veterinária fisiatra · CRMV-SP 76495</span>
         </figcaption>
       </figure>
 
@@ -291,11 +291,15 @@ const isDarkBehindGuide = () => {
           </div>
         </div>
 
-        <ul class="checklist" aria-label="Sinais que você tem notado">
+        <div class="checklist-col">
+          <!-- Convite discreto: a frase se escreve ao aparecer e o 1º quadrado desenha um check fantasma até a pessoa marcar algo -->
+          <WritingHint class="check-hint" text="Assinale os sinais que você suspeita no seu animal" :idle="!checked.length" />
+
+          <ul class="checklist" aria-label="Sinais que você tem notado">
           <li v-for="(s, i) in signs" :key="s.title">
             <button
               type="button"
-              :class="['check', { on: checked.includes(i) }]"
+              :class="['check', { on: checked.includes(i), nudge: i === 0 && !checked.length }]"
               :aria-pressed="checked.includes(i)"
               @click="toggleSign(i)"
             >
@@ -306,7 +310,8 @@ const isDarkBehindGuide = () => {
               </span>
             </button>
           </li>
-        </ul>
+          </ul>
+        </div>
       </div>
       <div class="wrap">
         <button type="button" class="next-step" @click="goTo('para-quem')">
@@ -512,6 +517,19 @@ const isDarkBehindGuide = () => {
 /* Base compartilhada (cores, .wrap, h2, .link-cta) em assets/css/site.css */
 .ht section:not(.hero) {
   padding: clamp(3.5rem, 9vw, 7.5rem) 0;
+}
+
+/* Sinais -> Para quem: menos respiro entre as duas, para não forçar tanta rolagem */
+.ht section.t-signs {
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.ht section.species {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.t-signs .next-step {
+  margin-top: clamp(1.75rem, 3vw, 2.25rem);
 }
 
 /* ============================================================
@@ -1080,12 +1098,7 @@ const isDarkBehindGuide = () => {
   display: grid;
   grid-template-columns: 5fr 6fr;
   gap: clamp(2.5rem, 7vw, 6.5rem);
-  align-items: start;
-}
-
-.t-signs-intro {
-  position: sticky;
-  top: 7rem;
+  align-items: center;
 }
 
 .t-signs-intro > p {
@@ -1120,15 +1133,40 @@ const isDarkBehindGuide = () => {
 
 .checklist {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.5rem;
+}
+
+/* Frase-convite (componente WritingHint): só o espaço até a lista */
+.check-hint {
+  margin-bottom: 0.75rem;
+}
+
+/* Check fantasma no 1º item: aparece, some e repete, até a pessoa marcar algo */
+.check.nudge .box {
+  animation: box-nudge 3.2s ease-in-out infinite;
+}
+
+.check.nudge .box .iconify {
+  animation: check-ghost 3.2s ease-in-out infinite;
+}
+
+@keyframes box-nudge {
+  0%, 55%, 100% { border-color: rgba(114, 30, 18, 0.35); transform: scale(1); }
+  70% { border-color: var(--rose); transform: scale(1.08); }
+  85% { transform: scale(1); }
+}
+
+@keyframes check-ghost {
+  0%, 60%, 100% { color: transparent; clip-path: inset(0 100% 0 0); }
+  75%, 88% { color: var(--rose); clip-path: inset(0 0 0 0); }
 }
 
 .check {
   display: flex;
   align-items: flex-start;
-  gap: 1.1rem;
+  gap: 0.9rem;
   width: 100%;
-  padding: 1.35rem 1.5rem;
+  padding: 0.9rem 1.2rem;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: transparent;
@@ -1151,9 +1189,9 @@ const isDarkBehindGuide = () => {
   flex: none;
   display: grid;
   place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  margin-top: 0.1rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.15rem;
   border: 1.5px solid rgba(114, 30, 18, 0.35);
   border-radius: 7px;
   color: transparent;
@@ -1164,7 +1202,7 @@ const isDarkBehindGuide = () => {
 .check-text {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.1rem;
 }
 
 .check-text strong {
@@ -1653,7 +1691,7 @@ const isDarkBehindGuide = () => {
     order: 2;
   }
 
-  .checklist {
+  .checklist-col {
     order: 1;
     margin-top: 1.5rem;
   }
@@ -1696,7 +1734,7 @@ const isDarkBehindGuide = () => {
   }
 
   .check {
-    padding: 1.1rem 1.15rem;
+    padding: 0.85rem 1rem;
   }
 
   .check-text strong {
@@ -1707,6 +1745,12 @@ const isDarkBehindGuide = () => {
 @media (prefers-reduced-motion: reduce) {
   .check {
     transition: none;
+  }
+
+  /* Sem movimento: o check fantasma não aparece */
+  .check.nudge .box,
+  .check.nudge .box .iconify {
+    animation: none;
   }
 
   /* Guia: as animações são pequenas e ficam; só a entrada perde o deslize */

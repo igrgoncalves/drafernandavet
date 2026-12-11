@@ -1,6 +1,7 @@
 // Páginas de terapias (/terapias/[slug]) — páginas de SEO com conteúdo próprio.
 // ATENÇÃO: textos de saúde em rascunho. Devem ser revisados pela Dra. Fernanda
 // antes da publicação (indicações, cuidados, frequência das sessões).
+import { CLINIC } from './clinic'
 
 export interface TherapyLink {
   label: string
@@ -122,7 +123,7 @@ export const therapies: Therapy[] = [
       title: 'Feita na clínica, com estrutura completa',
       text: 'A esteira aquática exige equipamento próprio, por isso as sessões acontecem na Fisio Care Pet, clínica parceira de reabilitação. A avaliação e as demais terapias podem ser combinadas com atendimento em casa.',
       details: [
-        'Fisio Care Pet — Rua Alonso Calhamares, 363 (Pet Shop Bicho Solto), Penha, São Paulo',
+        CLINIC.line,
         'Atende tutores da Zona Leste e de toda a cidade'
       ]
     },
@@ -217,7 +218,7 @@ export const therapies: Therapy[] = [
       title: 'Em clínica, em casa ou na propriedade',
       text: 'Na Fisio Care Pet, a sessão conta com estrutura completa, incluindo a esteira aquática. Em casa, os equipamentos portáteis vão até o animal e os exercícios são adaptados ao ambiente dele. Para cavalos, o atendimento acontece no haras ou na propriedade.',
       details: [
-        'Clínica: Fisio Care Pet — Rua Alonso Calhamares, 363 (Pet Shop Bicho Solto), Penha, São Paulo',
+        `Clínica: ${CLINIC.line}`,
         'Em casa: São Paulo (Zona Leste) e Vale do Paraíba / Alto Tietê',
         'Cavalos: haras, propriedades rurais e centros de criação'
       ]
@@ -311,7 +312,7 @@ export const therapies: Therapy[] = [
       text: 'A acupuntura precisa de pouco equipamento. Por isso pode ser feita em casa, onde o animal fica mais tranquilo, na clínica parceira ou no haras.',
       details: [
         'Em casa: São Paulo (Zona Leste) e Vale do Paraíba / Alto Tietê',
-        'Clínica: Fisio Care Pet — Rua Alonso Calhamares, 363 (Pet Shop Bicho Solto), Penha, São Paulo',
+        `Clínica: ${CLINIC.line}`,
         'Cavalos: haras, propriedades rurais e centros de criação'
       ]
     },
@@ -405,7 +406,7 @@ export const therapies: Therapy[] = [
       text: 'O aparelho de laser é portátil. As sessões podem acontecer na clínica parceira ou em casa, onde o animal fica mais tranquilo. Para cavalos, a aplicação é feita no haras ou na propriedade.',
       details: [
         'Em casa: São Paulo (Zona Leste) e Vale do Paraíba / Alto Tietê',
-        'Clínica: Fisio Care Pet — Rua Alonso Calhamares, 363 (Pet Shop Bicho Solto), Penha, São Paulo',
+        `Clínica: ${CLINIC.line}`,
         'Cavalos: haras, propriedades rurais e centros de criação'
       ]
     },
@@ -498,7 +499,7 @@ export const therapies: Therapy[] = [
       text: 'O aparelho é portátil. As sessões podem acontecer em casa, na clínica parceira ou no haras.',
       details: [
         'Em casa: São Paulo (Zona Leste) e Vale do Paraíba / Alto Tietê',
-        'Clínica: Fisio Care Pet — Rua Alonso Calhamares, 363 (Pet Shop Bicho Solto), Penha, São Paulo',
+        `Clínica: ${CLINIC.line}`,
         'Cavalos: haras, propriedades rurais e centros de criação'
       ]
     },
@@ -591,7 +592,7 @@ export const therapies: Therapy[] = [
       text: 'A sessão é tranquila e pode acontecer na clínica parceira ou em casa, onde o animal descansa no próprio ambiente.',
       details: [
         'Em casa: São Paulo (Zona Leste) e Vale do Paraíba / Alto Tietê',
-        'Clínica: Fisio Care Pet — Rua Alonso Calhamares, 363 (Pet Shop Bicho Solto), Penha, São Paulo'
+        `Clínica: ${CLINIC.line}`
       ]
     },
     species: [

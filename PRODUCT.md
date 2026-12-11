@@ -19,7 +19,8 @@ Integração de avaliação clínica física (palpação, exame ortopédico e ne
 
 ## Operating Context
 - Atendimento domiciliar (volante): São Paulo (foco Zona Leste) e Vale do Paraíba / Alto Tietê.
-- Clínica parceira: Fisio Care Pet — Rua Alonso Calhamares, 363, Penha, SP.
+- Clínica parceira: Fisio Care Pet (unidade Penha) — Av. Amador Bueno da Veiga, 4800 - Jardim Popular, São Paulo - SP, 03652-000, dentro do Pet Hotel Dog Life (hotel e creche para cães e gatos). Fonte única no código: app/utils/clinic.ts.
+- Telefone: o site exibe só o da Dra. Fernanda (+55 11 96617-6405, WhatsApp). Nenhum outro telefone (nem o da clínica).
 - Consultoria online para comportamento.
 - Jornada: consulta inicial → pacote de reabilitação ou sessões avulsas.
 - Terapias: acupuntura, eletroacupuntura, moxabustão, laserterapia, eletroterapia, campo magnético, infrassom, cinesioterapia, esteira aquática.
@@ -38,8 +39,8 @@ Integração de avaliação clínica física (palpação, exame ortopédico e ne
 - CTAs discretos e orgânicos; nada de conversão agressiva.
 
 ## Evidence on Hand
-- Formação real: Medicina Veterinária (Universidade São Judas Tadeu); pós-graduação em acupuntura (concluída); formação em fisiatria veterinária (Fisio Care Pet Academy, concluída); comportamento canino com adestramento positivo (Tudo de Cão); psicofarmacologia veterinária (INSPA Animal); aromaterapia animal (ABRATH); capacitação em dor x comportamento.
-- CRMV ativo (número ainda não informado).
+- Formação real: Medicina Veterinária (Universidade São Judas Tadeu); pós-graduação em acupuntura (concluída); formação em fisiatria veterinária (Fisio Care Pet Academy, concluída), por isso se apresenta como "médica veterinária fisiatra"; comportamento canino com adestramento positivo (Tudo de Cão); psicofarmacologia veterinária (INSPA Animal); aromaterapia animal (ABRATH); capacitação em dor x comportamento.
+- CRMV-SP 76495 (UF presumida pela atuação em SP; confirmar).
 - Foto real: `public/images/fernanda-perfil.jpg` (pequena, avatar).
 - **Placeholders (decisão do usuário em 01/12/2026: manter como estão por enquanto):** depoimentos de "Mariana Silva", "Ricardo Mendes", "Carla Ferreira", o "Caso de Sucesso" e as fotos do Unsplash. Não são reais; devem ser substituídos quando houver material verdadeiro. Não criar novos depoimentos ou números inventados.
 

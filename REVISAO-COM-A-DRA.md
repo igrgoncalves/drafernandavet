@@ -34,8 +34,13 @@ Marque cada item com um `x` quando estiver resolvido: `- [x]`.
   *(Eles não foram marcados como "avaliação" para o Google, porque isso é proibido com textos inventados.)*
 
 ### Registro profissional
-- [ ] O site diz apenas **"CRMV ativo"**. Quer exibir o número (ex.: *CRMV-SP nº 00000*)? Passa mais confiança
-  e costuma ser exigido em material de divulgação profissional. **Conferir as regras de publicidade do CFMV/CRMV-SP.**
+- [x] Número informado: o site agora exibe **"CRMV-SP 76495"** (rodapé, home e Sobre; também nos dados para o Google).
+- [ ] **Confirmar a UF do registro:** usamos **SP** por ela atuar em São Paulo. Se o registro for de outro estado
+  (ou tiver inscrição secundária), ajustar. **Conferir as regras de publicidade do CFMV/CRMV-SP** sobre o formato exigido.
+- [ ] **"Médica veterinária fisiatra":** o site agora se apresenta assim (assinatura no rodapé, home e Sobre;
+  abertura do Sobre; dados para o Google). O site **não** usa a palavra "especialista", porque no CFMV esse termo
+  depende de título de especialista registrado. Confirmar com a Dra. se ela prefere "fisiatra" ou outra forma
+  (ex.: "com formação em fisiatria veterinária").
 - [ ] **Depoimentos:** além de trocar os inventados por reais, conferir nas regras do CFMV/CRMV-SP se
   depoimentos de clientes são permitidos na divulgação veterinária e em que condições.
 
@@ -74,8 +79,14 @@ Marque cada item com um `x` quando estiver resolvido: `- [x]`.
 
 - [ ] **Regiões atendidas** — o site diz: *São Paulo (foco na Zona Leste)* e *Vale do Paraíba / Alto Tietê*.
   Quais cidades e bairros exatamente? Existe taxa de deslocamento? Dias específicos por região?
-- [ ] **Clínica parceira** — Fisio Care Pet, Rua Alonso Calhamares, 363 (Pet Shop Bicho Solto), Penha.
-  Telefones da clínica: (11) 99591-1206 · (11) 95303-1449. Está tudo certo?
+- [x] **Clínica parceira** — endereço corrigido (dez/2026): Fisio Care Pet, Av. Amador Bueno da Veiga, 4800 - Jardim Popular,
+  São Paulo - SP, 03652-000, dentro do **Pet Hotel Dog Life** (hotel e creche para cães e gatos).
+  Os telefones da clínica foram **retirados do site**: o único telefone exibido é o da Dra. (+55 11 96617-6405).
+- [ ] **Foto da fachada na página Contato** (`public/images/clinica-fachada.jpg`): veio de um **print do Google Street View**
+  (carro removido, marcador do Maps apagado, nitidez melhorada). Imagens do Street View são do Google e o uso delas
+  em site comercial pode não ser permitido pelos termos do Google. **Antes de publicar, trocar por uma foto própria**
+  da fachada (horizontal, de dia, com o letreiro "Pet hotel dog life" visível). Basta substituir o arquivo com o mesmo nome.
+- [ ] Conferir se o **pino do mapa** (página Contato) cai no lugar certo.
 - [ ] **Formatos de atendimento** (página Serviços): consulta inicial, pacote de reabilitação,
   sessões avulsas e consultoria online de comportamento. Está correto? Falta algum?
 - [ ] **Conversas de exemplo na faixa vinho do fim das páginas** — uma animação mostra um tutor
@@ -173,6 +184,13 @@ Marque cada item com um `x` quando estiver resolvido: `- [x]`.
 
 ### Contato e perguntas frequentes
 - [ ] Respostas das perguntas frequentes (acupuntura dói? regiões, consultoria online, encaminhamento, número de sessões).
+- [ ] **Bloco do Instagram (depois do mapa):** para aparecerem os últimos posts e o número de seguidores, a Dra.
+  precisa conectar o Instagram dela no **behold.so** (plano grátis; a conta do Instagram tem de ser profissional,
+  "Criador de conteúdo" ou "Empresa") e passar o **link do feed em JSON** (algo como `https://feeds.behold.so/...`).
+  O desenvolvedor cola em `app/utils/instagram.ts` (`feedUrl`). Até lá, o bloco mostra só o @, uma frase e "Seguir".
+  - O **total de posts** só aparece se a Behold enviar esse número (o feed costuma trazer só os seguidores).
+  - Privacidade: o feed e as imagens são carregados dos servidores da Behold. Citar isso na política de privacidade, se ela for criada.
+  - O nome no Instagram é "M.V Fernanda Moreno | Fisiatria e Acupuntura Veterinária": ver o item *Nome da marca*.
 
 ### Links (página da bio do Instagram)
 - [ ] Aviso de vagas: muda sozinho para **"poucas vagas" a partir do dia 14** de cada mês. A regra está boa?
@@ -269,6 +287,25 @@ Esta é a informação mais importante: a página não pode prometer o que não 
   (ex.: Zona Leste, Vale do Paraíba). **Evitar** várias páginas iguais trocando só o nome da cidade —
   o Google pune esse tipo de página.
 
+### 4.9 Completar a lista de terapias (página `/terapias` e menu "Serviços")
+O site lista hoje 9 terapias: acupuntura, eletroacupuntura, moxabustão, laserterapia, campo magnético,
+infrassom, eletroterapia, cinesioterapia e esteira aquática (+ fisioterapia, que reúne várias).
+Só 6 têm página própria. Confirmar com a Dra.:
+- [ ] **O que ela faz e não está no site?** Pela formação e pelo Instagram aparecem, por exemplo:
+  **aromaterapia** (certificação ABRATH), **moxabustão** e **eletroterapia** (destaques no Instagram),
+  **dor × comportamento**. Existe mais alguma (ex.: ozonioterapia, hidroterapia, bandagem, termoterapia)?
+- [ ] **O que ela não faz mais** (ou não quer divulgar) e deve sair da lista.
+- [ ] **Quais merecem página própria**: só as que ela quer vender e que as pessoas procuram no Google.
+  Candidatas: moxabustão, eletroterapia e aromaterapia. As demais ficam só como item da lista.
+
+### 4.10 Páginas por problema (opcional, para crescer no Google)
+O tutor costuma pesquisar pelo problema, não pela técnica (ex.: *"hérnia de disco em cachorro tem tratamento?"*).
+Páginas por condição costumam atrair mais e converter melhor. Podem começar como **posts do blog**.
+- [ ] Ela atende e quer divulgar quais destes? **Artrose e displasia**, **hérnia de disco / problemas de coluna**,
+  **pós-operatório ortopédico**, **cão e gato idoso**, **doenças neurológicas**, **obesidade e perda de massa muscular**,
+  **dor crônica que muda o comportamento**, **cavalo atleta (dor nas costas, retorno ao treino)**.
+- [ ] Para cada um escolhido: o que ela avalia, quais terapias costuma usar e um caso real (com autorização), se houver.
+
 ---
 
 ## 5. Conferir na hora de publicar
@@ -286,9 +323,19 @@ Esta é a informação mais importante: a página não pode prometer o que não 
   Sem domínio próprio, o Google não lê o `robots.txt` do site (ele só vale na raiz do endereço),
   por isso o envio pelo Search Console é necessário.
 - [ ] Testar a **prévia ao compartilhar**: colar o link de algumas páginas no WhatsApp e conferir título, texto e imagem.
-  Hoje as prévias usam fotos de banco de imagens; trocar quando houver fotos reais.
+  Home, Sobre, Contato e Links usam uma **arte da marca** (`public/og-image.jpg`: fundo vinho, "Dra. Fernanda Moreno",
+  *"Dor, reabilitação e comportamento de cães, gatos e cavalos, avaliados juntos."* e as regiões). **A Dra. aprova o texto?**
+  As demais páginas usam fotos de banco de imagens; trocar quando houver fotos reais.
 - [ ] Validar os dados estruturados em <https://search.google.com/test/rich-results> (colar o endereço de uma página).
-- [ ] Ícone para a tela inicial do celular (`apple-touch-icon`): precisa de uma imagem quadrada da marca (logo).
+- [ ] **Ícone da aba (favicon) e da tela inicial do celular:** até dez/2026 era o logo do Nuxt (triângulo verde).
+  Agora é a folha do logo do cabeçalho em fundo vinho (`public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`).
+  Se a Dra. tiver um logo próprio, substituir esses três arquivos.
+- [ ] **Decidir: medir visitas (Google Analytics ou similar)?** Hoje o site não mede nada e não grava cookies,
+  por isso não precisa de aviso de cookies. Se instalar o Google Analytics, passa a precisar do aviso e da
+  política de privacidade. Alternativa sem cookies: Cloudflare Web Analytics ou GoatCounter (dispensam o aviso).
+- [ ] **Decidir: página de política de privacidade (LGPD).** O formulário pede nome do tutor e do animal, mas não guarda
+  nada: só monta a mensagem e abre o WhatsApp. Uma página curta explicando isso (e o uso do WhatsApp) é recomendada,
+  principalmente se entrar o Analytics. Termos de uso não são necessários para este tipo de site.
 
 ---
 

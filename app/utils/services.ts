@@ -15,6 +15,8 @@ export interface Service {
   headline: string
   /** Título da aba / Google (até ~60 caracteres) */
   seoTitle: string
+  /** Descrição para o Google (até ~155 caracteres). Sem ela, usa o lede */
+  seoDescription?: string
   lede: string
   image: string
   imageAlt: string
@@ -138,6 +140,7 @@ export const services: Service[] = [
     name: 'Atendimento comportamental',
     headline: 'Atendimento comportamental para cães e gatos',
     seoTitle: 'Comportamento de cães e gatos: atendimento em SP e online',
+    seoDescription: 'Agressividade, medo, ansiedade ou xixi fora do lugar? Primeiro investigo se há dor; depois, um plano de manejo para cães e gatos. Em SP e online.',
     lede: 'Agressividade, medo, ansiedade, xixi fora do lugar. Antes de tratar como manha, investigo se há dor por trás. Depois, montamos juntos um plano de manejo com adestramento positivo.',
     image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=1000&auto=format&fit=crop',
     imageAlt: 'Gato deitado olhando para a câmera',

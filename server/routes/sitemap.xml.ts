@@ -14,6 +14,7 @@ export default defineEventHandler((event) => {
     '/sobre',
     '/servicos',
     ...services.map(s => `/servicos/${s.slug}`),
+    '/terapias',
     ...therapies.map(t => `/terapias/${t.slug}`),
     '/blog',
     ...blogPosts.map(p => `/blog/${p.slug}`),

@@ -7,7 +7,8 @@ const [featured, ...others] = blogPosts
 usePageSeo({
   title: 'Blog: dor, reabilitação e comportamento animal',
   description: 'Artigos sobre dor, reabilitação, comportamento e bem-estar de cães, gatos e cavalos, escritos pela Dra. Fernanda Moreno.',
-  image: featured.image
+  image: featured.image,
+  imageAlt: featured.imageAlt
 })
 
 useJsonLd(breadcrumbLd([{ name: 'Início', path: '/' }, { name: 'Blog', path: '/blog' }], useAbsoluteUrl()))
